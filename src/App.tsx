@@ -21,6 +21,8 @@ import {
   clearAllData,
   hasUserOnboarded,
   setUserOnboarded,
+  hasSeenGuidedTour,
+  markGuidedTourSeen,
   isDemoModeActive,
   setDemoModeActive,
   loadDemoDataset,
@@ -65,6 +67,7 @@ const InvestmentsView = React.lazy(() => import('./components/InvestmentsView').
 const SettingsModal = React.lazy(() => import('./components/SettingsModal').then((module) => ({ default: module.SettingsModal })));
 const PageHelpModal = React.lazy(() => import('./components/PageHelpModal').then((module) => ({ default: module.PageHelpModal })));
 const OnboardingModal = React.lazy(() => import('./components/OnboardingModal').then((module) => ({ default: module.OnboardingModal })));
+const GuidedTour = React.lazy(() => import('./components/GuidedTour').then((module) => ({ default: module.GuidedTour })));
 
 export const App: React.FC = () => {
   const { theme, toggleTheme, colorPalette, setColorPalette, appScale, updateAppScale } = useTheme();
@@ -73,6 +76,8 @@ export const App: React.FC = () => {
   // Onboarding & Demo Mode state
   const [hasOnboarded, setHasOnboarded] = useState<boolean>(() => hasUserOnboarded());
   const [isDemoMode, setIsDemoMode] = useState<boolean>(() => isDemoModeActive());
+  const [isTourOpen, setIsTourOpen] = useState(false);
+  const [shouldStartTour, setShouldStartTour] = useState(false);
 
   const {
     transactions, setTransactions,
@@ -121,6 +126,18 @@ export const App: React.FC = () => {
   const [isBalancePromptOpen, setIsBalancePromptOpen] = useState(false);
   const [balancePromptMode, setBalancePromptMode] = useState<BalancePromptMode>('start_of_month');
   const [balancePromptMonthKey, setBalancePromptMonthKey] = useState<string>(() => getCurrentMonthKey());
+
+  // Start the guided tour only after a first-run choice, and wait for blocking dialogs to close first.
+  useEffect(() => {
+    if (!shouldStartTour || !hasOnboarded || hasSeenGuidedTour()) return;
+    if (isTourOpen || isSettingsOpen || isHelpOpen || isQuickAddOpen || isBalancePromptOpen) return;
+    const timer = window.setTimeout(() => {
+      setActiveTab('dashboard');
+      setIsTourOpen(true);
+      setShouldStartTour(false);
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [shouldStartTour, hasOnboarded, isTourOpen, isSettingsOpen, isHelpOpen, isQuickAddOpen, isBalancePromptOpen]);
 
   // Storage & RAM diagnostics state
   const [isDiagnosticsActive, setIsDiagnosticsActive] = useState<boolean>(() => isDiagnosticsEnabled());
@@ -314,6 +331,7 @@ export const App: React.FC = () => {
 
   const handleOnboardingConnectServer = async (serverUrl: string, token: string, strategy: 'server' | 'device') => {
     await handleConnectServer(serverUrl, token, strategy);
+    setShouldStartTour(true);
     setIsSettingsOpen(true);
   };
 
@@ -409,6 +427,7 @@ export const App: React.FC = () => {
     setIncomeCategories(loadIncomeCategories());
     setIsDemoMode(true);
     setHasOnboarded(true);
+    setShouldStartTour(true);
     showToast('Loaded demo data! Tap "Clear Demo" whenever you are ready to start fresh.');
   };
 
@@ -431,6 +450,7 @@ export const App: React.FC = () => {
     setSelectedMonth(getCurrentMonthKey());
     setIsDemoMode(false);
     setHasOnboarded(true);
+    setShouldStartTour(true);
     showToast('Clean slate ready! Add your first account or transaction.');
   };
 
@@ -501,6 +521,26 @@ export const App: React.FC = () => {
     setSelectedMonth(getCurrentMonthKey());
     setIsDemoMode(false);
     showToast('All data has been permanently cleared from this device');
+  };
+
+  const handleStartTour = () => {
+    setActiveTab('dashboard');
+    setIsPhoneFrame(false);
+    setIsSettingsOpen(false);
+    setIsHelpOpen(false);
+    setIsQuickAddOpen(false);
+    setEditingTransaction(null);
+    setIsTourOpen(true);
+  };
+
+  const handleCloseTour = (action?: 'add-transaction') => {
+    setIsTourOpen(false);
+    setShouldStartTour(false);
+    markGuidedTourSeen();
+    if (action === 'add-transaction') {
+      setEditingTransaction(null);
+      setIsQuickAddOpen(true);
+    }
   };
 
   return (
@@ -773,6 +813,7 @@ export const App: React.FC = () => {
         serverSyncStatus={serverSyncStatus}
         onConnectServer={handleConnectServer}
         onDisconnectServer={handleDisconnectServer}
+        onStartTour={handleStartTour}
       /></React.Suspense>}
 
       {archivePreview && (
@@ -819,6 +860,13 @@ export const App: React.FC = () => {
         serverStatus={serverSyncStatus}
         onConnectServer={handleOnboardingConnectServer}
         onDisconnectServer={handleDisconnectServer}
+      /></React.Suspense>}
+
+      {/* Contextual first-run tour */}
+      {isTourOpen && <React.Suspense fallback={null}><GuidedTour
+        isOpen={isTourOpen}
+        isDemoMode={isDemoMode}
+        onClose={handleCloseTour}
       /></React.Suspense>}
     </div>
   );

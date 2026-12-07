@@ -159,6 +159,7 @@ export const Navbar: React.FC<Props> = ({
             <button
               ref={monthTriggerRef}
               type="button"
+              data-tour="month-filter"
               onClick={() => setIsMonthMenuOpen((open) => !open)}
               aria-label={`Filter by month, currently ${formatMonthYear(selectedMonth)}`}
               aria-haspopup="listbox"
@@ -283,6 +284,7 @@ export const Navbar: React.FC<Props> = ({
           {/* Settings / Data Hub */}
           <button
             onClick={onOpenSettings}
+            data-tour="settings"
             title="Settings & Backup"
             className="p-1.5 sm:p-2 rounded-xl bg-white/95 dark:bg-[#22252A] text-slate-600 dark:text-[var(--brufin-accent-ink)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5] border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] transition-all active:scale-95 shadow-sm shrink-0 cursor-pointer"
           >

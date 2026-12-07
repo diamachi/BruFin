@@ -22,6 +22,7 @@ import {
   ZoomIn,
   ZoomOut,
   Tag,
+  Compass,
 } from 'lucide-react';
 import { RecurringPayment, PaymentMethodItem } from '../types';
 import { formatINR } from '../utils/dateUtils';
@@ -35,6 +36,7 @@ import type { ServerSyncStatus } from '../utils/serverSync';
 interface Props {
   isOpen: boolean;
   onClose: () => void;
+  onStartTour?: () => void;
   monthlyTarget: number;
   onUpdateTarget: (target: number) => void;
   recurringPayments: RecurringPayment[];
@@ -85,6 +87,7 @@ const SECTION_TABS: { id: SettingsSection; label: string }[] = [
 export const SettingsModal: React.FC<Props> = ({
   isOpen,
   onClose,
+  onStartTour,
   monthlyTarget,
   onUpdateTarget,
   recurringPayments,
@@ -304,6 +307,32 @@ export const SettingsModal: React.FC<Props> = ({
         <div className="flex-1 overflow-y-auto p-5 space-y-6">
           {activeSection === 'general' && (
             <>
+              {/* Guided Tour Replay */}
+              {onStartTour && (
+                <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-2.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-2xl bg-[var(--brufin-accent-bg)] text-white shadow-sm">
+                        <Compass className="w-4 h-4" />
+                      </span>
+                      <div className="space-y-0.5">
+                        <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">Guided tour</h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                          Walk through the dashboard, quick add, navigation, and settings. Replay it whenever you like.
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={onStartTour}
+                      className="shrink-0 rounded-xl bg-[var(--brufin-accent-bg)] px-3 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[var(--brufin-accent-bg-hover)] cursor-pointer"
+                    >
+                      Replay
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {/* Color Palette */}
               <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
                 <div className="flex items-center gap-2">

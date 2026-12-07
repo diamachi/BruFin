@@ -113,6 +113,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
           <div className="absolute left-1/2 -translate-x-1/2 -top-5 z-20 pointer-events-auto">
             <button
               onClick={onOpenQuickAdd}
+              data-tour="quick-add"
               className="w-14 h-14 rounded-full bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white shadow-xl shadow-[var(--brufin-accent-bg)]/35 hover:scale-105 active:scale-95 transition-all flex items-center justify-center border-4 border-white dark:border-[#202322] cursor-pointer"
               title="Add Expense or Income"
             >
@@ -138,6 +139,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
             {/* 4. More */}
             <button
               onClick={() => setMoreOpen(true)}
+              data-tour="mobile-more"
               aria-label="More options"
               aria-expanded={moreOpen}
               className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all duration-200 cursor-pointer ${

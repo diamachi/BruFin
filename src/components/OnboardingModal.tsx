@@ -90,6 +90,10 @@ export const OnboardingModal: React.FC<Props> = ({
           </div>
         )}
 
+        <p className="text-center text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
+          After you choose, a short guided tour will point out the essentials. You can skip it anytime.
+        </p>
+
         <div className="flex items-center justify-center gap-2 border-t border-[#E8E1DB]/70 pt-3 text-xs text-slate-400 dark:border-[#363B44] dark:text-slate-500">
           <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           <span>Offline-first · No cloud account required</span>

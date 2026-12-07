@@ -106,7 +106,7 @@ export const DashboardView: React.FC<Props> = ({
 
       <div className="dashboard-summary-grid grid grid-cols-1 items-start gap-4">
       {/* 2. Budget Health Card with Direct Link to Expenses Page */}
-      <div className={`p-5 rounded-3xl border transition-all shadow-sm dark:shadow-xl ${
+      <div data-tour="budget-card" className={`p-5 rounded-3xl border transition-all shadow-sm dark:shadow-xl ${
         isBudgetOvershot
           ? 'bg-rose-50/50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-900/40'
           : 'bg-white dark:bg-[#22252A] border-[#E8E1DB] dark:border-[#363B44]'

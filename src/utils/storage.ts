@@ -25,6 +25,7 @@ import type { LocalDatabaseUpdates } from './localDatabase';
 const STORAGE_KEYS = {
   IS_DEMO_MODE: 'brufin_is_demo_mode_v2',
   HAS_ONBOARDED: 'brufin_has_onboarded_v2',
+  HAS_SEEN_TOUR: 'brufin_has_seen_guided_tour_v1',
   BALANCE_PROMPTS_ENABLED: 'brufin_balance_prompts_enabled_v2',
   DISMISSED_PROMPTS: 'brufin_dismissed_balance_prompts_v2',
   SHOW_DIAGNOSTICS: 'brufin_show_diagnostics_v2',
@@ -160,6 +161,23 @@ export function setUserOnboarded(value: boolean): void {
     localStorage.setItem(STORAGE_KEYS.HAS_ONBOARDED, value ? 'true' : 'false');
   } catch (e) {
     console.error('Error saving onboarded status', e);
+  }
+}
+
+// Guided tour completion is separate from onboarding so existing users see it once too.
+export function hasSeenGuidedTour(): boolean {
+  try {
+    return localStorage.getItem(STORAGE_KEYS.HAS_SEEN_TOUR) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+export function markGuidedTourSeen(): void {
+  try {
+    localStorage.setItem(STORAGE_KEYS.HAS_SEEN_TOUR, 'true');
+  } catch (e) {
+    console.error('Error saving guided tour status', e);
   }
 }
 
