@@ -77,20 +77,17 @@ let debounceTimer: number | undefined;
 let monitorStarted = false;
 let localChangeEpoch = 0;
 
-/** Create id. Uses crypto.randomUUID, Date.now, toString to perform the operation. */
 function createId(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
   return `${Date.now().toString(36)}_${Math.random().toString(36).slice(2)}_${Math.random().toString(36).slice(2)}`;
 }
 
-/** Default device name. Uses i.test to perform the operation. */
 function defaultDeviceName(): string {
   if (typeof navigator !== 'undefined' && /android/i.test(navigator.userAgent)) return 'Android phone';
   if (typeof navigator !== 'undefined' && /iphone|ipad/i.test(navigator.userAgent)) return 'iPhone or iPad';
   return 'BruFin browser';
 }
 
-/** Get server device name. Uses localStorage.getItem, trim, defaultDeviceName to perform the operation. */
 export function getServerDeviceName(): string {
   try {
     return localStorage.getItem(DEVICE_NAME_KEY)?.trim() || defaultDeviceName();
@@ -99,19 +96,16 @@ export function getServerDeviceName(): string {
   }
 }
 
-/** Save server device name. Uses value.replace, trim, slice to perform the operation. */
 export function saveServerDeviceName(value: string): string {
   const name = value.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 48) || defaultDeviceName();
   try { localStorage.setItem(DEVICE_NAME_KEY, name); } catch { /* Browser storage may be unavailable. */ }
   return name;
 }
 
-/** Is http server allowed. Uses localStorage.getItem to perform the operation. */
 export function isHttpServerAllowed(): boolean {
   try { return localStorage.getItem(ALLOW_HTTP_KEY) === 'true'; } catch { return false; }
 }
 
-/** Set http server allowed. Uses localStorage.setItem to perform the operation. */
 export function setHttpServerAllowed(allowed: boolean): void {
   try { localStorage.setItem(ALLOW_HTTP_KEY, allowed ? 'true' : 'false'); } catch { /* Browser storage may be unavailable. */ }
 }
@@ -124,7 +118,6 @@ function assertHttpServerAllowed(serverUrl: string): void {
   }
 }
 
-/** Parse config. Uses localStorage.getItem, JSON.parse to perform the operation. */
 function parseConfig(): ServerSyncConfig | null {
   try {
     const raw = localStorage.getItem(CONFIG_KEY);
@@ -137,23 +130,19 @@ function parseConfig(): ServerSyncConfig | null {
   }
 }
 
-/** Set status. Uses listeners.forEach, listener to perform the operation. */
 function setStatus(next: Partial<ServerSyncStatus>) {
   status = { ...status, ...next };
   listeners.forEach((listener) => listener(status));
 }
 
-/** Equal. Uses JSON.stringify to perform the operation. */
 function equal(a: unknown, b: unknown): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
-/** Clone data. Uses JSON.parse, JSON.stringify to perform the operation. */
 function cloneData(data: LocalDatabaseData): LocalDatabaseData {
   return JSON.parse(JSON.stringify(data)) as LocalDatabaseData;
 }
 
-/** Item key. Uses String to perform the operation. */
 function itemKey(section: keyof LocalDatabaseData, item: unknown): string {
   if (section === 'expenseCategories' || section === 'incomeCategories') return String(item);
   return item && typeof item === 'object' && 'id' in item ? String((item as { id: unknown }).id) : '';
@@ -244,7 +233,6 @@ async function getRemote(config?: ServerSyncConfig | null): Promise<ServerState>
   return request<ServerState>('/api/state', {}, config);
 }
 
-/** Push snapshot. Uses parseConfig, Error, JSON.stringify to perform the operation. */
 async function pushSnapshot(data: LocalDatabaseData, baseRevision: number, config?: ServerSyncConfig | null) {
   const activeConfig = config || parseConfig();
   if (!activeConfig) throw new Error('No server configured.');
@@ -259,28 +247,23 @@ async function pushSnapshot(data: LocalDatabaseData, baseRevision: number, confi
   return response;
 }
 
-/** Set base. Uses cloneData to perform the operation. */
 async function setBase(revision: number, data: LocalDatabaseData) {
   await saveSyncMetadata<SyncBase>(BASE_KEY, { revision, data: cloneData(data) });
 }
 
-/** Apply remote data. Uses replaceLocalDatabaseData to perform the operation. */
 async function applyRemoteData(data: LocalDatabaseData) {
   await replaceLocalDatabaseData(data);
 }
 
-/** Get server sync config. Uses parseConfig to perform the operation. */
 export function getServerSyncConfig(): ServerSyncConfig | null {
   return parseConfig();
 }
 
-/** Get connected server devices. Uses Array.isArray to perform the operation. */
 export async function getConnectedServerDevices(): Promise<ServerDevice[]> {
   const payload = await request<{ devices?: ServerDevice[] }>('/api/devices');
   return Array.isArray(payload.devices) ? payload.devices : [];
 }
 
-/** Is server bootstrap available. Uses serverUrlInput.trim, replace, i.test to perform the operation. */
 export async function isServerBootstrapAvailable(serverUrlInput: string): Promise<boolean> {
   const serverUrl = serverUrlInput.trim().replace(/\/+$/, '');
   if (!/^https?:\/\//i.test(serverUrl)) return false;
@@ -293,7 +276,6 @@ export async function isServerBootstrapAvailable(serverUrlInput: string): Promis
   }
 }
 
-/** Claim server bootstrap. Uses serverUrlInput.trim, replace, i.test to perform the operation. */
 export async function claimServerBootstrap(serverUrlInput: string): Promise<string> {
   const serverUrl = serverUrlInput.trim().replace(/\/+$/, '');
   if (!/^https?:\/\//i.test(serverUrl)) throw new Error('Enter a valid BruFin server URL.');
@@ -348,13 +330,11 @@ export async function exchangeServerPairingCode(serverUrlInput: string, code: st
   return payload.token as string;
 }
 
-/** Get server sync status. Uses parseConfig to perform the operation. */
 export function getServerSyncStatus(): ServerSyncStatus {
   const configured = !!parseConfig();
   return { ...status, configured, conflicts: status.conflicts };
 }
 
-/** Subscribe to server sync. Uses listeners.add, listener, getServerSyncStatus to perform the operation. */
 export function subscribeToServerSync(listener: (value: ServerSyncStatus) => void): () => void {
   listeners.add(listener);
   listener(getServerSyncStatus());
@@ -404,7 +384,6 @@ export async function configureServerSync(
   }
 }
 
-/** Disconnect server sync. Uses localStorage.removeItem, saveSyncMetadata, setStatus to perform the operation. */
 export async function disconnectServerSync() {
   localStorage.removeItem(CONFIG_KEY);
   await saveSyncMetadata(CONFLICTS_KEY, [] satisfies SyncConflict[]);
@@ -529,7 +508,6 @@ export async function resolveServerSyncConflict(conflictId: string, choice: 'loc
 export function startServerSyncMonitor() {
   if (monitorStarted || typeof window === 'undefined') return;
   monitorStarted = true;
-  /** On change. Uses parseConfig, setStatus, window.clearTimeout to perform the operation. */
   const onChange = () => {
     if (!parseConfig()) return;
     localChangeEpoch += 1;
@@ -537,7 +515,6 @@ export function startServerSyncMonitor() {
     window.clearTimeout(debounceTimer);
     debounceTimer = window.setTimeout(() => { void syncNow(); }, 700);
   };
-  /** On reconnect. Uses syncNow, window.addEventListener, void to perform the operation. */
   const onReconnect = () => { void syncNow(); };
   window.addEventListener('brufin:data-changed', onChange);
   window.addEventListener('online', onReconnect);

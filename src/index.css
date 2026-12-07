@@ -3,6 +3,11 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Prefer native UI fonts for a crisp, offline-friendly look (no web-font download). */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
 :root {
   --app-safe-top: max(
     env(safe-area-inset-top, 0px),
@@ -15,21 +20,24 @@
     var(--android-nav-bar-height, 0px)
   );
   --chart-ring-track: #D7DEE8;
-  --brufin-accent-bg: #EF6448;
-  --brufin-accent-bg-hover: #E05338;
-  --brufin-accent-ink: #EF6448;
-  --brufin-accent-border: #EF6448;
-  --brufin-accent-soft: #FED7B8;
-  --brufin-accent-bg-alt: #E89B77;
-  --brufin-accent-active: #B84E3B;
+  --brufin-accent-bg: #E07053;
+  --brufin-accent-bg-hover: #C85F45;
+  --brufin-accent-ink: #E07053;
+  --brufin-accent-border: #E07053;
+  --brufin-accent-soft: #F9DCCB;
+  --brufin-accent-bg-alt: #E1A184;
+  --brufin-accent-active: #B6573F;
   --brufin-accent-deep: #59171B;
   --brufin-accent-deep-bg: #59171B;
-  --brufin-accent-selected: #FCE8DE;
+  --brufin-accent-selected: #FBE6DB;
   --brufin-accent-on: #FFF8F3;
+  --brufin-positive-ink: #047857;
+  --brufin-positive-soft: #ECFDF5;
+  --brufin-positive-border: #A7F3D0;
   --brufin-warm-soft: #FDF4E7;
   --brufin-warm-cream: #FFF8F3;
   --brufin-warm-border: #F5DEBE;
-  --brufin-warm-ink: #996520;
+  --brufin-warm-ink: #8A5A1A;
   --brufin-gold: #B87B2E;
   --chart-color-1: #C87868;
   --chart-color-2: #6F91B8;
@@ -66,26 +74,6 @@
     accent-color: var(--brufin-accent-bg);
     -webkit-tap-highlight-color: transparent !important;
   }
-  .dark {
-    color-scheme: dark;
-    --brufin-accent-ink: #FF927A;
-    --brufin-accent-deep: #FF927A;
-    --brufin-warm-ink: #FF927A;
-    --chart-ring-track: #3A424D;
-    --chart-color-1: #E9A08C;
-    --chart-color-2: #9BB9D5;
-    --chart-color-3: #92C2A0;
-    --chart-color-4: #BEACE0;
-    --chart-color-5: #E0BE83;
-    --chart-color-6: #DCA0B7;
-    --chart-color-7: #8BC3C6;
-    --chart-color-8: #BCCF8E;
-    --chart-color-9: #AAB6E3;
-    --chart-color-10: #DB929E;
-    --chart-color-11: #90C4AB;
-    --chart-color-12: #B9C5D1;
-    --chart-color-13: #D9A586;
-  }
   ::selection {
     background-color: var(--brufin-accent-soft);
     color: #202322;
@@ -94,6 +82,39 @@
     background-color: var(--brufin-accent-bg);
     color: #FFFFFF;
   }
+}
+
+/* Dark-mode token overrides. Kept unlayered (outside @layer) so they outrank the :root values above. */
+.dark {
+  color-scheme: dark;
+  --brufin-accent-ink: #F2A089;
+  --brufin-accent-deep: #F2A089;
+  --brufin-positive-ink: #6EE7B7;
+  --brufin-warm-ink: #E0BE83;
+  --chart-ring-track: #3A424D;
+  --chart-color-1: #E9A08C;
+  --chart-color-2: #9BB9D5;
+  --chart-color-3: #92C2A0;
+  --chart-color-4: #BEACE0;
+  --chart-color-5: #E0BE83;
+  --chart-color-6: #DCA0B7;
+  --chart-color-7: #8BC3C6;
+  --chart-color-8: #BCCF8E;
+  --chart-color-9: #AAB6E3;
+  --chart-color-10: #DB929E;
+  --chart-color-11: #90C4AB;
+  --chart-color-12: #B9C5D1;
+  --chart-color-13: #D9A586;
+}
+
+/* Category icon chips: color comes from a per-category CSS variable; lightened in dark mode for readability. */
+.category-chip {
+  color: var(--cat-color, var(--brufin-accent-ink));
+  background-color: color-mix(in srgb, var(--cat-color, var(--brufin-accent-ink)) 16%, transparent);
+}
+.dark .category-chip {
+  color: color-mix(in srgb, var(--cat-color, var(--brufin-accent-ink)) 60%, white);
+  background-color: color-mix(in srgb, var(--cat-color, var(--brufin-accent-ink)) 22%, transparent);
 }
 
 :root[data-palette="monochrome"] {
@@ -113,6 +134,9 @@
   --brufin-warm-border: #BEBEBE;
   --brufin-warm-ink: #555555;
   --brufin-gold: #696969;
+  --brufin-positive-ink: #555555;
+  --brufin-positive-soft: #EAEAEA;
+  --brufin-positive-border: #BEBEBE;
   --chart-ring-track: #D4D4D4;
   --chart-color-1: #444444;
   --chart-color-2: #666666;
@@ -146,6 +170,7 @@
   --brufin-warm-border: #585858;
   --brufin-warm-ink: #CCCCCC;
   --brufin-gold: #B0B0B0;
+  --brufin-positive-ink: #D0D0D0;
   --chart-ring-track: #3F3F3F;
   --chart-color-1: #E1E1E1;
   --chart-color-2: #C6C6C6;
@@ -349,7 +374,7 @@ input[type="range"]::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: #EF6448;
+  background-color: #E07053;
   border: 2px solid #FFFFFF;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   margin-top: -7px;
@@ -357,7 +382,7 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .dark input[type="range"]::-webkit-slider-thumb {
-  background-color: #EF6448;
+  background-color: #E07053;
   border-color: #17191C;
 }
 
@@ -375,13 +400,13 @@ input[type="range"]::-moz-range-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: #EF6448;
+  background-color: #E07053;
   border: 2px solid #FFFFFF;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
 .dark input[type="range"]::-moz-range-thumb {
-  background-color: #EF6448;
+  background-color: #E07053;
   border-color: #17191C;
 }
 
@@ -396,7 +421,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 :focus-visible {
-  outline: 3px solid #EF6448;
+  outline: 3px solid #E07053;
   outline-offset: 2px;
 }
 
@@ -421,7 +446,6 @@ input[type="range"]::-moz-range-thumb {
 }
 
 @container (min-width: 48rem) {
-  .dashboard-summary-grid,
   .dashboard-detail-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

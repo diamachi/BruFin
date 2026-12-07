@@ -3,7 +3,6 @@
  */
 import { Transaction, TransactionType } from '../types';
 
-/** Is date. Uses test, value.split, map to perform the operation. */
 function isDate(value: unknown): value is string {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const [year, month, day] = value.split('-').map(Number);
@@ -11,7 +10,6 @@ function isDate(value: unknown): value is string {
   return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
 }
 
-/** Stable id. Uses signature.charCodeAt, Math.imul, toString to perform the operation. */
 function stableId(signature: string): string {
   let hash = 2166136261;
   for (let i = 0; i < signature.length; i++) {
@@ -21,7 +19,6 @@ function stableId(signature: string): string {
   return `archive_${(hash >>> 0).toString(36)}`;
 }
 
-/** Normalize transaction. Uses Array.isArray, Error, Number to perform the operation. */
 function normalizeTransaction(value: unknown, index: number, occurrence: number): Transaction {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error(`Transaction ${index + 1} is not an object.`);
   const row = value as Record<string, unknown>;
@@ -76,13 +73,11 @@ function parseCsv(text: string): string[][] {
   return rows;
 }
 
-/** Parse csv transactions. Uses parseCsv, rows.shift, Error to perform the operation. */
 function parseCsvTransactions(text: string): Transaction[] {
   const rows = parseCsv(text);
   const headers = rows.shift();
   if (!headers) throw new Error('CSV file is empty.');
   const normalized = headers.map((header) => header.trim().toLowerCase().replace(/[^a-z]/g, ''));
-  /** Column. Uses aliases.includes, Error to perform the operation. */
   const column = (...aliases: string[]) => normalized.findIndex((header) => aliases.includes(header));
   const typeCol = column('expenseincome', 'type', 'transactiontype');
   const amountCol = column('amount');

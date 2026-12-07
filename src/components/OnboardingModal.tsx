@@ -60,7 +60,7 @@ export const OnboardingModal: React.FC<Props> = ({
                 <div className="space-y-1">
                   <span className="flex items-center gap-2 text-sm font-extrabold text-[var(--brufin-accent-ink)]">
                     <Database className="h-4 w-4" />Use demo data and explore
-                    <span className="rounded-full bg-[var(--brufin-accent-bg)] px-2 py-0.5 text-[9px] uppercase text-white">Demo</span>
+                    <span className="rounded-full bg-[var(--brufin-accent-bg)] px-2 py-0.5 text-[10px] uppercase text-white">Demo</span>
                   </span>
                   <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">Load sample transactions, cards, balances, and investments to try the app. Replace them with your own data later.</p>
                 </div>
@@ -90,7 +90,7 @@ export const OnboardingModal: React.FC<Props> = ({
           </div>
         )}
 
-        <div className="flex items-center justify-center gap-2 border-t border-[#E8E1DB]/70 pt-3 text-[11px] text-slate-400 dark:border-[#363B44] dark:text-slate-500">
+        <div className="flex items-center justify-center gap-2 border-t border-[#E8E1DB]/70 pt-3 text-xs text-slate-400 dark:border-[#363B44] dark:text-slate-500">
           <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           <span>Offline-first · No cloud account required</span>
         </div>

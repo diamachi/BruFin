@@ -89,7 +89,6 @@ export const AddRecurringModal: React.FC<Props> = ({
 
   if (!isOpen) return null;
 
-  /** Handle submit. Uses e.preventDefault, name.trim, setError to perform the operation. */
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
@@ -166,7 +165,7 @@ export const AddRecurringModal: React.FC<Props> = ({
               <CalendarClock className="w-4 h-4 text-[#8C2735] dark:text-[var(--brufin-accent-ink)]" />
               <span>{initialData ? 'Edit Recurring Bill' : 'Add Monthly Recurring Bill'}</span>
             </h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Shows as a one-tap card at the start of each month
             </p>
           </div>
@@ -186,7 +185,7 @@ export const AddRecurringModal: React.FC<Props> = ({
 
         {/* 1. Mode Selector: Monthly vs Split Total */}
         <div>
-          <label className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
             How is this bill calculated?
           </label>
           <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-[#22252A] rounded-2xl border border-[#E8E1DB]/40 dark:border-[#363B44]">
@@ -283,7 +282,7 @@ export const AddRecurringModal: React.FC<Props> = ({
                       onChange={(e) => setDurationMonths(e.target.value)}
                       className="w-14 bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-lg px-2 py-1 text-xs text-center font-bold text-slate-900 dark:text-white"
                     />
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400">mos</span>
+                    <span className="text-xs text-slate-500 dark:text-slate-400">mos</span>
                   </div>
                 )}
               </div>
@@ -333,7 +332,7 @@ export const AddRecurringModal: React.FC<Props> = ({
 
               {/* Calculated Monthly Banner */}
               <div className="p-2 rounded-xl bg-white/80 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] flex items-center justify-between">
-                <span className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
                   Monthly Commitment:
                 </span>
                 <span className="text-xs font-black text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)]">
@@ -364,7 +363,7 @@ export const AddRecurringModal: React.FC<Props> = ({
                     key={d}
                     type="button"
                     onClick={() => setDueDay(d.toString())}
-                    className={`text-[9px] px-1.5 py-0.5 rounded font-bold transition-colors cursor-pointer ${
+                    className={`text-[10px] px-1.5 py-0.5 rounded font-bold transition-colors cursor-pointer ${
                       dueDay === d.toString()
                         ? 'bg-[var(--brufin-accent-bg)] text-white shadow-xs'
                         : 'bg-slate-100 dark:bg-[#1B1E22] text-slate-500 hover:text-slate-800'
@@ -411,13 +410,13 @@ export const AddRecurringModal: React.FC<Props> = ({
           {/* Live Preview Card */}
           <div className="p-3 rounded-2xl bg-amber-50/60 dark:bg-[#1B1E22]/60 border border-amber-200/60 dark:border-[#363B44] flex items-center justify-between">
             <div className="truncate pr-2">
-              <span className="text-[10px] text-amber-800 dark:text-[var(--brufin-accent-ink)] font-bold uppercase block tracking-wider">
+              <span className="text-[11px] text-amber-800 dark:text-[var(--brufin-accent-ink)] font-bold uppercase block tracking-wider">
                 Monthly Card Preview
               </span>
               <p className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">
                 {name || 'Bill Name'} • Due on {dueDay || '5'}th
               </p>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400">
                 Via {paymentMode} • {category}
               </span>
             </div>
@@ -425,7 +424,7 @@ export const AddRecurringModal: React.FC<Props> = ({
               <span className="text-sm font-black text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] block">
                 {formatINR(computedMonthly)}
               </span>
-              <span className="text-[9px] text-slate-400">per month</span>
+              <span className="text-[10px] text-slate-400">per month</span>
             </div>
           </div>
 

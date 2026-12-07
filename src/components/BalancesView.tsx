@@ -1,7 +1,7 @@
 /**
  * Selects monthly account balances and edits opening/closing amounts for the chosen month.
  */
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Landmark, Plus, Edit2, Calendar, X, Check } from 'lucide-react';
 import { MonthlyAccountBalance } from '../types';
@@ -33,6 +33,15 @@ export const BalancesView: React.FC<Props> = ({
   const [inputEnd, setInputEnd] = useState<string>('');
   const [inputNotes, setInputNotes] = useState<string>('');
 
+  useEffect(() => {
+    if (!isEditModalOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsEditModalOpen(false);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isEditModalOpen]);
+
   // Active month balance
   const activeBal = useMemo(() => {
     return getUnifiedMonthlyBalance(monthlyBalances, activeMonth);
@@ -62,7 +71,6 @@ export const BalancesView: React.FC<Props> = ({
   }, [monthlyBalances, activeMonth]);
 
   // Open edit modal
-  /** Handle open edit. Uses setTargetMonth, getUnifiedMonthlyBalance, setInputStart to perform the operation. */
   const handleOpenEdit = (m: string) => {
     setTargetMonth(m);
     const existing = getUnifiedMonthlyBalance(monthlyBalances, m);
@@ -73,7 +81,6 @@ export const BalancesView: React.FC<Props> = ({
   };
 
   // Save monthly balance
-  /** Handle save balance. Uses e.preventDefault, parseFloat, updateUnifiedMonthlyBalance to perform the operation. */
   const handleSaveBalance = (e: React.FormEvent) => {
     e.preventDefault();
     const s = parseFloat(inputStart) || 0;
@@ -96,7 +103,7 @@ export const BalancesView: React.FC<Props> = ({
           <p className="text-xl font-black text-[var(--brufin-accent-ink)] mt-0.5">
             {formatINR(activeBal.endBalance || activeBal.startBalance)}
           </p>
-          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+          <span className="text-xs text-slate-500 dark:text-slate-400">
             Total liquid reserve across banks & cash
           </span>
         </div>
@@ -129,7 +136,7 @@ export const BalancesView: React.FC<Props> = ({
 
         <div className="grid grid-cols-2 gap-3">
           <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB]/60 dark:border-[#363B44]">
-            <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">
+            <span className="text-[11px] text-slate-400 uppercase font-bold tracking-wider block">
               Starting (1st of month)
             </span>
             <span className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 block">
@@ -138,7 +145,7 @@ export const BalancesView: React.FC<Props> = ({
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB]/60 dark:border-[#363B44]">
-            <span className="text-[10px] text-slate-400 uppercase font-bold tracking-wider block">
+            <span className="text-[11px] text-slate-400 uppercase font-bold tracking-wider block">
               Ending (End of month)
             </span>
             <span className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 block">
@@ -167,7 +174,7 @@ export const BalancesView: React.FC<Props> = ({
               const previousMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1);
               handleOpenEdit(getCurrentMonthKey(previousMonth));
             }}
-            className="text-[11px] font-bold text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] hover:underline flex items-center gap-1"
+            className="text-xs font-bold text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] hover:underline flex items-center gap-1"
           >
             <Plus className="w-3 h-3" />
             <span>Add Month Record</span>
@@ -186,20 +193,20 @@ export const BalancesView: React.FC<Props> = ({
                     {formatMonthYear(m.month)}
                   </h4>
                   {m.difference !== 0 && (
-                    <span className={`text-[10px] font-bold ${
+                    <span className={`text-[11px] font-bold ${
                       m.isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
                     }`}>
                       {m.isPositive ? `+${formatINR(m.difference)}` : `-${formatINR(Math.abs(m.difference))}`}
                     </span>
                   )}
                 </div>
-                <div className="flex items-center space-x-2 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                <div className="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   <span>Start: {m.startBalance > 0 ? formatINR(m.startBalance) : '—'}</span>
                   <span>•</span>
                   <span>End: {m.endBalance > 0 ? formatINR(m.endBalance) : '—'}</span>
                 </div>
                 {m.notes && (
-                  <p className="text-[10px] text-slate-400 italic truncate mt-0.5">
+                  <p className="text-[11px] text-slate-400 italic truncate mt-0.5">
                     {m.notes}
                   </p>
                 )}
@@ -219,7 +226,7 @@ export const BalancesView: React.FC<Props> = ({
 
       {/* Edit Monthly Balance Modal */}
       {isEditModalOpen && createPortal(
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 p-4 flex items-center justify-center animate-fadeIn">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 p-4 flex items-center justify-center animate-fadeIn" onClick={() => setIsEditModalOpen(false)}>
           <div
             className="w-full max-w-md max-h-[88vh] overflow-y-auto my-auto bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] rounded-3xl shadow-2xl p-5 space-y-4"
             onClick={(e) => e.stopPropagation()}
@@ -229,7 +236,7 @@ export const BalancesView: React.FC<Props> = ({
                 <h3 className="text-sm font-bold text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)]">
                   Update Liquid Balance
                 </h3>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {formatMonthYear(targetMonth)} • Cash in bank accounts & wallet
                 </p>
               </div>

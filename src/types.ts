@@ -93,7 +93,7 @@ export interface MonthlyAccountBalance {
   accountId?: string; // Optional for backwards compatibility
 }
 
-export type ViewTab = 'dashboard' | 'expenses' | 'balances' | 'transactions' | 'income' | 'cards' | 'investments' | 'loans';
+export type ViewTab = 'dashboard' | 'expenses' | 'balances' | 'income' | 'cards' | 'investments';
 
 export interface CategoryMeta {
   name: string;

@@ -72,7 +72,6 @@ export function saveAppScale(scale: number): void {
   }
 }
 
-/** Is diagnostics enabled. Uses localStorage.getItem to perform the operation. */
 export function isDiagnosticsEnabled(): boolean {
   try {
     const val = localStorage.getItem(STORAGE_KEYS.SHOW_DIAGNOSTICS);
@@ -82,7 +81,6 @@ export function isDiagnosticsEnabled(): boolean {
   }
 }
 
-/** Set diagnostics enabled. Uses localStorage.setItem, console.error to perform the operation. */
 export function setDiagnosticsEnabled(enabled: boolean): void {
   try {
     localStorage.setItem(STORAGE_KEYS.SHOW_DIAGNOSTICS, enabled ? 'true' : 'false');
@@ -102,7 +100,6 @@ export interface ArchiveRecord {
   totalIncome: number;
 }
 
-/** Get archive history. Uses localStorage.getItem, JSON.parse to perform the operation. */
 export function getArchiveHistory(): ArchiveRecord[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.ARCHIVE_HISTORY);
@@ -112,7 +109,6 @@ export function getArchiveHistory(): ArchiveRecord[] {
   }
 }
 
-/** Is balance prompts enabled. Uses localStorage.getItem to perform the operation. */
 export function isBalancePromptsEnabled(): boolean {
   try {
     const val = localStorage.getItem(STORAGE_KEYS.BALANCE_PROMPTS_ENABLED);
@@ -122,7 +118,6 @@ export function isBalancePromptsEnabled(): boolean {
   }
 }
 
-/** Set balance prompts enabled. Uses localStorage.setItem, console.error to perform the operation. */
 export function setBalancePromptsEnabled(enabled: boolean): void {
   try {
     localStorage.setItem(STORAGE_KEYS.BALANCE_PROMPTS_ENABLED, enabled ? 'true' : 'false');
@@ -131,7 +126,6 @@ export function setBalancePromptsEnabled(enabled: boolean): void {
   }
 }
 
-/** Get dismissed balance prompts. Uses localStorage.getItem, JSON.parse to perform the operation. */
 export function getDismissedBalancePrompts(): string[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.DISMISSED_PROMPTS);
@@ -141,7 +135,6 @@ export function getDismissedBalancePrompts(): string[] {
   }
 }
 
-/** Set dismissed balance prompt. Uses getDismissedBalancePrompts, current.includes, localStorage.setItem to perform the operation. */
 export function setDismissedBalancePrompt(promptId: string): void {
   try {
     const current = getDismissedBalancePrompts();
@@ -154,7 +147,6 @@ export function setDismissedBalancePrompt(promptId: string): void {
 }
 
 // Check if user has answered the initial onboarding choice
-/** Has user onboarded. Uses localStorage.getItem to perform the operation. */
 export function hasUserOnboarded(): boolean {
   try {
     return localStorage.getItem(STORAGE_KEYS.HAS_ONBOARDED) === 'true';
@@ -163,7 +155,6 @@ export function hasUserOnboarded(): boolean {
   }
 }
 
-/** Set user onboarded. Uses localStorage.setItem, console.error to perform the operation. */
 export function setUserOnboarded(value: boolean): void {
   try {
     localStorage.setItem(STORAGE_KEYS.HAS_ONBOARDED, value ? 'true' : 'false');
@@ -173,7 +164,6 @@ export function setUserOnboarded(value: boolean): void {
 }
 
 // Check if current dataset is demo data
-/** Is demo mode active. Uses localStorage.getItem to perform the operation. */
 export function isDemoModeActive(): boolean {
   try {
     return localStorage.getItem(STORAGE_KEYS.IS_DEMO_MODE) === 'true';
@@ -182,7 +172,6 @@ export function isDemoModeActive(): boolean {
   }
 }
 
-/** Set demo mode active. Uses localStorage.setItem, console.error to perform the operation. */
 export function setDemoModeActive(value: boolean): void {
   try {
     localStorage.setItem(STORAGE_KEYS.IS_DEMO_MODE, value ? 'true' : 'false');
@@ -459,7 +448,6 @@ export function postRecurringPaymentToExpenses(
   return updated;
 }
 
-/** Export database json. Uses Date, toISOString, loadTransactions to perform the operation. */
 export function exportDatabaseJSON(): void {
   const data = {
     appName: 'BruFin',
@@ -487,7 +475,6 @@ export function exportDatabaseJSON(): void {
   window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
-/** Export transactions csv. Uses loadTransactions, transactions.map, String to perform the operation. */
 export function exportTransactionsCSV(): void {
   const transactions = loadTransactions();
   const headers = [
@@ -505,7 +492,6 @@ export function exportTransactionsCSV(): void {
   const rows = transactions.map((t) => {
     const expCat = t.type === 'Expense' ? t.category : '';
     const incCat = t.type === 'Income' ? t.category : '';
-    /** Escape. Uses String, test, val.replace to perform the operation. */
     const escape = (value: unknown) => {
       let val = String(value ?? '');
       if (/^[\s\u0000-\u001f]*[=+@-]/.test(val)) val = `'${val}`;
@@ -563,7 +549,6 @@ export interface MemoryDiagnostics {
   isSupported: boolean;
 }
 
-/** Format bytes. Uses Math.floor, Math.log, Math.pow to perform the operation. */
 export function formatBytes(bytes: number): string {
   if (bytes === 0) return '0 B';
   const k = 1024;
@@ -572,7 +557,6 @@ export function formatBytes(bytes: number): string {
   return `${(bytes / Math.pow(k, i)).toFixed(1)} ${sizes[i]}`;
 }
 
-/** Get storage diagnostics. Uses getLocalDatabaseData, sectionMeta.map, Blob to perform the operation. */
 export async function getStorageDiagnostics(): Promise<StorageDiagnostics> {
   const data = getLocalDatabaseData();
   const sectionMeta: { name: string; key: keyof typeof data; value: unknown }[] = [
@@ -610,7 +594,6 @@ export async function getStorageDiagnostics(): Promise<StorageDiagnostics> {
   };
 }
 
-/** Get memory diagnostics. Uses toFixed, Math.min, Math.round to perform the operation. */
 export function getMemoryDiagnostics(): MemoryDiagnostics {
   try {
     const mem = (performance as unknown as { memory?: { usedJSHeapSize?: number; totalJSHeapSize?: number; jsHeapSizeLimit?: number } })?.memory;
@@ -769,7 +752,6 @@ export function archiveAndExportOldData(format: 'json' | 'csv' = 'json', cutoffM
       'Date',
       'Remarks',
     ];
-    /** Escape. Uses String, test, val.replace to perform the operation. */
     const escape = (value: unknown) => {
       let val = String(value ?? '');
       if (/^[\s\u0000-\u001f]*[=+@-]/.test(val)) val = `'${val}`;

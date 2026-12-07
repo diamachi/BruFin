@@ -47,3 +47,21 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      # Optional: mirror the same multi-arch image to Docker Hub for Portainer installs
+      # that prefer docker.io. Add DOCKERHUB_USERNAME and DOCKERHUB_TOKEN as repository
+      # secrets to enable this step; releases still publish to GHCR without them.
+      - name: Mirror to Docker Hub
+        if: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+          GHCR_TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          echo "$DOCKERHUB_TOKEN" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+          printf '%s\n' "$GHCR_TAGS" | while IFS= read -r source; do
+            [ -z "$source" ] && continue
+            target="diamachi/brufin:${source##*:}"
+            echo "Mirroring $source -> $target"
+            docker buildx imagetools create -t "$target" "$source"
+          done

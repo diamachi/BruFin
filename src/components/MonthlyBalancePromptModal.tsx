@@ -47,7 +47,6 @@ export const MonthlyBalancePromptModal: React.FC<Props> = ({
 
   if (!isOpen) return null;
 
-  /** Handle submit. Uses e.preventDefault, parseFloat, setError to perform the operation. */
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const s = parseFloat(startInput) || 0;
@@ -70,7 +69,6 @@ export const MonthlyBalancePromptModal: React.FC<Props> = ({
     onClose();
   };
 
-  /** Handle dismiss later. Uses setDismissedBalancePrompt, onClose to perform the operation. */
   const handleDismissLater = () => {
     if (mode === 'start_of_month') {
       setDismissedBalancePrompt(`prompt_start_${monthKey}`);
@@ -80,7 +78,6 @@ export const MonthlyBalancePromptModal: React.FC<Props> = ({
     onClose();
   };
 
-  /** Handle turn off feature. Uses confirm, setBalancePromptsEnabled, onDisablePrompts to perform the operation. */
   const handleTurnOffFeature = () => {
     if (confirm('Turn off monthly start/end balance prompts? You can re-enable this anytime in Settings.')) {
       setBalancePromptsEnabled(false);
@@ -111,7 +108,7 @@ export const MonthlyBalancePromptModal: React.FC<Props> = ({
                   ? 'End of Month Balance Check-in 📊'
                   : 'Update Total Liquid Balance'}
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 {formatMonthYear(monthKey)} • Cash & bank accounts combined
               </p>
             </div>
@@ -149,7 +146,7 @@ export const MonthlyBalancePromptModal: React.FC<Props> = ({
                 Starting Balance (1st of month)
               </label>
               {mode === 'start_of_month' && (
-                <span className="text-[10px] font-bold text-[var(--brufin-accent-ink)]">
+                <span className="text-[11px] font-bold text-[var(--brufin-accent-ink)]">
                   ★ Current Check-in
                 </span>
               )}
@@ -167,7 +164,7 @@ export const MonthlyBalancePromptModal: React.FC<Props> = ({
                 className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl pl-8 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-bold focus:outline-none focus:ring-1 focus:ring-[var(--brufin-accent-ink)]"
               />
             </div>
-            <p className="text-[10px] text-slate-400 mt-1">
+            <p className="text-[11px] text-slate-400 mt-1">
               Sum of all bank account balances & wallet cash on day 1.
             </p>
           </div>
@@ -179,7 +176,7 @@ export const MonthlyBalancePromptModal: React.FC<Props> = ({
                 Ending Balance (End of month)
               </label>
               {mode === 'end_of_month' && (
-                <span className="text-[10px] font-bold text-[var(--brufin-accent-ink)]">
+                <span className="text-[11px] font-bold text-[var(--brufin-accent-ink)]">
                   ★ Current Check-in
                 </span>
               )}
@@ -197,7 +194,7 @@ export const MonthlyBalancePromptModal: React.FC<Props> = ({
                 className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl pl-8 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-bold focus:outline-none focus:ring-1 focus:ring-[var(--brufin-accent-ink)]"
               />
             </div>
-            <p className="text-[10px] text-slate-400 mt-1">
+            <p className="text-[11px] text-slate-400 mt-1">
               Current or final liquid balance at the close of the month.
             </p>
           </div>
@@ -232,7 +229,7 @@ export const MonthlyBalancePromptModal: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={handleTurnOffFeature}
-                className="text-[10px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 underline cursor-pointer"
+                className="text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 underline cursor-pointer"
               >
                 Disable prompts
               </button>

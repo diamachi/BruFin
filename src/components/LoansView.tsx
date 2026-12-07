@@ -21,7 +21,6 @@ interface Props {
   onUpdateLoans: (loans: LoanItem[]) => void;
 }
 
-/** Render the loans view interface from its props and local React state; callbacks send user changes to the owning screen. */
 export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
   const [selectedLoanId, setSelectedLoanId] = useState<string>(loans[0]?.id || '');
   const [extraPayment, setExtraPayment] = useState<number>(1000);
@@ -94,7 +93,6 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
   const totalOutstanding = loans.reduce((sum, l) => sum + l.currentPrincipal, 0);
   const totalMonthlyEMI = loans.reduce((sum, l) => sum + l.monthlyPayment, 0);
 
-  /** Handle open add. Uses setEditingLoan, setFormName, setFormLender to perform the operation. */
   const handleOpenAdd = () => {
     setEditingLoan(null);
     setFormName('');
@@ -105,7 +103,6 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
     setIsModalOpen(true);
   };
 
-  /** Handle open edit. Uses setEditingLoan, setFormName, setFormLender to perform the operation. */
   const handleOpenEdit = (loan: LoanItem) => {
     setEditingLoan(loan);
     setFormName(loan.name);
@@ -116,7 +113,6 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
     setIsModalOpen(true);
   };
 
-  /** Handle save loan. Uses e.preventDefault, parseFloat, formName.trim to perform the operation. */
   const handleSaveLoan = (e: React.FormEvent) => {
     e.preventDefault();
     const principal = parseFloat(formPrincipal) || 0;
@@ -157,7 +153,6 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
     setIsModalOpen(false);
   };
 
-  /** Handle delete loan. Uses confirm, loans.filter, onUpdateLoans to perform the operation. */
   const handleDeleteLoan = (id: string) => {
     if (confirm('Delete this loan?')) {
       const updated = loans.filter((l) => l.id !== id);
@@ -179,7 +174,7 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
             </div>
             <div>
               <h2 className="text-sm font-bold text-slate-900 dark:text-[#F2F3F5] tracking-tight">Loans & Debt Payoff</h2>
-              <p className="text-[10px] text-slate-500 dark:text-[#A5ACB7]">Track liabilities and early payoff schedule</p>
+              <p className="text-[11px] text-slate-500 dark:text-[#A5ACB7]">Track liabilities and early payoff schedule</p>
             </div>
           </div>
           <div className="flex items-center space-x-1.5">
@@ -195,25 +190,25 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
 
         <div className="grid grid-cols-2 gap-3">
           <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44]">
-            <span className="text-[10px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider block">
               Total Outstanding Debt
             </span>
             <span className="text-xl sm:text-2xl font-black text-rose-600 dark:text-rose-400 mt-1 block">
               {formatINR(totalOutstanding)}
             </span>
-            <span className="text-[10px] text-slate-500 dark:text-[#A5ACB7] mt-0.5 block">
+            <span className="text-[11px] text-slate-500 dark:text-[#A5ACB7] mt-0.5 block">
               Across {loans.length} active loan{loans.length !== 1 ? 's' : ''}
             </span>
           </div>
 
           <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44]">
-            <span className="text-[10px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider block">
               Monthly EMI Commitment
             </span>
             <span className="text-xl sm:text-2xl font-black text-slate-800 dark:text-[#F2F3F5] mt-1 block">
               {formatINR(totalMonthlyEMI)}
             </span>
-            <span className="text-[10px] text-slate-500 dark:text-[#A5ACB7] mt-0.5 block">
+            <span className="text-[11px] text-slate-500 dark:text-[#A5ACB7] mt-0.5 block">
               Due each month
             </span>
           </div>
@@ -251,7 +246,7 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
                 }`}
               >
                 <span>{l.name}</span>
-                <span className="text-[10px] font-normal opacity-75">({formatINR(l.currentPrincipal)})</span>
+                <span className="text-[11px] font-normal opacity-75">({formatINR(l.currentPrincipal)})</span>
               </button>
             ))}
           </div>
@@ -278,9 +273,9 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
               {calculation && calculation.isValid ? (
                 <div className="space-y-6">
                   {/* Debt-free Announcement */}
-                  <div className="p-4 rounded-2xl bg-[var(--brufin-warm-soft)] dark:bg-[#1B1E22] border border-[var(--brufin-warm-border)] dark:border-[#363B44] flex items-center justify-between">
+                  <div className="p-4 rounded-2xl bg-[var(--brufin-positive-soft)] dark:bg-[#1B1E22] border border-[var(--brufin-positive-border)] dark:border-[#363B44] flex items-center justify-between">
                     <div className="space-y-1">
-                      <span className="text-[10px] font-bold text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-accent-ink)] uppercase tracking-wider flex items-center gap-1">
+                      <span className="text-[11px] font-bold text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)] uppercase tracking-wider flex items-center gap-1">
                         <CheckCircle2 className="w-3.5 h-3.5" /> Debt-Free Target Date
                       </span>
                       <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-[#F2F3F5]">
@@ -291,7 +286,7 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] text-slate-500 dark:text-[#A5ACB7] block uppercase font-bold">Total Interest</span>
+                      <span className="text-[11px] text-slate-500 dark:text-[#A5ACB7] block uppercase font-bold">Total Interest</span>
                       <span className="text-base font-bold text-rose-600 dark:text-rose-400">{formatINR(calculation.totalInterest)}</span>
                     </div>
                   </div>
@@ -318,7 +313,7 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
                         onChange={(e) => setExtraPayment(parseFloat(e.target.value))}
                         className="w-full cursor-pointer"
                       />
-                      <div className="flex items-center justify-between text-[10px] text-slate-400 dark:text-[#A5ACB7] font-medium px-0.5">
+                      <div className="flex items-center justify-between text-[11px] text-slate-400 dark:text-[#A5ACB7] font-medium px-0.5">
                         <span>+₹0</span>
                         <span>+₹7,500</span>
                         <span>+₹15,000 / mo</span>
@@ -336,15 +331,15 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
                   {/* Metric Breakdown Table */}
                   <div className="grid grid-cols-3 gap-2 text-center pt-2">
                     <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44]">
-                      <span className="text-[10px] text-slate-500 dark:text-[#A5ACB7] block uppercase font-medium">Principal</span>
+                      <span className="text-[11px] text-slate-500 dark:text-[#A5ACB7] block uppercase font-medium">Principal</span>
                       <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-[#F2F3F5]">{formatINR(activeLoan.currentPrincipal)}</span>
                     </div>
                     <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44]">
-                      <span className="text-[10px] text-slate-500 dark:text-[#A5ACB7] block uppercase font-medium">Total Interest</span>
+                      <span className="text-[11px] text-slate-500 dark:text-[#A5ACB7] block uppercase font-medium">Total Interest</span>
                       <span className="text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400">{formatINR(calculation.totalInterest)}</span>
                     </div>
                     <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44]">
-                      <span className="text-[10px] text-slate-500 dark:text-[#A5ACB7] block uppercase font-medium">Total Paid</span>
+                      <span className="text-[11px] text-slate-500 dark:text-[#A5ACB7] block uppercase font-medium">Total Paid</span>
                       <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#F2F3F5]">{formatINR(calculation.totalPayment)}</span>
                     </div>
                   </div>
@@ -374,7 +369,7 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
 
             <form onSubmit={handleSaveLoan} className="space-y-3">
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                <label className="block text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
                   Loan Name <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -388,7 +383,7 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                <label className="block text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
                   Lender / Bank
                 </label>
                 <input
@@ -402,7 +397,7 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
                     Current Principal (₹) <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -416,7 +411,7 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
                     Interest Rate (% p.a.) <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -432,7 +427,7 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                <label className="block text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
                   Monthly Payment (EMI) (₹) <span className="text-rose-500">*</span>
                 </label>
                 <input

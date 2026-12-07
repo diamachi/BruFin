@@ -71,7 +71,7 @@ export const DashboardView: React.FC<Props> = ({
 
   const remainingBudget = monthlyTarget - totalExpense;
   const isBudgetOvershot = remainingBudget < 0;
-  const targetSpentPercent = Math.min(100, Math.round((totalExpense / (monthlyTarget || 1)) * 100));
+  const spentPercent = Math.round((totalExpense / (monthlyTarget || 1)) * 100);
 
   // Unified Bank & Cash Balance for active month (single total balance)
   const unifiedBal = useMemo(() => {
@@ -88,17 +88,17 @@ export const DashboardView: React.FC<Props> = ({
       {/* 1. Greeting & EOM Banner */}
       <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] shadow-sm flex items-center justify-between gap-3 transition-colors">
         <div className="space-y-0.5 min-w-0">
-          <div className="flex items-center space-x-1.5 text-slate-500 dark:text-[#A5ACB7] text-[11px] font-semibold uppercase tracking-wider">
+          <div className="flex items-center space-x-1.5 text-slate-500 dark:text-[#A5ACB7] text-xs font-semibold uppercase tracking-wider">
             <Calendar className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Monitor • {greeting.dateText}</span>
+            <span className="truncate">Dashboard • {greeting.dateText}</span>
           </div>
           <p className="text-slate-900 dark:text-[#F2F3F5] text-sm sm:text-base font-bold truncate">
-            {greeting.daysLeft === 0 ? "Today is month end!" : `${greeting.daysLeft} more days to EOM`}
+            {greeting.daysLeft === 0 ? "Last day of the month!" : `${greeting.daysLeft} days left this month`}
           </p>
         </div>
         <div className="flex items-center space-x-3 text-right shrink-0">
           <div>
-            <span className="text-[10px] text-slate-400 dark:text-[#A5ACB7] block uppercase font-bold">Target</span>
+            <span className="text-[11px] text-slate-400 dark:text-[#A5ACB7] block uppercase font-bold">Target</span>
             <span className="text-sm sm:text-base font-black text-slate-700 dark:text-slate-200">{formatINR(monthlyTarget)}</span>
           </div>
         </div>
@@ -118,7 +118,7 @@ export const DashboardView: React.FC<Props> = ({
           <span className={`px-3 py-1 rounded-full text-xs font-bold border flex items-center gap-1.5 shrink-0 ${
             isBudgetOvershot
               ? 'bg-rose-100 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border-rose-200 dark:border-rose-800/40'
-              : 'bg-[var(--brufin-warm-soft)] dark:bg-[var(--brufin-accent-active)]/15 text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-accent-ink)] border-[var(--brufin-warm-border)] dark:border-[var(--brufin-accent-border)]/30'
+              : 'bg-[var(--brufin-positive-soft)] dark:bg-[var(--brufin-accent-active)]/15 text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)] border-[var(--brufin-positive-border)] dark:border-[var(--brufin-accent-border)]/30'
           }`}>
             {isBudgetOvershot ? (
               <>
@@ -137,16 +137,20 @@ export const DashboardView: React.FC<Props> = ({
         {/* Dynamic Status Message */}
         <div className="mb-4">
           <h2 className={`text-2xl sm:text-3xl font-black tracking-tight ${
-            isBudgetOvershot ? 'text-rose-700 dark:text-rose-400' : 'text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-accent-ink)]'
+            isBudgetOvershot ? 'text-rose-700 dark:text-rose-400' : 'text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]'
           }`}>
-            {isBudgetOvershot
-              ? `Overshot by ${formatINR(Math.abs(remainingBudget))}`
-              : `Free to spend ${formatINR(remainingBudget)}`}
+            {totalExpense === 0
+              ? 'No spending yet'
+              : isBudgetOvershot
+                ? `Overshot by ${formatINR(Math.abs(remainingBudget))}`
+                : `Free to spend ${formatINR(remainingBudget)}`}
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            {isBudgetOvershot
-              ? `Spending exceeded monthly target of ${formatINR(monthlyTarget)}.`
-              : `${formatINR(remainingBudget)} remaining of ${formatINR(monthlyTarget)} target.`}
+            {totalExpense === 0
+              ? 'Add your first expense to start tracking against your budget.'
+              : isBudgetOvershot
+                ? `Spending exceeded monthly target of ${formatINR(monthlyTarget)}.`
+                : `${formatINR(remainingBudget)} remaining of ${formatINR(monthlyTarget)} target.`}
           </p>
         </div>
 
@@ -160,18 +164,18 @@ export const DashboardView: React.FC<Props> = ({
               <span>Spent: {formatINR(totalExpense)}</span>
               <ArrowRight className="w-3 h-3 inline" />
             </button>
-            <span>{targetSpentPercent}%</span>
+            <span>{spentPercent}%</span>
           </div>
           <div className="w-full h-2 bg-slate-100 dark:bg-[#1B1E22] rounded-full overflow-hidden p-0.5 border border-[#E8E1DB] dark:border-[#363B44]">
             <div
               className={`h-full rounded-full transition-all duration-500 ${
-                targetSpentPercent > 100
+                spentPercent > 100
                   ? 'bg-rose-500 dark:bg-rose-400'
-                  : targetSpentPercent > 80
+                  : spentPercent > 80
                   ? 'bg-amber-500 dark:bg-amber-400'
-                  : 'bg-[var(--brufin-gold)] dark:bg-[var(--brufin-accent-active)]'
+                  : 'bg-[var(--brufin-positive-ink)] dark:bg-[var(--brufin-positive-ink)]'
               }`}
-              style={{ width: `${Math.min(100, targetSpentPercent)}%` }}
+              style={{ width: `${Math.min(100, spentPercent)}%` }}
             />
           </div>
         </div>
@@ -183,7 +187,7 @@ export const DashboardView: React.FC<Props> = ({
             className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] hover:bg-slate-100 dark:hover:bg-[#363C3A]/60 border border-[#E8E1DB] dark:border-[#363B44] flex items-center justify-between text-left transition-all group"
           >
             <div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold flex items-center gap-1">
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 uppercase font-bold flex items-center gap-1">
                 <ArrowDownLeft className="w-3 h-3 text-rose-500" /> Expenses
               </span>
               <span className="text-xs font-extrabold text-slate-800 dark:text-white block mt-0.5">{formatINR(totalExpense)}</span>
@@ -196,40 +200,15 @@ export const DashboardView: React.FC<Props> = ({
             className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] hover:bg-slate-100 dark:hover:bg-[#363C3A]/60 border border-[#E8E1DB] dark:border-[#363B44] flex items-center justify-between text-left transition-all group"
           >
             <div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold flex items-center gap-1">
-                <ArrowUpRight className="w-3 h-3 text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-accent-ink)]" /> Income
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 uppercase font-bold flex items-center gap-1">
+                <ArrowUpRight className="w-3 h-3 text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]" /> Income
               </span>
-              <span className="text-xs font-extrabold text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-accent-ink)] block mt-0.5">{formatINR(totalIncome)}</span>
+              <span className="text-xs font-extrabold text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)] block mt-0.5">{formatINR(totalIncome)}</span>
             </div>
             <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-slate-800 dark:group-hover:text-white transition-colors" />
           </button>
         </div>
       </div>
-
-      {/* 3. Dedicated Income Card */}
-      <button
-        type="button"
-        onClick={onNavigateToIncome}
-        className="w-full p-4 rounded-3xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] hover:border-slate-300 dark:hover:border-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)] focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#17191C] cursor-pointer transition-all shadow-sm flex items-center justify-between text-left group"
-      >
-        <div className="flex items-center space-x-3.5">
-          <div className="w-10 h-10 rounded-2xl bg-[var(--brufin-warm-soft)] dark:bg-[var(--brufin-accent-active)]/15 text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-accent-ink)] flex items-center justify-center border border-[var(--brufin-warm-border)] dark:border-[var(--brufin-accent-border)]/30">
-            <ArrowUpRight className="w-5 h-5" />
-          </div>
-          <div>
-            <h3 className="text-xs font-bold text-slate-800 dark:text-white group-hover:text-[var(--brufin-warm-ink)] dark:group-hover:text-[var(--brufin-accent-ink)] transition-colors">
-              Income Stream Overview
-            </h3>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              Salary, refunds, dividends & earnings
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center space-x-2">
-          <span className="text-base font-black text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-accent-ink)]">{formatINR(totalIncome)}</span>
-          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-slate-800 dark:group-hover:text-white transition-colors" />
-        </div>
-      </button>
 
       </div>
 
@@ -254,7 +233,7 @@ export const DashboardView: React.FC<Props> = ({
                   Bank & Cash Balance
                 </h3>
                 {unifiedBal.exists && unifiedDiff !== 0 && (
-                  <span className={`text-[9px] px-1.5 py-0.2 rounded font-extrabold ${
+                  <span className={`text-[10px] px-1.5 py-0.2 rounded font-extrabold ${
                     unifiedDiff >= 0
                       ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300'
                       : 'bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300'
@@ -263,7 +242,7 @@ export const DashboardView: React.FC<Props> = ({
                   </span>
                 )}
               </div>
-              <p className="text-[10px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 {selectedMonth === 'All' ? 'Latest recorded month' : formatMonthYear(activeMonthKey)}
               </p>
             </div>
@@ -273,14 +252,14 @@ export const DashboardView: React.FC<Props> = ({
             <span className="text-sm font-black text-[var(--brufin-accent-ink)] block">
               {formatINR(currentLiquidDisplay)}
             </span>
-            <span className="text-[9px] text-slate-400">Total Liquid</span>
+            <span className="text-[10px] text-slate-400">Total Liquid</span>
           </div>
         </div>
 
         {/* 2-Column Start & End Balance Display */}
         <div className="grid grid-cols-2 gap-2.5">
           <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB]/60 dark:border-[#363B44]">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
               Starting (1st of month)
             </span>
             <span className="text-sm font-bold text-slate-800 dark:text-slate-200 mt-0.5 block">
@@ -290,11 +269,11 @@ export const DashboardView: React.FC<Props> = ({
 
           <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB]/60 dark:border-[#363B44]">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
                 Ending / Current
               </span>
               {unifiedDiff !== 0 && (
-                <span className={`text-[9px] font-bold ${unifiedDiff >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                <span className={`text-[10px] font-bold ${unifiedDiff >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                   {unifiedDiff >= 0 ? `+${formatINR(unifiedDiff)}` : `-${formatINR(Math.abs(unifiedDiff))}`}
                 </span>
               )}
@@ -306,7 +285,7 @@ export const DashboardView: React.FC<Props> = ({
         </div>
 
         {unifiedBal.notes && (
-          <p className="text-[10px] text-slate-400 italic px-1">
+          <p className="text-[11px] text-slate-400 italic px-1">
             "{unifiedBal.notes}"
           </p>
         )}
@@ -316,7 +295,7 @@ export const DashboardView: React.FC<Props> = ({
           {onNavigateToBalances ? (
             <button
               onClick={onNavigateToBalances}
-              className="text-[10px] font-bold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 flex items-center gap-1"
+              className="text-[11px] font-bold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 flex items-center gap-1"
             >
               <span>Balance History</span>
               <ChevronRight className="w-3 h-3" />
@@ -328,7 +307,7 @@ export const DashboardView: React.FC<Props> = ({
           {onOpenUpdateBalance && (
             <button
               onClick={() => onOpenUpdateBalance(activeMonthKey)}
-              className="px-3 py-1.5 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white text-[11px] font-black shadow-sm flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white text-xs font-black shadow-sm flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
             >
               <Edit2 className="w-3 h-3 stroke-[2.5]" />
               <span>Update Balance</span>
@@ -350,7 +329,7 @@ export const DashboardView: React.FC<Props> = ({
             </div>
             <div>
               <p className="text-xs font-bold text-slate-800 dark:text-white">Credit Cards</p>
-              <p className="text-[10px] text-slate-500 dark:text-slate-400">{creditCards.length} cards tracked</p>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">{creditCards.length} cards tracked</p>
             </div>
           </div>
           <div className="flex items-center space-x-2">
@@ -371,7 +350,7 @@ export const DashboardView: React.FC<Props> = ({
               </div>
               <div>
                 <p className="text-xs font-bold text-slate-800 dark:text-white">Loans & Debt</p>
-                <p className="text-[10px] text-slate-500 dark:text-slate-400">Payoff Predictor</p>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">Payoff Predictor</p>
               </div>
             </div>
             <div className="flex items-center space-x-2">

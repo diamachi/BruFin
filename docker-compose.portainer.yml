@@ -1,7 +1,9 @@
 # Homelab deployment: pull a published image and retain the named data volume across container replacements.
+# The GitHub Actions release publishes ghcr.io/diamachi/brufin for every v* tag.
+# Docker Hub users can override BRUFIN_IMAGE with diamachi/brufin:v0.7.0.
 services:
   brufin:
-    image: ${BRUFIN_IMAGE:-diamachi/brufin:v0.6.2}
+    image: ${BRUFIN_IMAGE:-ghcr.io/diamachi/brufin:v0.7.0}
     container_name: brufin
     restart: unless-stopped
     environment:

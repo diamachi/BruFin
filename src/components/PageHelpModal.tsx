@@ -28,7 +28,7 @@ interface PageHelpInfo {
 
 const HELP_DATA: Record<string, PageHelpInfo> = {
   dashboard: {
-    title: 'Monitor',
+    title: 'Dashboard',
     tagline: 'Your overall financial cockpit for the month',
     icon: LayoutDashboard,
     whatItDoes: [
@@ -128,7 +128,6 @@ interface Props {
   onClose: () => void;
 }
 
-/** Render the page help modal interface from its props and local React state; callbacks send user changes to the owning screen. */
 export const PageHelpModal: React.FC<Props> = ({ tab, isOpen, onClose }) => {
   if (!isOpen) return null;
 
@@ -155,11 +154,11 @@ export const PageHelpModal: React.FC<Props> = ({ tab, isOpen, onClose }) => {
                 <h3 className="text-base font-extrabold text-slate-900 dark:text-[#F2F3F5] tracking-tight">
                   {info.title}
                 </h3>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] border border-[var(--brufin-accent-border)]/30">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] border border-[var(--brufin-accent-border)]/30">
                   Help & Guide
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-[#A5ACB7] mt-0.5 font-medium">
+              <p className="text-xs text-slate-500 dark:text-[#A5ACB7] mt-0.5 font-medium">
                 {info.tagline}
               </p>
             </div>
@@ -197,7 +196,7 @@ export const PageHelpModal: React.FC<Props> = ({ tab, isOpen, onClose }) => {
           <ol className="space-y-2 bg-white/70 dark:bg-[#1B1E22] p-3 rounded-2xl border border-[#E8E1DB] dark:border-[#363B44] text-xs text-slate-700 dark:text-[#F2F3F5]">
             {info.howToUse.map((step, idx) => (
               <li key={idx} className="flex items-start space-x-2.5">
-                <span className="w-4 h-4 rounded-full bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
+                <span className="w-4 h-4 rounded-full bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">
                   {idx + 1}
                 </span>
                 <span className="leading-relaxed">{step}</span>

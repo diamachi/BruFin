@@ -123,7 +123,6 @@ function openDatabase(): Promise<IDBDatabase> {
   return databasePromise;
 }
 
-/** Read legacy value. Uses localStorage.getItem, JSON.parse to perform the operation. */
 function readLegacyValue<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key);
@@ -133,7 +132,6 @@ function readLegacyValue<T>(key: string, fallback: T): T {
   }
 }
 
-/** Can remove legacy value. Uses localStorage.getItem, JSON.parse, Number.isFinite to perform the operation. */
 function canRemoveLegacyValue(key: string): boolean {
   try {
     const raw = localStorage.getItem(key);
@@ -146,7 +144,6 @@ function canRemoveLegacyValue(key: string): boolean {
   }
 }
 
-/** Normalize section. Uses return, Number.isFinite, Array.isArray to perform the operation. */
 function normalizeSection<K extends SectionName>(name: K, value: unknown): LocalDatabaseData[K] {
   if (name === 'monthlyTarget') {
     return (typeof value === 'number' && Number.isFinite(value) && value > 0
@@ -211,7 +208,6 @@ export async function initializeLocalDatabase(): Promise<void> {
   const { sections, transactions } = await new Promise<{ sections: StoredSection[]; transactions: Transaction[] }>((resolve, reject) => {
     let sectionRows: StoredSection[] | undefined;
     let transactionRows: Transaction[] | undefined;
-    /** Finish. Uses resolve to perform the operation. */
     const finish = () => {
       if (sectionRows && transactionRows) resolve({ sections: sectionRows, transactions: transactionRows });
     };
@@ -260,7 +256,6 @@ export async function initializeLocalDatabase(): Promise<void> {
   isInitialized = true;
 }
 
-/** Get local database data. Uses Error to perform the operation. */
 export function getLocalDatabaseData(): LocalDatabaseData {
   if (!isInitialized) throw new Error('Local database has not finished initializing.');
   return cachedData;
@@ -283,12 +278,10 @@ export function saveLocalDatabaseSections(updates: LocalDatabaseUpdates): Promis
   return operation;
 }
 
-/** Replace local database data. Uses saveLocalDatabaseSections to perform the operation. */
 export function replaceLocalDatabaseData(data: LocalDatabaseData): Promise<void> {
   return saveLocalDatabaseSections(data);
 }
 
-/** Load sync metadata. Uses openDatabase, database.transaction, transaction.objectStore to perform the operation. */
 export async function loadSyncMetadata<T>(key: string): Promise<T | null> {
   const database = await openDatabase();
   const transaction = database.transaction(SYNC_STORE, 'readonly');
@@ -299,7 +292,6 @@ export async function loadSyncMetadata<T>(key: string): Promise<T | null> {
   });
 }
 
-/** Save sync metadata. Uses openDatabase, database.transaction, transaction.objectStore to perform the operation. */
 export async function saveSyncMetadata<T>(key: string, value: T): Promise<void> {
   const database = await openDatabase();
   const transaction = database.transaction(SYNC_STORE, 'readwrite');

@@ -65,11 +65,9 @@ export const Navbar: React.FC<Props> = ({
         ?.focus({ preventScroll: true });
     });
 
-    /** Handle pointer down. Uses contains, setIsMonthMenuOpen to perform the operation. */
     const handlePointerDown = (event: PointerEvent) => {
       if (!monthMenuRef.current?.contains(event.target as Node)) setIsMonthMenuOpen(false);
     };
-    /** Handle key down. Uses setIsMonthMenuOpen, focus to perform the operation. */
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsMonthMenuOpen(false);
@@ -124,7 +122,7 @@ export const Navbar: React.FC<Props> = ({
                 type="button"
                 onClick={onOpenSettings}
                 aria-label={`Server sync status: ${syncLabel}. Open settings.`}
-                className={`${syncState === 'local' ? 'hidden sm:inline-flex' : 'inline-flex'} items-center px-1.5 py-0.5 rounded-full text-[9px] font-semibold border border-[#E8E1DB] dark:border-[#363B44] hover:ring-2 hover:ring-[var(--brufin-accent-ink)]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 ${
+                className={`${syncState === 'local' ? 'hidden sm:inline-flex' : 'inline-flex'} items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold border border-[#E8E1DB] dark:border-[#363B44] hover:ring-2 hover:ring-[var(--brufin-accent-ink)]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 ${
                 syncState === 'connected' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300' :
                 syncState === 'offline' || syncState === 'conflict' ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300' :
                 'bg-[var(--brufin-accent-soft)] dark:bg-[var(--brufin-accent-active)]/15 text-[var(--brufin-accent-ink)]'
@@ -133,7 +131,7 @@ export const Navbar: React.FC<Props> = ({
                 <span className={syncState === 'local' ? '' : 'hidden sm:inline'}>{syncLabel}</span>
               </button>
             </div>
-            <p className="text-[9px] sm:text-[10px] text-slate-500 dark:text-[#A5ACB7] font-medium tracking-tight mt-0.5 truncate hidden xs:block">
+            <p className="text-[10px] sm:text-[11px] text-slate-500 dark:text-[#A5ACB7] font-medium tracking-tight mt-0.5 truncate hidden xs:block">
               Brewing calm finances
             </p>
           </div>
@@ -166,7 +164,7 @@ export const Navbar: React.FC<Props> = ({
               aria-haspopup="listbox"
               aria-expanded={isMonthMenuOpen}
               aria-controls="month-selector-listbox"
-              className="flex h-[34px] w-[120px] items-center gap-1.5 rounded-xl border border-[#E8E1DB] bg-white/95 px-2 text-left text-[11px] font-semibold text-slate-800 shadow-sm transition-colors hover:border-[#D8C8BC] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 dark:border-[#363B44] dark:bg-[#22252A] dark:text-[#F2F3F5] dark:hover:border-[#4A505A] dark:hover:bg-[#2B3037] sm:h-[36px] sm:w-[152px] sm:gap-2 sm:px-2.5 sm:text-xs"
+              className="flex h-[34px] w-[120px] items-center gap-1.5 rounded-xl border border-[#E8E1DB] bg-white/95 px-2 text-left text-xs font-semibold text-slate-800 shadow-sm transition-colors hover:border-[#D8C8BC] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 dark:border-[#363B44] dark:bg-[#22252A] dark:text-[#F2F3F5] dark:hover:border-[#4A505A] dark:hover:bg-[#2B3037] sm:h-[36px] sm:w-[152px] sm:gap-2 sm:px-2.5 sm:text-xs"
             >
               <Calendar className="h-3.5 w-3.5 shrink-0 text-[var(--brufin-accent-ink)]" />
               <span className="min-w-0 flex-1 truncate">{formatMonthYearShort(selectedMonth)}</span>
@@ -201,7 +199,7 @@ export const Navbar: React.FC<Props> = ({
               }`}
             >
               <div className="overflow-hidden rounded-2xl border border-[#E8E1DB] bg-[#F7F6F3]/95 p-1.5 shadow-xl shadow-slate-900/10 backdrop-blur-xl dark:border-[#363B44] dark:bg-[#202328]/95 dark:shadow-black/40">
-                <div className="px-2.5 pb-1.5 pt-2 text-[9px] font-bold tracking-[0.14em] text-slate-400 dark:text-slate-500">
+                <div className="px-2.5 pb-1.5 pt-2 text-[10px] font-bold tracking-[0.14em] text-slate-400 dark:text-slate-500">
                   FILTER BY MONTH
                 </div>
                 <div className="max-h-[min(60vh,20rem)] overflow-y-auto overscroll-contain scrollbar-none">
@@ -225,7 +223,7 @@ export const Navbar: React.FC<Props> = ({
 
                   {Object.entries(monthsByYear).map(([year, months]) => (
                     <div key={year} role="group" aria-label={year}>
-                      <div className="px-2.5 pb-1 pt-3 text-[9px] font-bold tracking-wider text-slate-400 dark:text-slate-500">
+                      <div className="px-2.5 pb-1 pt-3 text-[10px] font-bold tracking-wider text-slate-400 dark:text-slate-500">
                         {year}
                       </div>
                       {months.map((month) => (

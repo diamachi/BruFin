@@ -1,11 +1,11 @@
 /**
  * Creates or edits transactions. Form state is initialized from an existing record or defaults, validated, and passed to onSave.
  */
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Check, RotateCcw } from 'lucide-react';
 import { Transaction, TransactionType, CreditCard, PaymentMethodItem } from '../types';
-import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, getCategoryMeta, getCategoryOptions, getPaymentModes } from '../utils/categories';
+import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, getCategoryMeta, getCategoryOptions, getPaymentModes, getThemedCategoryColor } from '../utils/categories';
 import { getTodayDateString, getCurrentTimestampString } from '../utils/dateUtils';
 import { CategoryIcon } from './CategoryIcon';
 
@@ -42,6 +42,7 @@ export const QuickAddModal: React.FC<Props> = ({
   const [date, setDate] = useState<string>(getTodayDateString());
   const [remarks, setRemarks] = useState<string>('');
   const [error, setError] = useState<string>('');
+  const amountRef = useRef<HTMLInputElement>(null);
 
   const paymentModes = useMemo(() => getPaymentModes(creditCards, paymentMethods), [creditCards, paymentMethods]);
   const categories = useMemo(
@@ -66,7 +67,17 @@ export const QuickAddModal: React.FC<Props> = ({
     }
   }, [initialData, isOpen]);
 
-  /** Handle clear. Uses setType, setCategory, getCategoryOptions to perform the operation. */
+  // Close on Escape and focus the amount field when the modal opens.
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    requestAnimationFrame(() => amountRef.current?.focus());
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   const handleClear = () => {
     setType('Expense');
     setCategory(getCategoryOptions('Expense', expenseCategories)[0]?.name || EXPENSE_CATEGORIES[0].name);
@@ -80,7 +91,6 @@ export const QuickAddModal: React.FC<Props> = ({
     setError('');
   };
 
-  /** Handle type change. Uses setType, getCategoryOptions, setCategory to perform the operation. */
   const handleTypeChange = (newType: TransactionType) => {
     setType(newType);
     const categoryNames = newType === 'Expense' ? expenseCategories : incomeCategories;
@@ -88,13 +98,10 @@ export const QuickAddModal: React.FC<Props> = ({
     setCategory(options[0]?.name || (newType === 'Expense' ? EXPENSE_CATEGORIES[0].name : INCOME_CATEGORIES[0].name));
   };
 
-  /** Handle quick amount. Uses parseFloat, setAmount, toString to perform the operation. */
   const handleQuickAmount = (val: number) => {
-    const current = parseFloat(amount) || 0;
-    setAmount((current + val).toString());
+    setAmount(val.toString());
   };
 
-  /** Handle submit. Uses e.preventDefault, parseFloat, isNaN to perform the operation. */
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const numAmount = parseFloat(amount);
@@ -124,7 +131,7 @@ export const QuickAddModal: React.FC<Props> = ({
   if (!isOpen) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 transition-all animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 transition-all animate-fadeIn" onClick={onClose}>
       <div 
         className="w-full max-w-lg max-h-[92vh] sm:max-h-[85vh] bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden text-slate-800 dark:text-slate-100"
         onClick={(e) => e.stopPropagation()}
@@ -194,6 +201,7 @@ export const QuickAddModal: React.FC<Props> = ({
                 ₹
               </div>
               <input
+                ref={amountRef}
                 type="number"
                 step="any"
                 placeholder="0.00"
@@ -212,9 +220,9 @@ export const QuickAddModal: React.FC<Props> = ({
                   key={quickVal}
                   type="button"
                   onClick={() => handleQuickAmount(quickVal)}
-                  className="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-[#17191C] hover:bg-slate-200 dark:hover:bg-[#272B2A] text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap border border-[#E8E1DB] dark:border-[#363B44] transition-colors text-[11px] cursor-pointer"
+                  className="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-[#17191C] hover:bg-slate-200 dark:hover:bg-[#272B2A] text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap border border-[#E8E1DB] dark:border-[#363B44] transition-colors text-xs cursor-pointer"
                 >
-                  +{quickVal}
+                  ₹{quickVal}
                 </button>
               ))}
             </div>
@@ -226,7 +234,7 @@ export const QuickAddModal: React.FC<Props> = ({
               <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 {type} Category <span className="text-rose-500">*</span>
               </label>
-              <span className="text-[11px] text-slate-500 truncate max-w-[180px]">{category}</span>
+              <span className="text-xs text-slate-500 truncate max-w-[180px]">{category}</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-44 overflow-y-auto pr-1">
               {categoryOptions.map((c) => {
@@ -243,8 +251,8 @@ export const QuickAddModal: React.FC<Props> = ({
                     }`}
                   >
                     <div
-                      className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0"
-                      style={{ backgroundColor: `${c.color}20`, color: c.color }}
+                      className="category-chip w-6 h-6 rounded-lg flex items-center justify-center shrink-0"
+                      style={{ '--cat-color': getThemedCategoryColor(c.name, c.color) } as React.CSSProperties}
                     >
                       <CategoryIcon name={c.icon} className="w-3.5 h-3.5" />
                     </div>
@@ -286,7 +294,7 @@ export const QuickAddModal: React.FC<Props> = ({
                     key={i}
                     type="button"
                     onClick={() => setDescription(desc)}
-                    className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#1B1E22] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] cursor-pointer"
+                    className="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#1B1E22] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] cursor-pointer"
                   >
                     {desc}
                   </button>
@@ -301,7 +309,7 @@ export const QuickAddModal: React.FC<Props> = ({
               <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Payment Mode <span className="text-rose-500">*</span>
               </label>
-              <span className="text-[11px] text-slate-500 truncate max-w-[200px]">{paymentMode}</span>
+              <span className="text-xs text-slate-500 truncate max-w-[200px]">{paymentMode}</span>
             </div>
             <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1">
               {paymentModes.map((pm) => {
@@ -344,7 +352,7 @@ export const QuickAddModal: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={() => setDate(getTodayDateString())}
-                  className="text-[10px] px-2 py-0.5 rounded bg-slate-100 dark:bg-[#1B1E22] text-slate-600 dark:text-slate-300 hover:bg-slate-200 cursor-pointer"
+                  className="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-[#1B1E22] text-slate-600 dark:text-slate-300 hover:bg-slate-200 cursor-pointer"
                 >
                   Today
                 </button>

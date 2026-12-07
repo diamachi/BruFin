@@ -4,7 +4,7 @@
 import { CreditCard, PaymentMethodItem } from '../types';
 
 export const EXPENSE_CATEGORIES = [
-  { name: 'Dining out / Food Delivery', icon: 'Utensils', color: '#EF6448', bg: 'bg-orange-50 dark:bg-[var(--brufin-accent-bg)]/15 text-orange-700 dark:text-[var(--brufin-accent-ink)]' },
+  { name: 'Dining out / Food Delivery', icon: 'Utensils', color: '#E07053', bg: 'bg-orange-50 dark:bg-[var(--brufin-accent-bg)]/15 text-orange-700 dark:text-[var(--brufin-accent-ink)]' },
   { name: 'Groceries', icon: 'ShoppingCart', color: '#8C6845', bg: 'bg-[#FDF6F0] dark:bg-[#1C1F1E] text-[#7A532E] dark:text-[#D4A373]' },
   { name: 'Rent / Maintenance', icon: 'Home', color: '#6E6259', bg: 'bg-[#FFF8F3] dark:bg-[#1C1F1E] text-slate-700 dark:text-[#F4F6F5]' },
   { name: 'Utilities - Electricity / Gas / Internet', icon: 'Zap', color: '#C28E58', bg: 'bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300' },
@@ -15,14 +15,14 @@ export const EXPENSE_CATEGORIES = [
   { name: 'Gifts', icon: 'Gift', color: '#A85A48', bg: 'bg-orange-50 dark:bg-orange-950/30 text-orange-700 dark:text-orange-300' },
   { name: 'Travel', icon: 'Plane', color: '#A65B2E', bg: 'bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300' },
   { name: 'Insurance', icon: 'ShieldCheck', color: '#7D7065', bg: 'bg-[#FFF8F3] dark:bg-[#1C1F1E] text-slate-700 dark:text-[#F4F6F5]' },
-  { name: 'Loan EMI', icon: 'BadgePercent', color: '#EF6448', bg: 'bg-[var(--brufin-accent-soft)]/40 dark:bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)]' },
+  { name: 'Loan EMI', icon: 'BadgePercent', color: '#E07053', bg: 'bg-[var(--brufin-accent-soft)]/40 dark:bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)]' },
   { name: 'Other', icon: 'MoreHorizontal', color: '#78716C', bg: 'bg-stone-100 dark:bg-[#1C1F1E] text-stone-700 dark:text-stone-300' },
 ];
 
 export const INCOME_CATEGORIES = [
-  { name: 'Salary', icon: 'Briefcase', color: '#EF6448', bg: 'bg-[var(--brufin-warm-soft)] dark:bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-accent-ink)]' },
+  { name: 'Salary', icon: 'Briefcase', color: '#E07053', bg: 'bg-[var(--brufin-positive-soft)] dark:bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]' },
   { name: 'Cashback / Refunds', icon: 'RefreshCw', color: '#C47D52', bg: 'bg-orange-50 dark:bg-orange-950/30 text-orange-700 dark:text-orange-300' },
-  { name: 'Interest', icon: 'TrendingUp', color: '#EF6448', bg: 'bg-[var(--brufin-warm-soft)] dark:bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-accent-ink)]' },
+  { name: 'Interest', icon: 'TrendingUp', color: '#E07053', bg: 'bg-[var(--brufin-positive-soft)] dark:bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]' },
   { name: 'Dividend', icon: 'Award', color: '#C28E58', bg: 'bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300' },
   { name: 'Gifts', icon: 'Gift', color: '#B86B77', bg: 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300' },
   { name: 'Other', icon: 'MoreHorizontal', color: '#78716C', bg: 'bg-stone-100 dark:bg-[#1C1F1E] text-stone-700 dark:text-stone-300' },
@@ -30,11 +30,12 @@ export const INCOME_CATEGORIES = [
 
 export type TransactionCategoryType = 'Expense' | 'Income';
 
-/** Get themed category color. Uses reduce, character.charCodeAt, var to perform the operation. */
 export function getThemedCategoryColor(name: string, color: string): string {
-  if (typeof document === 'undefined' || document.documentElement.dataset.palette !== 'monochrome') return color;
-  const index = [...name].reduce((sum, character) => sum + character.charCodeAt(0), 0) % 13 + 1;
-  return `var(--chart-color-${index})`;
+  if (typeof document !== 'undefined' && document.documentElement.dataset.palette === 'monochrome') {
+    const index = [...name].reduce((sum, character) => sum + character.charCodeAt(0), 0) % 13 + 1;
+    return `var(--chart-color-${index})`;
+  }
+  return color;
 }
 
 const CUSTOM_CATEGORY_STYLES = [
@@ -44,7 +45,6 @@ const CUSTOM_CATEGORY_STYLES = [
   { icon: 'Tag', color: '#AF8054', bg: 'bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300' },
 ];
 
-/** Get category options. Uses defaults.map, selectedNames.map, knownCategories.find to perform the operation. */
 export function getCategoryOptions(type: TransactionCategoryType, names?: string[]) {
   const defaults = type === 'Expense' ? EXPENSE_CATEGORIES : INCOME_CATEGORIES;
   const selectedNames = names ?? defaults.map((category) => category.name);
@@ -63,7 +63,6 @@ export const DEFAULT_BASE_PAYMENT_MODES: PaymentMethodItem[] = [
   { id: 'pm_other', name: 'Other', type: 'other', icon: 'HelpCircle' }
 ];
 
-/** Get payment modes. Uses cardList.map, name.replace, base.filter to perform the operation. */
 export function getPaymentModes(creditCards?: CreditCard[], baseMethods?: PaymentMethodItem[]) {
   const base = (baseMethods && baseMethods.length > 0) ? baseMethods : DEFAULT_BASE_PAYMENT_MODES;
   const cardList = creditCards || [];
@@ -88,7 +87,6 @@ export function getPaymentModes(creditCards?: CreditCard[], baseMethods?: Paymen
 
 export const PAYMENT_MODES = getPaymentModes();
 
-/** Get category meta. Uses list.find, name.toLowerCase, categoryName.toLowerCase to perform the operation. */
 export function getCategoryMeta(categoryName: string, isIncome: boolean = false) {
   const list = isIncome ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
   const match = list.find(c => c.name.toLowerCase() === categoryName.toLowerCase())

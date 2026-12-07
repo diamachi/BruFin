@@ -59,7 +59,6 @@ export const InvestmentsView: React.FC<Props> = ({
   const totalPortfolioInvested = investments.reduce((sum, i) => sum + i.investedAmount, 0);
 
   // Handlers for manual investment updates
-  /** Handle open add modal. Uses setEditingItem, setFormType, setFormName to perform the operation. */
   const handleOpenAddModal = (type: InvestmentType) => {
     setEditingItem(null);
     setFormType(type);
@@ -71,7 +70,6 @@ export const InvestmentsView: React.FC<Props> = ({
     setIsModalOpen(true);
   };
 
-  /** Handle open edit modal. Uses setEditingItem, setFormType, setFormName to perform the operation. */
   const handleOpenEditModal = (item: InvestmentItem) => {
     setEditingItem(item);
     setFormType(item.type);
@@ -83,7 +81,6 @@ export const InvestmentsView: React.FC<Props> = ({
     setIsModalOpen(true);
   };
 
-  /** Handle save investment. Uses e.preventDefault, parseFloat, formName.trim to perform the operation. */
   const handleSaveInvestment = (e: React.FormEvent) => {
     e.preventDefault();
     const invNum = parseFloat(formInvested) || 0;
@@ -125,7 +122,6 @@ export const InvestmentsView: React.FC<Props> = ({
     setIsModalOpen(false);
   };
 
-  /** Handle delete investment. Uses confirm, onUpdateInvestments, investments.filter to perform the operation. */
   const handleDeleteInvestment = (id: string) => {
     if (confirm('Delete this investment item?')) {
       onUpdateInvestments(investments.filter((i) => i.id !== id));
@@ -141,7 +137,7 @@ export const InvestmentsView: React.FC<Props> = ({
           role="tab"
           aria-selected={activeSubTab === 'investments'}
           onClick={() => setActiveSubTab('investments')}
-          className={`flex-1 min-w-0 py-2 px-1.5 sm:px-3 rounded-xl text-[10px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
+          className={`flex-1 min-w-0 py-2 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
             activeSubTab === 'investments'
               ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
               : 'text-slate-500 dark:text-[#A5ACB7] hover:text-slate-900 dark:hover:text-[#F2F3F5]'
@@ -156,7 +152,7 @@ export const InvestmentsView: React.FC<Props> = ({
           role="tab"
           aria-selected={activeSubTab === 'loans'}
           onClick={() => setActiveSubTab('loans')}
-          className={`flex-1 min-w-0 py-2 px-1.5 sm:px-3 rounded-xl text-[10px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
+          className={`flex-1 min-w-0 py-2 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
             activeSubTab === 'loans'
               ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
               : 'text-slate-500 dark:text-[#A5ACB7] hover:text-slate-900 dark:hover:text-[#F2F3F5]'
@@ -171,7 +167,7 @@ export const InvestmentsView: React.FC<Props> = ({
           role="tab"
           aria-selected={activeSubTab === 'calculator'}
           onClick={() => setActiveSubTab('calculator')}
-          className={`flex-1 min-w-0 py-2 px-1.5 sm:px-3 rounded-xl text-[10px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
+          className={`flex-1 min-w-0 py-2 px-1.5 sm:px-3 rounded-xl text-[11px] sm:text-xs font-bold flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
             activeSubTab === 'calculator'
               ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
               : 'text-slate-500 dark:text-[#A5ACB7] hover:text-slate-900 dark:hover:text-[#F2F3F5]'
@@ -195,14 +191,14 @@ export const InvestmentsView: React.FC<Props> = ({
                 <h2 className="text-sm font-bold text-slate-900 dark:text-[#F2F3F5] tracking-tight truncate">
                   Total Portfolio Invested
                 </h2>
-                <p className="text-[10px] sm:text-[11px] text-slate-500 dark:text-[#A5ACB7] truncate">
+                <p className="text-[11px] sm:text-xs text-slate-500 dark:text-[#A5ACB7] truncate">
                   Across {investments.length} active holdings in 4 asset classes
                 </p>
               </div>
             </div>
 
             <div className="p-4 rounded-2xl bg-[#F7F6F3]/60 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44]">
-              <span className="text-[10px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider block">
                 Total Invested Capital
               </span>
               <span className="text-2xl sm:text-3xl font-black text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] mt-1 block">
@@ -220,7 +216,7 @@ export const InvestmentsView: React.FC<Props> = ({
                   <PieChart className="w-4 h-4 text-[var(--brufin-accent-ink)]" />
                   <div>
                     <h3 className="text-sm font-bold text-slate-900 dark:text-[#F2F3F5] tracking-tight">Mutual Funds</h3>
-                    <p className="text-[10px] text-slate-500 dark:text-[#A5ACB7]">{mutualFunds.length} active holdings</p>
+                    <p className="text-[11px] text-slate-500 dark:text-[#A5ACB7]">{mutualFunds.length} active holdings</p>
                   </div>
                 </div>
                 <button
@@ -237,7 +233,7 @@ export const InvestmentsView: React.FC<Props> = ({
                   <div key={fund.id} className="py-2.5 px-2 hover:bg-slate-50/60 dark:hover:bg-[#363C3A]/30 rounded-2xl transition-colors flex items-center justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] truncate">{fund.name}</p>
-                      <p className="text-[10px] text-slate-500 dark:text-[#A5ACB7] mt-0.5 truncate">
+                      <p className="text-[11px] text-slate-500 dark:text-[#A5ACB7] mt-0.5 truncate">
                         {fund.institution || 'Mutual Fund'}
                       </p>
                     </div>
@@ -261,7 +257,7 @@ export const InvestmentsView: React.FC<Props> = ({
                   <Landmark className="w-4 h-4 text-[var(--brufin-accent-ink)]" />
                   <div>
                     <h3 className="text-sm font-bold text-slate-900 dark:text-[#F2F3F5] tracking-tight">Fixed Deposits (FDs)</h3>
-                    <p className="text-[10px] text-slate-500 dark:text-[#A5ACB7]">{fds.length} active deposits</p>
+                    <p className="text-[11px] text-slate-500 dark:text-[#A5ACB7]">{fds.length} active deposits</p>
                   </div>
                 </div>
                 <button
@@ -278,7 +274,7 @@ export const InvestmentsView: React.FC<Props> = ({
                   <div key={fd.id} className="py-2.5 px-2 hover:bg-slate-50/60 dark:hover:bg-[#363C3A]/30 rounded-2xl transition-colors flex items-center justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] truncate">{fd.name}</p>
-                      <p className="text-[10px] text-slate-500 dark:text-[#A5ACB7] mt-0.5 truncate">
+                      <p className="text-[11px] text-slate-500 dark:text-[#A5ACB7] mt-0.5 truncate">
                         {fd.interestRate ? `${fd.interestRate}% p.a.` : 'Fixed Deposit'} {fd.maturityDate && `• Due ${fd.maturityDate}`}
                       </p>
                     </div>
@@ -302,7 +298,7 @@ export const InvestmentsView: React.FC<Props> = ({
                   <ShieldCheck className="w-4 h-4 text-[var(--brufin-accent-ink)]" />
                   <div>
                     <h3 className="text-sm font-bold text-slate-900 dark:text-[#F2F3F5] tracking-tight">Provident Fund (EPF / PPF)</h3>
-                    <p className="text-[10px] text-slate-500 dark:text-[#A5ACB7]">Govt guaranteed retirement corpus</p>
+                    <p className="text-[11px] text-slate-500 dark:text-[#A5ACB7]">Govt guaranteed retirement corpus</p>
                   </div>
                 </div>
                 <button
@@ -319,7 +315,7 @@ export const InvestmentsView: React.FC<Props> = ({
                   <div key={pf.id} className="py-2.5 px-2 hover:bg-slate-50/60 dark:hover:bg-[#363C3A]/30 rounded-2xl transition-colors flex items-center justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] truncate">{pf.name}</p>
-                      <p className="text-[10px] text-slate-500 dark:text-[#A5ACB7] mt-0.5 truncate">
+                      <p className="text-[11px] text-slate-500 dark:text-[#A5ACB7] mt-0.5 truncate">
                         {pf.interestRate || 8.25}% p.a. {pf.institution && `• ${pf.institution}`}
                       </p>
                     </div>
@@ -343,7 +339,7 @@ export const InvestmentsView: React.FC<Props> = ({
                   <Building className="w-4 h-4 text-[var(--brufin-accent-ink)]" />
                   <div>
                     <h3 className="text-sm font-bold text-slate-900 dark:text-[#F2F3F5] tracking-tight">Direct Stocks & Equity</h3>
-                    <p className="text-[10px] text-slate-500 dark:text-[#A5ACB7]">Currently ₹0 • Ready for future investments</p>
+                    <p className="text-[11px] text-slate-500 dark:text-[#A5ACB7]">Currently ₹0 • Ready for future investments</p>
                   </div>
                 </div>
                 <button
@@ -358,7 +354,7 @@ export const InvestmentsView: React.FC<Props> = ({
               {stocks.length === 0 ? (
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] text-center space-y-1.5">
                   <p className="text-xs text-slate-700 dark:text-[var(--brufin-accent-ink)] font-medium">No direct stock holdings yet</p>
-                  <p className="text-[10px] text-slate-500 dark:text-[#A5ACB7]">
+                  <p className="text-[11px] text-slate-500 dark:text-[#A5ACB7]">
                     Total Stock Value: ₹0. When you purchase equities, tap "Add Stock" to track your portfolio.
                   </p>
                 </div>
@@ -368,7 +364,7 @@ export const InvestmentsView: React.FC<Props> = ({
                     <div key={stock.id} className="py-2.5 px-2 hover:bg-slate-50/60 dark:hover:bg-[#363C3A]/30 rounded-2xl transition-colors flex items-center justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <p className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] truncate">{stock.name}</p>
-                        <p className="text-[10px] text-slate-500 dark:text-[#A5ACB7] mt-0.5 truncate">
+                        <p className="text-[11px] text-slate-500 dark:text-[#A5ACB7] mt-0.5 truncate">
                           {stock.institution || 'Direct Equity'}
                         </p>
                       </div>
@@ -426,7 +422,7 @@ export const InvestmentsView: React.FC<Props> = ({
 
             <form onSubmit={handleSaveInvestment} className="space-y-3">
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                <label className="block text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
                   Name / Scheme
                 </label>
                 <input
@@ -441,7 +437,7 @@ export const InvestmentsView: React.FC<Props> = ({
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
                     Invested Amount (₹) <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -454,7 +450,7 @@ export const InvestmentsView: React.FC<Props> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                  <label className="block text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
                     Platform / Institution
                   </label>
                   <input
@@ -470,7 +466,7 @@ export const InvestmentsView: React.FC<Props> = ({
               {(formType === 'fd' || formType === 'pf') && (
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-[10px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                    <label className="block text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
                       Interest Rate (% p.a.)
                     </label>
                     <input
@@ -483,7 +479,7 @@ export const InvestmentsView: React.FC<Props> = ({
                   </div>
                   {formType === 'fd' && (
                     <div>
-                      <label className="block text-[10px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                      <label className="block text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
                         Maturity Date
                       </label>
                       <input

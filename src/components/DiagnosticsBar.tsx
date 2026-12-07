@@ -16,14 +16,12 @@ interface Props {
   onOpenDetails: () => void;
 }
 
-/** Render the diagnostics bar interface from its props and local React state; callbacks send user changes to the owning screen. */
 export const DiagnosticsBar: React.FC<Props> = ({ onOpenDetails }) => {
   const [storage, setStorage] = useState<StorageDiagnostics | null>(null);
   const [memory, setMemory] = useState<MemoryDiagnostics | null>(null);
   const [archivable, setArchivable] = useState<ArchivableInfo | null>(null);
 
   useEffect(() => {
-    /** Update metrics. Uses getStorageDiagnostics, then, console.error to perform the operation. */
     const updateMetrics = () => {
       void getStorageDiagnostics().then(setStorage).catch((error) => console.error('Could not estimate local database storage', error));
       setMemory(getMemoryDiagnostics());
@@ -43,19 +41,19 @@ export const DiagnosticsBar: React.FC<Props> = ({ onOpenDetails }) => {
       : memory.status === 'moderate'
       ? 'bg-amber-500'
       : 'bg-emerald-500';
-  const capsuleStyle = 'inline-flex items-center gap-1.5 rounded-full border border-[#E8E1DB] bg-white/80 px-2 py-1.5 text-[10px] font-semibold leading-none text-slate-600 shadow-sm dark:border-[#363B44] dark:bg-[#25292F]/90 dark:text-slate-200';
+  const capsuleStyle = 'inline-flex items-center gap-1.5 rounded-full border border-[#E8E1DB] bg-white/80 px-2 py-1.5 text-[11px] font-semibold leading-none text-slate-600 shadow-sm dark:border-[#363B44] dark:bg-[#25292F]/90 dark:text-slate-200';
 
   return (
     <div className="w-[min(17rem,calc(100vw-1.5rem))] space-y-2" aria-label="Local diagnostics">
       <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-1.5 text-[9px] font-bold tracking-[0.12em] text-slate-500 dark:text-slate-400">
+        <div className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.12em] text-slate-500 dark:text-slate-400">
           <span className={`h-1.5 w-1.5 rounded-full ${ramStatusColor}`} />
           LIVE DEVICE HEALTH
         </div>
         <button
           type="button"
           onClick={onOpenDetails}
-          className="text-[10px] font-bold text-[var(--brufin-accent-ink)] transition-colors hover:text-[var(--brufin-accent-ink)] dark:text-[var(--brufin-accent-ink)] dark:hover:text-[var(--brufin-accent-ink)]"
+          className="text-[11px] font-bold text-[var(--brufin-accent-ink)] transition-colors hover:text-[var(--brufin-accent-ink)] dark:text-[var(--brufin-accent-ink)] dark:hover:text-[var(--brufin-accent-ink)]"
         >
           Details
         </button>
@@ -88,7 +86,7 @@ export const DiagnosticsBar: React.FC<Props> = ({ onOpenDetails }) => {
           <button
             type="button"
             onClick={onOpenDetails}
-            className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2 py-1.5 text-[10px] font-semibold leading-none text-amber-800 transition-colors hover:bg-amber-100 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200 dark:hover:bg-amber-950/70"
+            className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2 py-1.5 text-[11px] font-semibold leading-none text-amber-800 transition-colors hover:bg-amber-100 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200 dark:hover:bg-amber-950/70"
             title="Older records are ready to review in diagnostics"
           >
             <AlertTriangle className="h-3.5 w-3.5" />

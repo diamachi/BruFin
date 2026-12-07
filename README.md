@@ -13,8 +13,10 @@ BruFin helps you track day-to-day spending and keep an eye on your wider financi
   <a href="#screenshots">Screenshots</a> ·
   <a href="#features">Features</a> ·
   <a href="#privacy--data-storage">Privacy &amp; storage</a> ·
-  <a href="#run-on-the-web">Run on the web</a> ·
-  <a href="#build-for-android">Build for Android</a>
+  <a href="#get-brufin">Get BruFin</a> ·
+  <a href="#self-hosting">Self-hosting</a> ·
+  <a href="#updating-brufin">Updating</a> ·
+  <a href="#development">Development</a>
 </p>
 
 ## Screenshots
@@ -57,41 +59,13 @@ By default, BruFin works locally without an account or server. Financial records
 
 Browser storage is tied to the browser's origin and profile. IndexedDB is managed by each browser, and its on-disk location varies by browser and operating system; it is usually easiest to inspect it through that browser's developer tools. Android keeps WebView data in app-specific storage managed by the OS.
 
-## Self-host BruFin
+## Get BruFin
 
-The Docker Compose deployment serves the BruFin dashboard and API on host port `8780` by default, with SQLite data persisted in `./data/`. Set `BRUFIN_HTTP_PORT` in `.env` to use another available host port; the container's internal API port remains `8080`.
-
-```bash
-cp .env.example .env
-docker compose up -d --build
-docker compose exec brufin cat /data/api-token
-```
-
-BruFin creates a random API token automatically on first start and stores it in the persistent data volume. For a fresh server on a private LAN/VPN, the server-hosted app can claim first-run setup once, so you normally do not need to retrieve or enter the token. The command above is still available for manual setup or if automatic claiming is disabled.
-
-Open `http://<homelab-host>:8780` using its LAN/VPN address (or the host port you configured). Choose **Use my server with seamless sync** at startup, then select **Set up this server** in the server-hosted app. It claims the fresh server once and connects the dashboard. Then display the pairing QR from **Settings → Self-hosted server**. On Android, choose the same startup option and scan that QR. Each client keeps a local offline working copy; edits sync when the server returns. Concurrent edits to the same record are presented for review.
-
-Automatic setup is intended for a private LAN/VPN: anyone who can reach a fresh, unclaimed server can claim it first. Do not expose the server publicly during setup; set `BRUFIN_ALLOW_FIRST_RUN_PAIRING=false` to disable this and require manual token entry. Keep the server on a private LAN/VPN or behind HTTPS. Do not publish the API directly over plain HTTP. The current self-hosted mode uses one shared access token for a single user.
-
-See [SELF_HOSTING.md](SELF_HOSTING.md) for the combined Docker Compose and Portainer setup guide, including setup, backups, network access, and troubleshooting. The current release image is `diamachi/brufin:v0.6.3`; Portainer stores the database and token in a named Docker volume so they survive container replacement.
-
-## Update BruFin without losing existing data
-
-App and server updates are separate. Updating the Android app does not update your homelab server, and updating the server image does not update the app on your phone.
-
-### Update the Android app
-
-For an existing BruFin install, download the new APK from the GitHub release and install it **over the current app**. BruFin keeps the same Android application ID and release signing key, so an in-place update preserves the phone's local database, server pairing, and preferences. Do not uninstall BruFin or clear its app storage to update it; Android removes local app data when you uninstall. Keep a JSON backup before a major update as an extra safety copy.
-
-If Android reports a signing-key conflict, stop and check that you downloaded the official release APK. Uninstalling may remove standalone records that have not reached the server; export them first if the installed app cannot be updated in place.
-
-### Update the self-hosted server
-
-Replace the server container while keeping its existing data storage attached. For Portainer, change `BRUFIN_IMAGE` to the new version (currently `diamachi/brufin:v0.6.3`), pull the image, and redeploy the stack with the existing `brufin-data` volume selected. For a source-based Compose install, update the repository and run `docker compose up -d --build`. Keep the `./data` directory. Replacing the container is expected; deleting the volume or data directory is what removes the server database and API token. This release does not require a database reset or data import.
-
-### Connect an app that already has records to a server
-
-Back up both copies before the first connection if both contain records you may need. On the app's first server connection, **Use server data** replaces that device's local copy with the server's existing data. **Upload this device** replaces the server snapshot with that device's local data. Pick the copy you want to keep; do not upload a phone snapshot over a populated server unless that is intentional. After the client is paired, normal updates keep syncing through the server, and same-record conflicts are shown for review. A new phone should choose **Use server data** to download the existing shared records.
+| Platform | How to get it |
+| --- | --- |
+| **Android** | Download the signed APK from [GitHub Releases](https://github.com/diamachi/BruFin/releases) and install it over the existing app. |
+| **Web (development)** | Run from source with `npm run dev` — see [Run on the web](#run-on-the-web). |
+| **Web (self-hosted)** | Run the Docker image on a homelab — see [Self-hosting](#self-hosting). |
 
 ## Run on the web
 
@@ -141,6 +115,8 @@ This requires Python 3, serves only on this computer, and does not compile sourc
 - Android SDK Platform 36 and Android SDK Build-Tools installed through Android Studio's SDK Manager
 - Android platform tools (`adb`) to install on a connected device
 
+### Debug APK
+
 Set `JAVA_HOME` to JDK 21 and configure the Android SDK in `android/local.properties` or `ANDROID_HOME`. Then sync the web build and compile:
 
 ```bash
@@ -156,15 +132,141 @@ The debug APK is created at `android/app/build/outputs/apk/debug/app-debug.apk`.
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-The `build_apk.sh` helper also builds the debug APK, but expects a local JDK at `./jdk/Contents/Home`; use the manual steps if JDK 21 is installed elsewhere.
+The debug build uses the `.debug` application ID, so it can coexist with a release install and keeps its own local data. The `build_apk.sh` helper also builds the debug APK, but expects a local JDK at `./jdk/Contents/Home`; use the manual steps if JDK 21 is installed elsewhere.
 
-To build a signed release APK locally, configure `BRUFIN_RELEASE_KEYSTORE_FILE`, `BRUFIN_RELEASE_KEYSTORE_PASSWORD`, `BRUFIN_RELEASE_KEY_ALIAS`, and `BRUFIN_RELEASE_KEY_PASSWORD` for the private BruFin release key, then run `./gradlew assembleRelease` from `android/`. Keep the keystore and credentials out of Git. The release APK is written to `android/app/build/outputs/apk/release/app-release.apk`.
+### Signed release APK
 
-## Continuous integration and releases
+Configure `BRUFIN_RELEASE_KEYSTORE_FILE`, `BRUFIN_RELEASE_KEYSTORE_PASSWORD`, `BRUFIN_RELEASE_KEY_ALIAS`, and `BRUFIN_RELEASE_KEY_PASSWORD` for the private BruFin release key, then run `./gradlew assembleRelease` from `android/`. Keep the keystore and credentials out of Git. The release APK is written to `android/app/build/outputs/apk/release/app-release.apk`.
+
+## Self-hosting
+
+The Docker Compose deployment serves the BruFin dashboard and API on host port `8780` by default, with SQLite data persisted in `./data/`. Set `BRUFIN_HTTP_PORT` in `.env` to use another available host port; the container's internal API port remains `8080`.
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+docker compose exec brufin cat /data/api-token
+```
+
+The container runs as an unprivileged `brufin` user (UID 1000). For the source `docker-compose.yml` bind mount, create the `./data` directory with matching ownership before the first start (Linux hosts):
+
+```bash
+mkdir -p data && chown -R 1000:1000 data
+```
+
+The Portainer compose uses a named `brufin-data` volume, which Docker initializes with the correct ownership automatically. The current release image is `ghcr.io/diamachi/brufin:v0.7.0` (also mirrored to `diamachi/brufin` on Docker Hub when registry credentials are configured).
+
+BruFin creates a random API token automatically on first start and stores it in the persistent data volume. For a fresh server on a private LAN/VPN, the server-hosted app can claim first-run setup once, so you normally do not need to retrieve or enter the token.
+
+Open `http://<homelab-host>:8780` using its LAN/VPN address (or the host port you configured). Choose **Use my server with seamless sync** at startup, then select **Set up this server** in the server-hosted app. It claims the fresh server once and connects the dashboard. Then display the pairing QR from **Settings → Self-hosted server**. On Android, choose the same startup option and scan that QR. Each client keeps a local offline working copy; edits sync when the server returns. Concurrent edits to the same record are presented for review.
+
+Automatic setup is intended for a private LAN/VPN: anyone who can reach a fresh, unclaimed server can claim it first. Do not expose the server publicly during setup; set `BRUFIN_ALLOW_FIRST_RUN_PAIRING=false` to disable this and require manual token entry. Keep the server on a private LAN/VPN or behind HTTPS. Do not publish the API directly over plain HTTP. The current self-hosted mode uses one shared access token for a single user.
+
+See [SELF_HOSTING.md](SELF_HOSTING.md) for the combined Docker Compose and Portainer setup guide, including setup, backups, network access, and troubleshooting.
+
+## Updating BruFin
+
+App and server updates are separate. Updating the Android app does not update your homelab server, and updating the server image does not update the app on your phone.
+
+### Update the Android app
+
+For an existing BruFin install, download the new APK from the GitHub release and install it **over the current app**. BruFin keeps the same Android application ID and release signing key, so an in-place update preserves the phone's local database, server pairing, and preferences. Do not uninstall BruFin or clear its app storage to update it; Android removes local app data when you uninstall. Keep a JSON backup before a major update as an extra safety copy.
+
+If Android reports a signing-key conflict, stop and check that you downloaded the official release APK. Uninstalling may remove standalone records that have not reached the server; export them first if the installed app cannot be updated in place.
+
+### Update the self-hosted server
+
+Replace the server container while keeping its existing data storage attached. No database reset or data import is required.
+
+**Portainer**
+
+1. In the stack's environment variables, set `BRUFIN_IMAGE` to the new tag, for example `ghcr.io/diamachi/brufin:v0.7.0` (or `diamachi/brufin:v0.7.0` if you use Docker Hub).
+2. Pull the image and redeploy the stack, keeping the existing `brufin-data` volume selected.
+
+**Docker Compose from source**
+
+```bash
+git pull
+docker compose up -d --build
+```
+
+Keep the `./data` directory. Replacing the container is expected; deleting the volume or data directory is what removes the server database and API token.
+
+### Connect an app that already has records to a server
+
+Back up both copies before the first connection if both contain records you may need. On the app's first server connection, **Use server data** replaces that device's local copy with the server's existing data. **Upload this device** replaces the server snapshot with that device's local data. Pick the copy you want to keep; do not upload a phone snapshot over a populated server unless that is intentional. After the client is paired, normal updates keep syncing through the server, and same-record conflicts are shown for review. A new phone should choose **Use server data** to download the existing shared records.
+
+## Development
+
+The frontend keeps presentation and data logic strictly separated: `src/components/` and `src/hooks/` render and own React state, while `src/utils/` is plain TypeScript with no React dependency (so it can be unit-tested and reused by the sync layer).
+
+### Useful commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install dependency versions from the lockfile |
+| `npm run dev` | Run the web development server |
+| `npm run typecheck` | Check TypeScript without emitting files |
+| `npm test` | Check local database storage and historical JSON/CSV import |
+| `npm run build` | Build the production web assets |
+| `npm run preview` | Preview the production web build |
+| `npm run cap:sync` | Build web assets and sync them into Android |
+| `cd android && ./gradlew assembleDebug` | Compile the Android debug APK |
+
+### Project structure
+
+```text
+src/
+  components/               React views, forms, modals, and navigation
+    DashboardView.tsx         Overview (budget, income, balances, distribution)
+    ExpensesView.tsx          Expense list, search/filter, recurring-bill posting
+    IncomeView.tsx            Income list and filters
+    BalancesView.tsx          Monthly liquid-balance tracking
+    CreditCardsView.tsx       Card management and card-linked spending
+    InvestmentsView.tsx       Investments + loans + returns calculator (sub-tabs)
+    QuickAddModal.tsx         Add/edit transaction form (the + button)
+    AddRecurringModal.tsx     Full recurring-bill editor
+    SettingsModal.tsx         Tabbed settings (General / Budget / Payment / Sync & data)
+    Navbar.tsx                Top bar: month picker, theme, sync status
+    BottomNav.tsx             Mobile nav with "More" sheet · DesktopNav.tsx
+    CategoryIcon.tsx          Icon-name → Lucide component resolver
+  hooks/                    Reusable React hooks
+    useFinanceData.ts         Finance records, persistence, and mutations
+    useTheme.ts               Theme, color palette, and display scale
+    useToast.ts               Toast notifications with an optional action
+  data/                     Sample dataset used by demo mode
+  utils/                    Non-UI logic (no React)
+    storage.ts                High-level persistence API over IndexedDB/localStorage
+    localDatabase.ts          Low-level IndexedDB schema and transactions
+    serverSync.ts             Self-hosted sync client (offline queue, pairing, conflicts)
+    categories.ts             Built-in categories, icons, and payment methods
+    dateUtils.ts              Currency (INR) and calendar formatting
+    archiveImport.ts          JSON/CSV historical import parsers
+  App.tsx                   Composition root: wires hooks to views
+  types.ts                  Shared data models (Transaction, CreditCard, …)
+server/app.py              Self-hosted Python/SQLite API and static web host
+android/                   Capacitor Android project
+public/                    App icon and web manifest
+screenshots/               Light and dark dashboard screenshots
+```
+
+### Where to make a change
+
+| You want to… | Look at |
+| --- | --- |
+| Add/change a field on a record | `src/types.ts`, `src/utils/storage.ts`, `src/utils/serverSync.ts` (`COLLECTIONS`), `server/app.py` (`COLLECTIONS` + validation) |
+| Add a new screen | new file in `src/components/`, register it in `src/App.tsx`, add a nav entry in `DesktopNav.tsx` / `BottomNav.tsx` |
+| Add a category or icon | `src/utils/categories.ts` and `src/components/CategoryIcon.tsx` |
+| Change the self-host API | `server/app.py` (single-file stdlib server) |
+| Change theme/colors | `src/index.css` design tokens and `src/hooks/useTheme.ts` |
+
+## Releases and continuous integration
 
 GitHub Actions checks the project and builds a debug APK on pushes and pull requests to `main`, and can be started manually from the Actions tab. The workflow runs type checking and the database/archive import tests, builds the web assets, syncs Capacitor, compiles the APK, and uploads `brufin-debug-apk` as a 14-day artifact.
 
-Pushing a version tag such as `v0.6.3` runs the release workflow, which builds and publishes a release-signed APK when GitHub Actions is available. To build locally instead, set the four `BRUFIN_RELEASE_*` variables from your private `android/signing/local.env`, then run `./gradlew --no-daemon assembleRelease` from `android/`. The signed APK is written to `android/app/build/outputs/apk/release/app-release.apk`; upload it to the GitHub release page with the matching release notes.
+Pushing a version tag such as `v0.7.0` runs the release workflow, which builds and publishes a release-signed APK when GitHub Actions is available. To build locally instead, set the four `BRUFIN_RELEASE_*` variables from your private `android/signing/local.env`, then run `./gradlew --no-daemon assembleRelease` from `android/`. The signed APK is written to `android/app/build/outputs/apk/release/app-release.apk`; upload it to the GitHub release page with the matching release notes.
+
+The Docker workflow publishes `ghcr.io/diamachi/brufin` on the same tag push. Add `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository secrets to mirror each release to `diamachi/brufin` on Docker Hub.
 
 For the Actions workflow, configure these repository secrets under **Settings → Secrets and variables → Actions**:
 
@@ -178,33 +280,6 @@ For the Actions workflow, configure these repository secrets under **Settings �
 The signing directory is ignored by Git and should remain private. The release description is written in `.github/release-notes/` for that tag, so users see a feature summary rather than an autogenerated list of source changes.
 
 The signing key changed from the debug key used for v0.4. Before installing the first stable-signed release, export a BruFin JSON backup, uninstall the previous app, install the new APK, and import the backup. Android deletes the app's local data when it is uninstalled. Later releases signed with the same key can update normally.
-
-## Useful commands
-
-| Command | Purpose |
-| --- | --- |
-| `npm ci` | Install dependency versions from the lockfile |
-| `npm run dev` | Run the web development server |
-| `npm run typecheck` | Check TypeScript without emitting files |
-| `npm test` | Check local database storage and historical JSON/CSV import |
-| `npm run build` | Build the production web assets |
-| `npm run preview` | Preview the production web build |
-| `npm run cap:sync` | Build web assets and sync them into Android |
-| `cd android && ./gradlew assembleDebug` | Compile the Android debug APK |
-
-## Project structure
-
-```text
-src/
-  components/      App views, forms, modals, navigation, and diagnostics
-  data/            Demo data
-  utils/           IndexedDB storage, archive import, categories, and date helpers
-  App.tsx          App state and view composition
-  types.ts         Data model types
-android/           Capacitor Android project
-public/            App icon and web manifest
-screenshots/       Light and dark dashboard screenshots
-```
 
 ## Built with
 

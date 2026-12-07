@@ -23,6 +23,8 @@ import {
   CreditCard,
   Banknote,
   Smartphone,
+  Landmark,
+  Wallet,
   HelpCircle,
   Tag
 } from 'lucide-react';
@@ -54,11 +56,12 @@ const ICON_MAP: Record<string, React.ElementType> = {
   CreditCard,
   Banknote,
   Smartphone,
+  Landmark,
+  Wallet,
   HelpCircle,
   Tag
 };
 
-/** Render the category icon interface from its props and local React state; callbacks send user changes to the owning screen. */
 export const CategoryIcon: React.FC<Props> = ({ name, className = 'w-5 h-5', size }) => {
   const IconComponent = ICON_MAP[name] || Tag;
   return <IconComponent className={className} size={size} />;

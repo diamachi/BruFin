@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { Transaction, CreditCard, PaymentMethodItem } from '../types';
 import { formatINR, formatDateLabel } from '../utils/dateUtils';
-import { getCategoryMeta, getCategoryOptions, getPaymentModes } from '../utils/categories';
+import { getCategoryMeta, getCategoryOptions, getPaymentModes, getThemedCategoryColor } from '../utils/categories';
 import { CategoryIcon } from './CategoryIcon';
 
 interface Props {
@@ -117,20 +117,20 @@ export const IncomeView: React.FC<Props> = ({
               className="flex items-center space-x-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Monitor</span>
+              <span>Back to Dashboard</span>
             </button>
           </div>
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--brufin-warm-soft)] dark:bg-[var(--brufin-accent-active)]/15 text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-accent-ink)] border border-[var(--brufin-warm-border)] dark:border-[var(--brufin-accent-border)]/30">
+          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--brufin-positive-soft)] dark:bg-[var(--brufin-accent-active)]/15 text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)] border border-[var(--brufin-positive-border)] dark:border-[var(--brufin-accent-border)]/30">
             {selectedMonth === 'All' ? 'All Time' : selectedMonth}
           </span>
         </div>
 
         <div className="flex items-center justify-between pt-1">
           <div>
-            <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
               Total Inflows Received
             </span>
-            <span className="text-2xl sm:text-3xl font-black text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-accent-ink)] tracking-tight">
+            <span className="text-2xl sm:text-3xl font-black text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)] tracking-tight">
               +{formatINR(totalIncome)}
             </span>
           </div>
@@ -186,7 +186,7 @@ export const IncomeView: React.FC<Props> = ({
           <div className="p-3.5 rounded-2xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-sm animate-fadeIn">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
                   Income Category
                 </label>
                 <select
@@ -202,7 +202,7 @@ export const IncomeView: React.FC<Props> = ({
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
                   Received Via
                 </label>
                 <select
@@ -225,7 +225,7 @@ export const IncomeView: React.FC<Props> = ({
                   setPaymentModeFilter('All');
                   setSearchQuery('');
                 }}
-                className="text-[11px] text-slate-600 dark:text-slate-400 hover:text-slate-900 font-medium"
+                className="text-xs text-slate-600 dark:text-slate-400 hover:text-slate-900 font-medium"
               >
                 Reset Filters
               </button>
@@ -255,9 +255,9 @@ export const IncomeView: React.FC<Props> = ({
             return (
               <div key={dateStr} className="space-y-1.5">
                 {/* Date Header */}
-                <div className="flex items-center justify-between px-2 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                <div className="flex items-center justify-between px-2 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   <span>{formatDateLabel(dateStr)}</span>
-                  <span className="text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-accent-ink)]">+{formatINR(dayIncome)}</span>
+                  <span className="text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]">+{formatINR(dayIncome)}</span>
                 </div>
 
                 {/* Date Items */}
@@ -273,8 +273,8 @@ export const IncomeView: React.FC<Props> = ({
                         {/* Left: Icon & Details */}
                         <div className="flex items-center space-x-3 truncate mr-3">
                           <div
-                            className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-sm"
-                            style={{ backgroundColor: `${meta.color}20`, color: meta.color }}
+                            className="category-chip w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-sm"
+                            style={{ '--cat-color': getThemedCategoryColor(meta.name, meta.color) } as React.CSSProperties}
                           >
                             <CategoryIcon name={meta.icon} className="w-5 h-5" />
                           </div>
@@ -282,8 +282,8 @@ export const IncomeView: React.FC<Props> = ({
                             <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
                               {t.description || t.category}
                             </h4>
-                            <div className="flex items-center gap-1.5 mt-0.5 text-[10px] text-slate-500 dark:text-slate-400 flex-wrap">
-                              <span className="font-medium text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-accent-ink)]">{t.category}</span>
+                            <div className="flex items-center gap-1.5 mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 flex-wrap">
+                              <span className="font-medium text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]">{t.category}</span>
                               <span>•</span>
                               <span className="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-[#1B1E22] text-slate-700 dark:text-slate-300">
                                 {t.paymentMode}
@@ -302,7 +302,7 @@ export const IncomeView: React.FC<Props> = ({
 
                         {/* Right: Amount & Actions */}
                         <div className="flex items-center space-x-3 shrink-0">
-                          <span className="text-sm sm:text-base font-black text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-accent-ink)]">
+                          <span className="text-sm sm:text-base font-black text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]">
                             +{formatINR(t.amount)}
                           </span>
 
@@ -316,11 +316,7 @@ export const IncomeView: React.FC<Props> = ({
                               <Edit2 className="w-3.5 h-3.5" />
                             </button>
                             <button
-                              onClick={() => {
-                                if (confirm(`Delete income "${t.description || t.category}"?`)) {
-                                  onDeleteTransaction(t.id);
-                                }
-                              }}
+                              onClick={() => onDeleteTransaction(t.id)}
                               title="Delete"
                               className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[#363C3A] text-slate-400 hover:text-rose-500 transition-colors"
                             >

@@ -10,7 +10,6 @@ interface Props {
   className?: string;
 }
 
-/** Render the mfreturns calculator interface from its props and local React state; callbacks send user changes to the owning screen. */
 export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = '' }) => {
   const [calcType, setCalcType] = useState<'lumpsum' | 'sip'>('lumpsum');
   const [totalInvestment, setTotalInvestment] = useState<number>(25000);
@@ -187,7 +186,7 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
         {/* Right Column: Visual Donut Chart */}
         <div className="md:col-span-5 flex flex-col items-center justify-center p-3 rounded-2xl bg-[#F7F6F3]/60 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44]">
           {/* Legend */}
-          <div className="flex items-center space-x-4 text-[11px] font-medium mb-3">
+          <div className="flex items-center space-x-4 text-xs font-medium mb-3">
             <div className="flex items-center space-x-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[var(--brufin-accent-soft)] dark:bg-[#30353D] border border-[#E8E1DB] dark:border-[#363B44]" />
               <span className="text-slate-600 dark:text-[#A5ACB7]">Invested amount</span>
@@ -236,13 +235,13 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
               />
             </svg>
             <div className="absolute flex flex-col items-center text-center px-2 pointer-events-none">
-              <span className="text-[10px] text-slate-500 dark:text-[#A5ACB7] uppercase font-bold">
+              <span className="text-[11px] text-slate-500 dark:text-[#A5ACB7] uppercase font-bold">
                 Total Value
               </span>
               <span className="text-xs font-black text-[var(--brufin-accent-deep)] dark:text-[#F2F3F5]">
                 {formatINR(totalValue)}
               </span>
-              <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">
+              <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">
                 +{returnsPercent.toFixed(0)}% gain
               </span>
             </div>
@@ -254,19 +253,19 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
       <div className="pt-4 border-t border-[#E8E1DB] dark:border-[#363B44] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <div className="grid grid-cols-3 gap-3 text-left">
           <div>
-            <span className="text-[11px] text-slate-500 dark:text-[#A5ACB7] block font-medium">Invested amount</span>
+            <span className="text-xs text-slate-500 dark:text-[#A5ACB7] block font-medium">Invested amount</span>
             <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-[#F2F3F5]">
               {formatINR(investedAmount)}
             </span>
           </div>
           <div>
-            <span className="text-[11px] text-slate-500 dark:text-[#A5ACB7] block font-medium">Est. returns</span>
+            <span className="text-xs text-slate-500 dark:text-[#A5ACB7] block font-medium">Est. returns</span>
             <span className="text-xs sm:text-sm font-extrabold text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)]">
               +{formatINR(estReturns)}
             </span>
           </div>
           <div>
-            <span className="text-[11px] text-slate-500 dark:text-[#A5ACB7] block font-medium">Total wealth</span>
+            <span className="text-xs text-slate-500 dark:text-[#A5ACB7] block font-medium">Total wealth</span>
             <span className="text-xs sm:text-sm font-extrabold text-[var(--brufin-accent-deep)] dark:text-[#F2F3F5]">
               {formatINR(totalValue)}
             </span>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Native Android resource for colors. Referenced by the app manifest, theme, or native layout. -->
 <resources>
-    <color name="colorPrimary">#EF6448</color>
+    <color name="colorPrimary">#E07053</color>
     <color name="colorPrimaryDark">#202322</color>
-    <color name="colorAccent">#EF6448</color>
+    <color name="colorAccent">#E07053</color>
 </resources>

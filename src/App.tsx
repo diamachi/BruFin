@@ -7,23 +7,14 @@ import {
   loadTransactions,
   saveTransactions,
   loadCreditCards,
-  saveCreditCards,
   loadRecurringPayments,
-  saveRecurringPayments,
   loadMonthlyTarget,
-  saveMonthlyTarget,
   loadInvestments,
-  saveInvestments,
   loadLoans,
-  saveLoans,
   loadMonthlyBalances,
-  saveMonthlyBalances,
   loadPaymentMethods,
-  savePaymentMethods,
   loadExpenseCategories,
-  saveExpenseCategories,
   loadIncomeCategories,
-  saveIncomeCategories,
   saveDatabaseSections,
   postRecurringPaymentToExpenses,
   getRecurringPaymentStatuses,
@@ -37,11 +28,8 @@ import {
   setBalancePromptsEnabled,
   getDismissedBalancePrompts,
   getUnifiedMonthlyBalance,
-  updateUnifiedMonthlyBalance,
   isDiagnosticsEnabled,
   setDiagnosticsEnabled,
-  loadAppScale,
-  saveAppScale,
 } from './utils/storage';
 import { Navbar } from './components/Navbar';
 import { BottomNav } from './components/BottomNav';
@@ -53,7 +41,7 @@ import { MonthlyBalancePromptModal, BalancePromptMode } from './components/Month
 import { Smartphone, Monitor } from 'lucide-react';
 import { getCurrentMonthKey } from './utils/dateUtils';
 import { parseHistoricalDataFile } from './utils/archiveImport';
-import type { TransactionCategoryType } from './utils/categories';
+import type { InvestSubTab } from './components/InvestmentsView';
 import {
   configureServerSync,
   disconnectServerSync,
@@ -62,6 +50,9 @@ import {
   subscribeToServerSync,
 } from './utils/serverSync';
 import type { ServerSyncStatus } from './utils/serverSync';
+import { useTheme } from './hooks/useTheme';
+import { useToast } from './hooks/useToast';
+import { useFinanceData } from './hooks/useFinanceData';
 
 const ArchiveViewerModal = React.lazy(() => import('./components/ArchiveViewerModal').then((module) => ({ default: module.ArchiveViewerModal })));
 const DiagnosticsModal = React.lazy(() => import('./components/DiagnosticsModal').then((module) => ({ default: module.DiagnosticsModal })));
@@ -75,104 +66,54 @@ const SettingsModal = React.lazy(() => import('./components/SettingsModal').then
 const PageHelpModal = React.lazy(() => import('./components/PageHelpModal').then((module) => ({ default: module.PageHelpModal })));
 const OnboardingModal = React.lazy(() => import('./components/OnboardingModal').then((module) => ({ default: module.OnboardingModal })));
 
-/** Render the app interface from its props and local React state; callbacks send user changes to the owning screen. */
 export const App: React.FC = () => {
-  // Theme state: 'light' or 'dark'
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    try { return localStorage.getItem('brufin_theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; }
-  });
-  const [colorPalette, setColorPalette] = useState<'standard' | 'monochrome'>(() => {
-    try { return localStorage.getItem('brufin_color_palette') === 'monochrome' ? 'monochrome' : 'standard'; } catch { return 'standard'; }
-  });
-
-  useEffect(() => {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
-    } else {
-      document.documentElement.classList.remove('dark');
-      document.documentElement.classList.add('light');
-    }
-    try { localStorage.setItem('brufin_theme', theme); } catch { /* Keep the theme active for this session. */ }
-  }, [theme]);
-
-  useEffect(() => {
-    document.documentElement.dataset.palette = colorPalette;
-    try { localStorage.setItem('brufin_color_palette', colorPalette); } catch { /* Keep the palette active for this session. */ }
-  }, [colorPalette]);
-
-  /** Toggle theme. Uses setTheme to perform the operation. */
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
-  // Dynamic UI Scaling (Display & Text Size for accessibility)
-  const [appScale, setAppScaleState] = useState<number>(() => loadAppScale());
-
-  useEffect(() => {
-    try {
-      (document.documentElement.style as any).zoom = appScale;
-      document.documentElement.style.fontSize = `${appScale * 100}%`;
-      document.documentElement.style.setProperty('--app-scale', appScale.toString());
-    } catch (e) {
-      console.error('Failed to apply display zoom scale', e);
-    }
-  }, [appScale]);
-
-  /** Handle update app scale. Uses Math.max, Math.min, Math.round to perform the operation. */
-  const handleUpdateAppScale = (newScale: number) => {
-    const clamped = Math.max(0.8, Math.min(1.5, Math.round(newScale * 100) / 100));
-    setAppScaleState(clamped);
-    saveAppScale(clamped);
-  };
+  const { theme, toggleTheme, colorPalette, setColorPalette, appScale, updateAppScale } = useTheme();
+  const { toast, showToast, dismiss } = useToast();
 
   // Onboarding & Demo Mode state
   const [hasOnboarded, setHasOnboarded] = useState<boolean>(() => hasUserOnboarded());
   const [isDemoMode, setIsDemoMode] = useState<boolean>(() => isDemoModeActive());
 
-  const [transactions, setTransactions] = useState<Transaction[]>(() => loadTransactions());
-  const [creditCards, setCreditCards] = useState<CreditCard[]>(() => loadCreditCards());
-  const [recurringPayments, setRecurringPayments] = useState<RecurringPayment[]>(() => loadRecurringPayments());
-  const [monthlyTarget, setMonthlyTarget] = useState<number>(() => loadMonthlyTarget());
-  const [investments, setInvestments] = useState<InvestmentItem[]>(() => loadInvestments());
-  const [loans, setLoans] = useState<LoanItem[]>(() => loadLoans());
-  const [monthlyBalances, setMonthlyBalances] = useState<MonthlyAccountBalance[]>(() => loadMonthlyBalances());
-  const [paymentMethods, setPaymentMethods] = useState<PaymentMethodItem[]>(() => loadPaymentMethods());
-  const [expenseCategories, setExpenseCategories] = useState<string[]>(() => loadExpenseCategories());
-  const [incomeCategories, setIncomeCategories] = useState<string[]>(() => loadIncomeCategories());
+  const {
+    transactions, setTransactions,
+    creditCards, setCreditCards,
+    recurringPayments, setRecurringPayments,
+    monthlyTarget, setMonthlyTarget,
+    investments, setInvestments,
+    loans, setLoans,
+    monthlyBalances, setMonthlyBalances,
+    paymentMethods, setPaymentMethods,
+    expenseCategories, setExpenseCategories,
+    incomeCategories, setIncomeCategories,
+    persistWrite,
+    handleDeleteTransaction,
+    handleUpdateTarget,
+    handleUpdateRecurring,
+    handleSaveNewRecurring,
+    handleUpdateInvestments,
+    handleUpdateCreditCards,
+    handleUpdatePaymentMethods,
+    handleUpdateCategories,
+    handleUpdateLoans,
+    handleUpdateBalances,
+    handleSaveUnifiedBalance,
+  } = useFinanceData(showToast);
 
   const [activeTab, setActiveTab] = useState<ViewTab>('dashboard');
+  const [investSubTab, setInvestSubTab] = useState<InvestSubTab>('investments');
   const [isQuickAddOpen, setIsQuickAddOpen] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState<Transaction | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [archivePreview, setArchivePreview] = useState<Transaction[] | null>(null);
   const [isAddRecurringOpen, setIsAddRecurringOpen] = useState(false);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isPhoneFrame, setIsPhoneFrame] = useState(false);
   const [serverSyncStatus, setServerSyncStatus] = useState<ServerSyncStatus>(() => getServerSyncStatus());
 
   useEffect(() => {
     const unsubscribe = subscribeToServerSync(setServerSyncStatus);
     startServerSyncMonitor();
-    /** Refresh from database. Uses setTransactions, loadTransactions, setCreditCards to perform the operation. */
-    const refreshFromDatabase = () => {
-      setTransactions(loadTransactions());
-      setCreditCards(loadCreditCards());
-      setRecurringPayments(loadRecurringPayments());
-      setMonthlyTarget(loadMonthlyTarget());
-      setInvestments(loadInvestments());
-      setLoans(loadLoans());
-      setMonthlyBalances(loadMonthlyBalances());
-      setPaymentMethods(loadPaymentMethods());
-      setExpenseCategories(loadExpenseCategories());
-      setIncomeCategories(loadIncomeCategories());
-    };
-    window.addEventListener('brufin:data-changed', refreshFromDatabase);
-    return () => {
-      unsubscribe();
-      window.removeEventListener('brufin:data-changed', refreshFromDatabase);
-    };
+    return () => unsubscribe();
   }, []);
 
   // Monthly balance prompt states
@@ -186,7 +127,6 @@ export const App: React.FC = () => {
   const [isDiagnosticsExpanded, setIsDiagnosticsExpanded] = useState(false);
   const [isDiagnosticsModalOpen, setIsDiagnosticsModalOpen] = useState(false);
 
-  /** Handle toggle diagnostics. Uses setIsDiagnosticsActive, setDiagnosticsEnabled, setIsDiagnosticsExpanded to perform the operation. */
   const handleToggleDiagnostics = (enabled: boolean) => {
     setIsDiagnosticsActive(enabled);
     setDiagnosticsEnabled(enabled);
@@ -194,7 +134,6 @@ export const App: React.FC = () => {
     showToast(enabled ? 'Diagnostics monitor enabled' : 'Diagnostics monitor hidden');
   };
 
-  /** Handle tap coffee. Uses setIsDiagnosticsExpanded, handleToggleDiagnostics, window.requestAnimationFrame to perform the operation. */
   const handleTapCoffee = () => {
     if (isDiagnosticsExpanded) {
       setIsDiagnosticsExpanded(false);
@@ -250,22 +189,10 @@ export const App: React.FC = () => {
     }
   }, [hasOnboarded, balancePromptsEnabled, monthlyBalances]);
 
-  /** Show toast. Uses setToastMessage, setTimeout to perform the operation. */
-  const showToast = (msg: string) => {
-    setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 3000);
-  };
-
-  /** Persist write. Uses console.error, showToast to perform the operation. */
-  const persistWrite = async (write: Promise<void>): Promise<boolean> => {
-    try {
-      await write;
-      return true;
-    } catch (error) {
-      console.error('Local database write failed', error);
-      showToast('Could not save to this device. Please retry and export a backup.');
-      return false;
-    }
+  /** Open the investments workspace on a specific sub-tab (e.g. loans). */
+  const openInvestments = (sub: InvestSubTab) => {
+    setInvestSubTab(sub);
+    setActiveTab('investments');
   };
 
   // Compute available months from transactions & balances
@@ -301,7 +228,6 @@ export const App: React.FC = () => {
   }, [transactions]);
 
   // Handlers
-  /** Handle save transaction. Uses transactions.map, persistWrite, saveTransactions to perform the operation. */
   const handleSaveTransaction = async (transactionData: Omit<Transaction, 'id'>) => {
     if (editingTransaction) {
       const updated = transactions.map((t) =>
@@ -323,43 +249,6 @@ export const App: React.FC = () => {
     }
   };
 
-  /** Handle delete transaction. Uses transactions.filter, persistWrite, saveTransactions to perform the operation. */
-  const handleDeleteTransaction = async (id: string) => {
-    const updated = transactions.filter((t) => t.id !== id);
-    if (!(await persistWrite(saveTransactions(updated)))) return;
-    setTransactions(updated);
-    showToast('Transaction deleted');
-  };
-
-  /** Handle update target. Uses persistWrite, saveMonthlyTarget, setMonthlyTarget to perform the operation. */
-  const handleUpdateTarget = async (target: number) => {
-    if (!(await persistWrite(saveMonthlyTarget(target)))) return;
-    setMonthlyTarget(target);
-    showToast(`Monthly budget target set to ₹ ${target.toLocaleString('en-IN')}`);
-  };
-
-  /** Handle update recurring. Uses persistWrite, saveRecurringPayments, setRecurringPayments to perform the operation. */
-  const handleUpdateRecurring = async (payments: RecurringPayment[]) => {
-    if (!(await persistWrite(saveRecurringPayments(payments)))) return;
-    setRecurringPayments(payments);
-    showToast('Recurring payments updated');
-  };
-
-  /** Handle save new recurring. Uses recurringPayments.find, recurringPayments.map, persistWrite to perform the operation. */
-  const handleSaveNewRecurring = async (rec: RecurringPayment) => {
-    const exists = recurringPayments.find((r) => r.id === rec.id);
-    let updated: RecurringPayment[];
-    if (exists) {
-      updated = recurringPayments.map((r) => (r.id === rec.id ? rec : r));
-    } else {
-      updated = [...recurringPayments, rec];
-    }
-    if (!(await persistWrite(saveRecurringPayments(updated)))) return;
-    setRecurringPayments(updated);
-    showToast(`Saved recurring bill: ${rec.name}`);
-  };
-
-  /** Handle post recurring. Uses getCurrentMonthKey, postRecurringPaymentToExpenses, persistWrite to perform the operation. */
   const handlePostRecurring = async (rec: RecurringPayment) => {
     const monthKey = selectedMonth === 'All' ? getCurrentMonthKey() : selectedMonth;
     const updated = postRecurringPaymentToExpenses(rec, monthKey, transactions);
@@ -368,7 +257,6 @@ export const App: React.FC = () => {
     showToast(`Posted ${rec.name} (₹${rec.amount}) to expenses`);
   };
 
-  /** Handle post all due recurring. Uses getCurrentMonthKey, getRecurringPaymentStatuses, statuses.filter to perform the operation. */
   const handlePostAllDueRecurring = async () => {
     const monthKey = selectedMonth === 'All' ? getCurrentMonthKey() : selectedMonth;
     const statuses = getRecurringPaymentStatuses(recurringPayments, transactions, monthKey);
@@ -389,74 +277,18 @@ export const App: React.FC = () => {
     showToast(`Posted ${unposted.length} recurring bills to expenses!`);
   };
 
-  /** Handle update investments. Uses persistWrite, saveInvestments, setInvestments to perform the operation. */
-  const handleUpdateInvestments = async (items: InvestmentItem[]) => {
-    if (!(await persistWrite(saveInvestments(items)))) return;
-    setInvestments(items);
-    showToast('Investments updated');
-  };
-
-  /** Handle update credit cards. Uses persistWrite, saveCreditCards, setCreditCards to perform the operation. */
-  const handleUpdateCreditCards = async (cards: CreditCard[]) => {
-    if (!(await persistWrite(saveCreditCards(cards)))) return;
-    setCreditCards(cards);
-    showToast('Credit cards updated');
-  };
-
-  /** Handle update payment methods. Uses persistWrite, savePaymentMethods, setPaymentMethods to perform the operation. */
-  const handleUpdatePaymentMethods = async (methods: PaymentMethodItem[]) => {
-    if (!(await persistWrite(savePaymentMethods(methods)))) return;
-    setPaymentMethods(methods);
-    showToast('Payment methods updated');
-  };
-
-  /** Handle update categories. Uses saveExpenseCategories, saveIncomeCategories, persistWrite to perform the operation. */
-  const handleUpdateCategories = async (type: TransactionCategoryType, categories: string[]): Promise<boolean> => {
-    const write = type === 'Expense' ? saveExpenseCategories(categories) : saveIncomeCategories(categories);
-    if (!(await persistWrite(write))) return false;
-    if (type === 'Expense') setExpenseCategories(categories);
-    else setIncomeCategories(categories);
-    showToast(`${type} categories updated`);
-    return true;
-  };
-
-  /** Handle update loans. Uses persistWrite, saveLoans, setLoans to perform the operation. */
-  const handleUpdateLoans = async (items: LoanItem[]) => {
-    if (!(await persistWrite(saveLoans(items)))) return;
-    setLoans(items);
-    showToast('Loans updated');
-  };
-
-  /** Handle update balances. Uses persistWrite, saveMonthlyBalances, setMonthlyBalances to perform the operation. */
-  const handleUpdateBalances = async (bals: MonthlyAccountBalance[]) => {
-    if (!(await persistWrite(saveMonthlyBalances(bals)))) return;
-    setMonthlyBalances(bals);
-    showToast('Bank balances updated');
-  };
-
-  /** Handle open update balance. Uses setBalancePromptMonthKey, setBalancePromptMode, setIsBalancePromptOpen to perform the operation. */
   const handleOpenUpdateBalance = (monthKey: string) => {
     setBalancePromptMonthKey(monthKey);
     setBalancePromptMode('manual_edit');
     setIsBalancePromptOpen(true);
   };
 
-  /** Handle save unified balance. Uses updateUnifiedMonthlyBalance, persistWrite, saveMonthlyBalances to perform the operation. */
-  const handleSaveUnifiedBalance = async (mKey: string, start: number, end: number, notes?: string) => {
-    const updated = updateUnifiedMonthlyBalance(monthlyBalances, mKey, start, end, notes);
-    if (!(await persistWrite(saveMonthlyBalances(updated)))) return;
-    setMonthlyBalances(updated);
-    showToast(`Saved liquid balance for ${mKey}`);
-  };
-
-  /** Handle toggle balance prompts. Uses setBalancePromptsEnabled, setBalancePromptsEnabledState, showToast to perform the operation. */
   const handleToggleBalancePrompts = (enabled: boolean) => {
     setBalancePromptsEnabled(enabled);
     setBalancePromptsEnabledState(enabled);
     showToast(enabled ? 'Monthly balance prompts turned on' : 'Monthly balance prompts turned off');
   };
 
-  /** Handle connect server. Uses configureServerSync, setUserOnboarded, setHasOnboarded to perform the operation. */
   const handleConnectServer = async (serverUrl: string, token: string, strategy: 'server' | 'device') => {
     await configureServerSync(serverUrl, token, strategy);
     setUserOnboarded(true);
@@ -480,18 +312,15 @@ export const App: React.FC = () => {
     }
   };
 
-  /** Handle onboarding connect server. Uses handleConnectServer, setIsSettingsOpen to perform the operation. */
   const handleOnboardingConnectServer = async (serverUrl: string, token: string, strategy: 'server' | 'device') => {
     await handleConnectServer(serverUrl, token, strategy);
     setIsSettingsOpen(true);
   };
 
-  /** Handle disconnect server. Uses disconnectServerSync to perform the operation. */
   const handleDisconnectServer = async () => {
     await disconnectServerSync();
   };
 
-  /** Handle import json. Uses file.text, JSON.parse, Array.isArray to perform the operation. */
   const handleImportJSON = async (file: File) => {
     try {
       const text = await file.text();
@@ -537,7 +366,6 @@ export const App: React.FC = () => {
     }
   };
 
-  /** Handle open archive import. Uses parseHistoricalDataFile, showToast, setIsSettingsOpen to perform the operation. */
   const handleOpenArchiveImport = async (file: File) => {
     try {
       const archived = await parseHistoricalDataFile(file);
@@ -552,7 +380,6 @@ export const App: React.FC = () => {
     }
   };
 
-  /** Handle restore archive. Uses sort, date.localeCompare, localeCompare to perform the operation. */
   const handleRestoreArchive = async (archived: Transaction[]) => {
     const merged = [...transactions, ...archived].sort((a, b) =>
       b.date.localeCompare(a.date) || (b.timestamp || '').localeCompare(a.timestamp || '')
@@ -564,7 +391,6 @@ export const App: React.FC = () => {
   };
 
   // Onboarding & Demo Dataset Handlers
-  /** Handle select demo. Uses loadDemoDataset, console.error, showToast to perform the operation. */
   const handleSelectDemo = async () => {
     let data;
     try { data = await loadDemoDataset(); } catch (error) {
@@ -586,7 +412,6 @@ export const App: React.FC = () => {
     showToast('Loaded demo data! Tap "Clear Demo" whenever you are ready to start fresh.');
   };
 
-  /** Handle select fresh. Uses clearAllData, console.error, showToast to perform the operation. */
   const handleSelectFresh = async () => {
     try { await clearAllData(); } catch (error) {
       console.error(error);
@@ -609,7 +434,6 @@ export const App: React.FC = () => {
     showToast('Clean slate ready! Add your first account or transaction.');
   };
 
-  /** Handle clear demo and start fresh. Uses confirm, clearAllData, console.error to perform the operation. */
   const handleClearDemoAndStartFresh = async () => {
     const prompt = serverSyncStatus.configured
       ? 'Clear the demo records and start fresh on this device and the connected server? Other devices will sync the empty dataset.'
@@ -636,7 +460,6 @@ export const App: React.FC = () => {
     }
   };
 
-  /** Handle load demo data. Uses confirm, loadDemoDataset, console.error to perform the operation. */
   const handleLoadDemoData = async () => {
     if (serverSyncStatus.configured && !confirm('Replace the shared BruFin data with the sample dataset? All connected devices will receive the demo records.')) return;
     let data;
@@ -659,7 +482,6 @@ export const App: React.FC = () => {
   };
 
   // Permanently delete all personal data
-  /** Handle delete all personal data. Uses clearAllData, console.error, showToast to perform the operation. */
   const handleDeleteAllPersonalData = async () => {
     try { await clearAllData(); } catch (error) {
       console.error(error);
@@ -684,14 +506,26 @@ export const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F7F6F3] dark:bg-[#17191C] text-slate-800 dark:text-[#F2F3F5] flex flex-col justify-between selection:bg-[var(--brufin-accent-soft)] selection:text-[#202322] dark:selection:bg-[var(--brufin-accent-bg)]/30 dark:selection:text-[var(--brufin-accent-ink)] font-sans antialiased transition-colors duration-200">
       {/* Toast Notification */}
-      {toastMessage && (
+      {toast && (
         <div
-          className="fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-2xl bg-[var(--brufin-accent-bg)] text-white text-xs font-semibold shadow-xl border border-[#E8E1DB] dark:border-[#363B44] backdrop-blur-md animate-bounce"
+          className="fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-2xl bg-[var(--brufin-accent-bg)] text-white text-xs font-semibold shadow-xl border border-[#E8E1DB] dark:border-[#363B44] backdrop-blur-md animate-fadeIn flex items-center gap-2"
           style={{
             top: 'calc(var(--app-safe-top, 0px) + 4.5rem)',
           }}
         >
-          {toastMessage}
+          <span>{toast.message}</span>
+          {toast.actionLabel && toast.onAction && (
+            <button
+              onClick={() => {
+                const onAction = toast.onAction;
+                dismiss();
+                onAction?.();
+              }}
+              className="px-2 py-0.5 rounded-lg bg-white/20 hover:bg-white/30 text-white font-bold text-xs shrink-0 cursor-pointer"
+            >
+              {toast.actionLabel}
+            </button>
+          )}
         </div>
       )}
 
@@ -765,13 +599,13 @@ export const App: React.FC = () => {
             <div className="flex items-center space-x-2 truncate">
               <span className="text-sm">☕</span>
               <span className="font-bold text-[var(--brufin-accent-ink)]">Demo Mode:</span>
-              <span className="text-slate-600 dark:text-slate-300 text-[11px] truncate">
+              <span className="text-slate-600 dark:text-slate-300 text-xs truncate">
                 Previewing sample records
               </span>
             </div>
             <button
               onClick={handleClearDemoAndStartFresh}
-              className="px-2.5 py-1 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white font-bold text-[10px] shadow-sm shrink-0 transition-transform active:scale-95 flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white font-bold text-[11px] shadow-sm shrink-0 transition-transform active:scale-95 flex items-center gap-1 cursor-pointer"
             >
               <span>Clear & Start Fresh</span>
             </button>
@@ -793,13 +627,13 @@ export const App: React.FC = () => {
               onNavigateToTransactions={() => setActiveTab('expenses')}
               onNavigateToIncome={() => setActiveTab('income')}
               onNavigateToCards={() => setActiveTab('cards')}
-              onNavigateToLoans={() => setActiveTab('loans')}
+              onNavigateToLoans={() => openInvestments('loans')}
               onNavigateToBalances={() => setActiveTab('balances')}
               onOpenUpdateBalance={handleOpenUpdateBalance}
             />
           )}
 
-          {(activeTab === 'expenses' || activeTab === 'transactions') && (
+          {activeTab === 'expenses' && (
             <ExpensesView
               transactions={transactions}
               recurringPayments={recurringPayments}
@@ -861,20 +695,12 @@ export const App: React.FC = () => {
 
           {activeTab === 'investments' && (
             <InvestmentsView
+              key={investSubTab}
               investments={investments}
               onUpdateInvestments={handleUpdateInvestments}
               loans={loans}
               onUpdateLoans={handleUpdateLoans}
-            />
-          )}
-
-          {activeTab === 'loans' && (
-            <InvestmentsView
-              investments={investments}
-              onUpdateInvestments={handleUpdateInvestments}
-              loans={loans}
-              onUpdateLoans={handleUpdateLoans}
-              initialSubTab="loans"
+              initialSubTab={investSubTab}
             />
           )}
           </React.Suspense>
@@ -888,6 +714,7 @@ export const App: React.FC = () => {
             setEditingTransaction(null);
             setIsQuickAddOpen(true);
           }}
+          onOpenLoans={() => openInvestments('loans')}
         />
       </div>
 
@@ -940,7 +767,7 @@ export const App: React.FC = () => {
         onToggleDiagnostics={handleToggleDiagnostics}
         onOpenDiagnostics={() => setIsDiagnosticsModalOpen(true)}
         appScale={appScale}
-        onUpdateAppScale={handleUpdateAppScale}
+        onUpdateAppScale={updateAppScale}
         colorPalette={colorPalette}
         onColorPaletteChange={setColorPalette}
         serverSyncStatus={serverSyncStatus}
