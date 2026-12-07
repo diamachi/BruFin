@@ -75,14 +75,14 @@ Investment and loan figures are estimates based on values you enter. BruFin does
 
 By default, BruFin works locally without an account or server. Financial records are stored in IndexedDB (`brufin-local`, schema version 3); theme, color palette, display scale, and server connection preferences use `localStorage`. If you configure a self-hosted server, that server becomes the shared source of truth while IndexedDB remains each device's offline working copy.
 
-- **Web:** IndexedDB is managed by the browser and scoped to the exact origin and browser profile. For example, `localhost`, a LAN IP address, and a deployed domain each have separate data. The browser controls the physical files; BruFin does not create a separate database file you can move directly.
+- **Web:** IndexedDB is managed by the browser and scoped to the exact origin and browser profile. For example, `localhost`, a LAN IP address, and a deployed domain each have separate data. The browser controls the physical files; BruFin does not create a separate database file you can move directly. The on-disk location varies by browser and operating system, so inspect it through the browser's developer tools.
 - **Android:** IndexedDB is held in the app's private WebView data area for application ID `com.diamachi.brufin`. Android isolates that storage from other apps; it is not exposed as a normal document or standalone SQLite file.
 - **Self-hosted mode:** The server keeps a SQLite database at `./data/brufin.sqlite3` in the Compose project directory. Clients communicate with the API; they do not connect directly to SQLite. The API token grants access to all stored BruFin data.
 - **Backups:** Export a JSON backup regularly if you want a portable copy. Backups are unencrypted and contain financial records, so store them somewhere private. Clearing browser data or clearing/uninstalling the Android app can remove local records.
 
-Browser storage is tied to the browser's origin and profile. IndexedDB is managed by each browser, and its on-disk location varies by browser and operating system; it is usually easiest to inspect it through that browser's developer tools. Android keeps WebView data in app-specific storage managed by the OS.
-
 ## Get BruFin
+
+The current release is **v0.7.0** (`versionCode` 10).
 
 | Platform | How to get it |
 | --- | --- |
@@ -312,3 +312,7 @@ The signing key changed from the debug key used for v0.4. Before installing the 
 - Capacitor 8 for Android
 - Python 3 standard-library API and SQLite for self-hosted mode
 - Lucide icons
+
+## License
+
+BruFin is released under the [ISC License](LICENSE).
