@@ -331,7 +331,9 @@ export const GuidedTour: React.FC<Props> = ({ isOpen, isDemoMode = false, onClos
           </button>
         </div>
 
-        <div className="mt-4 flex flex-col-reverse gap-2 border-t border-[#E8E1DB]/70 pt-3 dark:border-[#363B44] sm:flex-row sm:items-center sm:justify-between">
+        <div className={`mt-4 flex gap-2 border-t border-[#E8E1DB]/70 pt-3 dark:border-[#363B44] ${
+          isFinalStep ? 'flex-col' : 'flex-col-reverse sm:flex-row sm:items-center sm:justify-between'
+        }`}>
           <div>
             {stepIndex > 0 && (
               <button
@@ -343,22 +345,22 @@ export const GuidedTour: React.FC<Props> = ({ isOpen, isDemoMode = false, onClos
               </button>
             )}
           </div>
-          <div className="flex gap-2">
+          <div className={`flex gap-2 ${isFinalStep ? 'w-full' : ''}`}>
             {isFinalStep ? (
               <>
                 <button
                   type="button"
                   onClick={() => onClose()}
-                  className="flex-1 rounded-xl border border-[#E8E1DB] bg-white px-3 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#4A505A] dark:bg-[#1B1E22] dark:text-slate-200 dark:hover:bg-[#363C3A] sm:flex-none"
+                  className="min-w-0 flex-1 rounded-xl border border-[#E8E1DB] bg-white px-2 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#4A505A] dark:bg-[#1B1E22] dark:text-slate-200 dark:hover:bg-[#363C3A] sm:px-3"
                 >
                   Explore dashboard
                 </button>
                 <button
                   type="button"
                   onClick={() => onClose('add-transaction')}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--brufin-accent-bg)] px-3 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-[var(--brufin-accent-bg-hover)] active:scale-[0.98] sm:flex-none"
+                  className="flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--brufin-accent-bg)] px-2 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-[var(--brufin-accent-bg-hover)] active:scale-[0.98] sm:px-3"
                 >
-                  <Plus className="h-3.5 w-3.5" />Add a transaction
+                  <Plus className="h-3.5 w-3.5 shrink-0" />Add a transaction
                 </button>
               </>
             ) : (
