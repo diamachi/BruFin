@@ -69,7 +69,7 @@ All screenshots use BruFin's built-in sample data, which you can load from the f
 | **Data tools** | Export JSON backups or transaction CSVs; import backups; preview older BruFin exports and restore only new transactions. |
 | **Self-hosting** | Run the web dashboard and private SQLite API with Docker Compose; pair Android phones by scanning a short-lived QR shown by the connected server dashboard, then sync offline edits. |
 | **Personalization** | Switch between light/dark modes and BruFin/monochrome palettes, pick a discrete display size with instant undo/reset, and optionally show storage and memory diagnostics. |
-| **Guided tour** | First-run coach marks point out the budget card, month picker, quick add, navigation, and settings. Replay it from Settings → General, or switch on "Show on next launch" to see it when BruFin opens again. |
+| **Guided tour** | First-run coach marks point out the budget card, month picker, quick add, navigation, and settings, and the final step can jump straight to the customization shortcuts. Replay it from Settings → General, or switch on "Show on next launch" to see it when BruFin opens again. |
 | **Demo mode** | Explore with sample records, then clear them and begin with an empty local database. |
 
 Investment and loan figures are estimates based on values you enter. BruFin does not fetch live market, bank, or lender data.

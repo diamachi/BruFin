@@ -26,7 +26,7 @@ interface TourStep {
 interface Props {
   isOpen: boolean;
   isDemoMode?: boolean;
-  onClose: (action?: 'add-transaction') => void;
+  onClose: (action?: 'add-transaction' | 'customize') => void;
 }
 
 const STEPS: TourStep[] = [
@@ -75,6 +75,11 @@ const STEPS: TourStep[] = [
 
 const FINAL_STEP_INDEX = STEPS.length - 1;
 
+function getDocumentZoom(): number {
+  const value = Number.parseFloat(window.getComputedStyle(document.documentElement).zoom);
+  return Number.isFinite(value) && value > 0 ? value : 1;
+}
+
 function findVisibleTarget(selectors: string[]): HTMLElement | null {
   for (const selector of selectors) {
     const candidates = Array.from(document.querySelectorAll<HTMLElement>(selector));
@@ -93,11 +98,12 @@ export const GuidedTour: React.FC<Props> = ({ isOpen, isDemoMode = false, onClos
   const [stepIndex, setStepIndex] = useState(0);
   const [spotlight, setSpotlight] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
   const [cardPosition, setCardPosition] = useState(() => {
-    const width = Math.min(360, window.innerWidth - 32);
+    const zoom = getDocumentZoom();
+    const widthVisual = Math.min(360, window.innerWidth - 32);
     return {
-      top: Math.max(16, (window.innerHeight - 240) / 2),
-      left: Math.max(16, (window.innerWidth - width) / 2),
-      width,
+      top: Math.max(16, (window.innerHeight - 240 * zoom) / 2) / zoom,
+      left: Math.max(16, (window.innerWidth - widthVisual) / 2) / zoom,
+      width: widthVisual / zoom,
     };
   });
   const cardRef = useRef<HTMLDivElement>(null);
@@ -109,45 +115,54 @@ export const GuidedTour: React.FC<Props> = ({ isOpen, isDemoMode = false, onClos
 
   const measure = useCallback(() => {
     if (!isOpen) return;
+    const zoom = getDocumentZoom();
     const step = STEPS[stepIndex];
     const target = step.targets ? findVisibleTarget(step.targets) : null;
     const padding = 6;
     const nextSpotlight = target
       ? (() => {
           const rect = target.getBoundingClientRect();
+          // getBoundingClientRect is already zoom-scaled; store CSS values for the overlay.
           return {
-            top: rect.top - padding,
-            left: rect.left - padding,
-            width: rect.width + padding * 2,
-            height: rect.height + padding * 2,
+            top: rect.top / zoom - padding,
+            left: rect.left / zoom - padding,
+            width: rect.width / zoom + padding * 2,
+            height: rect.height / zoom + padding * 2,
           };
         })()
       : null;
     setSpotlight(nextSpotlight);
 
     const margin = 16;
-    const width = Math.min(360, window.innerWidth - 32);
+    const widthVisual = Math.min(360, window.innerWidth - 32);
+    const width = widthVisual / zoom;
     const card = cardRef.current;
-    const height = card?.offsetHeight ?? 240;
-    let top = Math.max(margin, (window.innerHeight - height) / 2);
-    let left = Math.max(margin, (window.innerWidth - width) / 2);
+    const heightVisual = (card?.offsetHeight ?? 240) * zoom;
+    let topVisual = Math.max(margin, (window.innerHeight - heightVisual) / 2);
+    let leftVisual = Math.max(margin, (window.innerWidth - widthVisual) / 2);
 
     if (nextSpotlight) {
-      const below = nextSpotlight.top + nextSpotlight.height + 12;
+      const spotlightVisual = {
+        top: nextSpotlight.top * zoom,
+        left: nextSpotlight.left * zoom,
+        width: nextSpotlight.width * zoom,
+        height: nextSpotlight.height * zoom,
+      };
+      const below = spotlightVisual.top + spotlightVisual.height + 12;
       const spaceBelow = window.innerHeight - below - margin;
-      const spaceAbove = nextSpotlight.top - margin - 12;
-      const fitsBelow = spaceBelow >= height;
-      const fitsAbove = spaceAbove >= height;
+      const spaceAbove = spotlightVisual.top - margin - 12;
+      const fitsBelow = spaceBelow >= heightVisual;
+      const fitsAbove = spaceAbove >= heightVisual;
 
-      top = fitsBelow || !fitsAbove ? below : nextSpotlight.top - height - 12;
-      left = Math.min(
-        Math.max(margin, nextSpotlight.left + nextSpotlight.width / 2 - width / 2),
-        window.innerWidth - width - margin,
+      topVisual = fitsBelow || !fitsAbove ? below : spotlightVisual.top - heightVisual - 12;
+      leftVisual = Math.min(
+        Math.max(margin, spotlightVisual.left + spotlightVisual.width / 2 - widthVisual / 2),
+        window.innerWidth - widthVisual - margin,
       );
-      top = Math.min(Math.max(margin, top), window.innerHeight - height - margin);
+      topVisual = Math.min(Math.max(margin, topVisual), window.innerHeight - heightVisual - margin);
     }
 
-    setCardPosition({ top, left, width });
+    setCardPosition({ top: topVisual / zoom, left: leftVisual / zoom, width });
   }, [isOpen, stepIndex]);
 
   // Position the card after each step renders, then keep the spotlight in sync while the page scrolls.
@@ -214,8 +229,8 @@ export const GuidedTour: React.FC<Props> = ({ isOpen, isDemoMode = false, onClos
   const Icon = step.icon;
   const isFinalStep = stepIndex === FINAL_STEP_INDEX;
   const finalBody = isDemoMode
-    ? 'The dashboard is filled with sample records. Explore freely, then use “Clear & Start Fresh” when you are ready for your own data.'
-    : 'Start with one transaction, or look around first. You can replay this tour anytime from Settings → General.';
+    ? 'The dashboard is filled with sample records. Explore freely, then use “Clear & Start Fresh” when you are ready for your own data. Make BruFin yours to add categories and payment methods that fit your life.'
+    : 'Start with one transaction, or look around first. Make BruFin yours to add custom categories, payment methods, and recurring bills, and replay this tour anytime from Settings → General.';
 
   const goNext = () => setStepIndex((current) => Math.min(current + 1, FINAL_STEP_INDEX));
   const goBack = () => setStepIndex((current) => Math.max(current - 1, 0));
@@ -347,22 +362,32 @@ export const GuidedTour: React.FC<Props> = ({ isOpen, isDemoMode = false, onClos
           </div>
           <div className={`flex gap-2 ${isFinalStep ? 'w-full' : ''}`}>
             {isFinalStep ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => onClose()}
-                  className="min-w-0 flex-1 rounded-xl border border-[#E8E1DB] bg-white px-2 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#4A505A] dark:bg-[#1B1E22] dark:text-slate-200 dark:hover:bg-[#363C3A] sm:px-3"
-                >
-                  Explore dashboard
-                </button>
+              <div className="flex w-full flex-col gap-2">
                 <button
                   type="button"
                   onClick={() => onClose('add-transaction')}
-                  className="flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--brufin-accent-bg)] px-2 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-[var(--brufin-accent-bg-hover)] active:scale-[0.98] sm:px-3"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--brufin-accent-bg)] px-3 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-[var(--brufin-accent-bg-hover)] active:scale-[0.98]"
                 >
                   <Plus className="h-3.5 w-3.5 shrink-0" />Add a transaction
                 </button>
-              </>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onClose()}
+                    className="min-w-0 flex-1 rounded-xl border border-[#E8E1DB] bg-white px-2 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#4A505A] dark:bg-[#1B1E22] dark:text-slate-200 dark:hover:bg-[#363C3A] sm:px-3"
+                  >
+                    Explore dashboard
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onClose('customize')}
+                    className="flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[var(--brufin-accent-border)] bg-[var(--brufin-accent-soft)]/20 px-2 py-2 text-xs font-bold text-[var(--brufin-accent-ink)] transition-colors hover:bg-[var(--brufin-accent-soft)]/40 dark:bg-[var(--brufin-accent-bg)]/10 dark:hover:bg-[var(--brufin-accent-bg)]/20 sm:px-3"
+                  >
+                    <Settings className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate">Make BruFin yours</span>
+                  </button>
+                </div>
+              </div>
             ) : (
               <button
                 type="button"

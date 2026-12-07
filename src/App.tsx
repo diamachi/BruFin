@@ -111,6 +111,7 @@ export const App: React.FC = () => {
   const [isQuickAddOpen, setIsQuickAddOpen] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState<Transaction | null>(null);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [settingsAnchor, setSettingsAnchor] = useState<string | undefined>(undefined);
   const [archivePreview, setArchivePreview] = useState<Transaction[] | null>(null);
   const [isAddRecurringOpen, setIsAddRecurringOpen] = useState(false);
   const [isHelpOpen, setIsHelpOpen] = useState(false);
@@ -548,7 +549,7 @@ export const App: React.FC = () => {
     }
   };
 
-  const handleCloseTour = (action?: 'add-transaction') => {
+  const handleCloseTour = (action?: 'add-transaction' | 'customize') => {
     setIsTourOpen(false);
     setShouldStartTour(false);
     setShowTourOnNextLaunch(false);
@@ -556,6 +557,9 @@ export const App: React.FC = () => {
     if (action === 'add-transaction') {
       setEditingTransaction(null);
       setIsQuickAddOpen(true);
+    } else if (action === 'customize') {
+      setSettingsAnchor('settings-customize');
+      setIsSettingsOpen(true);
     }
   };
 
@@ -813,7 +817,8 @@ export const App: React.FC = () => {
 
       {isSettingsOpen && <React.Suspense fallback={null}><SettingsModal
         isOpen={isSettingsOpen}
-        onClose={() => setIsSettingsOpen(false)}
+        onClose={() => { setIsSettingsOpen(false); setSettingsAnchor(undefined); }}
+        initialAnchor={settingsAnchor}
         monthlyTarget={monthlyTarget}
         onUpdateTarget={handleUpdateTarget}
         recurringPayments={recurringPayments}

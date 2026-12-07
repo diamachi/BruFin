@@ -38,6 +38,7 @@ import type { ServerSyncStatus } from '../utils/serverSync';
 interface Props {
   isOpen: boolean;
   onClose: () => void;
+  initialAnchor?: string;
   onStartTour?: () => void;
   showTourOnNextLaunch?: boolean;
   onToggleShowTourOnNextLaunch?: (enabled: boolean) => void;
@@ -91,6 +92,7 @@ const SECTION_TABS: { id: SettingsSection; label: string }[] = [
 export const SettingsModal: React.FC<Props> = ({
   isOpen,
   onClose,
+  initialAnchor,
   onStartTour,
   showTourOnNextLaunch = false,
   onToggleShowTourOnNextLaunch,
@@ -175,6 +177,15 @@ export const SettingsModal: React.FC<Props> = ({
     const frame = requestAnimationFrame(() => scrollToAnchor(target || undefined));
     return () => cancelAnimationFrame(frame);
   }, [activeSection, isOpen]);
+
+  // Deep-link from the guided tour straight to the customization shortcuts.
+  useEffect(() => {
+    if (!isOpen || !initialAnchor) return;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => scrollToAnchor(initialAnchor));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isOpen, initialAnchor]);
 
   const applyScale = (nextScale: number) => {
     if (Math.abs(nextScale - appScale) < 0.005) return;
@@ -363,7 +374,7 @@ export const SettingsModal: React.FC<Props> = ({
           {activeSection === 'general' && (
             <>
               {/* Customization shortcuts */}
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
+              <div id="settings-customize" className="scroll-mt-4 p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-[var(--brufin-accent-ink)]" />
                   <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">Make BruFin yours</h3>
