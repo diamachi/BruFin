@@ -37,6 +37,8 @@ interface Props {
   isOpen: boolean;
   onClose: () => void;
   onStartTour?: () => void;
+  showTourOnNextLaunch?: boolean;
+  onToggleShowTourOnNextLaunch?: (enabled: boolean) => void;
   monthlyTarget: number;
   onUpdateTarget: (target: number) => void;
   recurringPayments: RecurringPayment[];
@@ -88,6 +90,8 @@ export const SettingsModal: React.FC<Props> = ({
   isOpen,
   onClose,
   onStartTour,
+  showTourOnNextLaunch = false,
+  onToggleShowTourOnNextLaunch,
   monthlyTarget,
   onUpdateTarget,
   recurringPayments,
@@ -330,6 +334,34 @@ export const SettingsModal: React.FC<Props> = ({
                       Replay
                     </button>
                   </div>
+                  {onToggleShowTourOnNextLaunch && (
+                    <div className="flex items-center justify-between gap-3 border-t border-[#E8E1DB]/70 pt-3 dark:border-[#363B44]">
+                      <div className="space-y-0.5">
+                        <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">Show on next launch</p>
+                        <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                          {showTourOnNextLaunch
+                            ? 'The tour will start again when BruFin opens.'
+                            : 'Turn on to start the tour again on the next launch.'}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={showTourOnNextLaunch}
+                        aria-label="Show guided tour on next launch"
+                        onClick={() => onToggleShowTourOnNextLaunch(!showTourOnNextLaunch)}
+                        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                          showTourOnNextLaunch ? 'bg-[var(--brufin-accent-bg)]' : 'bg-slate-300 dark:bg-slate-700'
+                        }`}
+                      >
+                        <span
+                          className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out dark:bg-[#1B1E22] ${
+                            showTourOnNextLaunch ? 'translate-x-5' : 'translate-x-0'
+                          }`}
+                        />
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
 

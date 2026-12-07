@@ -23,6 +23,7 @@ import {
   setUserOnboarded,
   hasSeenGuidedTour,
   markGuidedTourSeen,
+  resetGuidedTour,
   isDemoModeActive,
   setDemoModeActive,
   loadDemoDataset,
@@ -77,7 +78,8 @@ export const App: React.FC = () => {
   const [hasOnboarded, setHasOnboarded] = useState<boolean>(() => hasUserOnboarded());
   const [isDemoMode, setIsDemoMode] = useState<boolean>(() => isDemoModeActive());
   const [isTourOpen, setIsTourOpen] = useState(false);
-  const [shouldStartTour, setShouldStartTour] = useState(false);
+  const [shouldStartTour, setShouldStartTour] = useState<boolean>(() => hasUserOnboarded() && !hasSeenGuidedTour());
+  const [showTourOnNextLaunch, setShowTourOnNextLaunch] = useState<boolean>(() => !hasSeenGuidedTour());
 
   const {
     transactions, setTransactions,
@@ -127,9 +129,9 @@ export const App: React.FC = () => {
   const [balancePromptMode, setBalancePromptMode] = useState<BalancePromptMode>('start_of_month');
   const [balancePromptMonthKey, setBalancePromptMonthKey] = useState<string>(() => getCurrentMonthKey());
 
-  // Start the guided tour only after a first-run choice, and wait for blocking dialogs to close first.
+  // Start the guided tour after a first-run choice (or when re-enabled in Settings), once blocking dialogs close.
   useEffect(() => {
-    if (!shouldStartTour || !hasOnboarded || hasSeenGuidedTour()) return;
+    if (!shouldStartTour || !hasOnboarded || !showTourOnNextLaunch) return;
     if (isTourOpen || isSettingsOpen || isHelpOpen || isQuickAddOpen || isBalancePromptOpen) return;
     const timer = window.setTimeout(() => {
       setActiveTab('dashboard');
@@ -137,7 +139,7 @@ export const App: React.FC = () => {
       setShouldStartTour(false);
     }, 800);
     return () => window.clearTimeout(timer);
-  }, [shouldStartTour, hasOnboarded, isTourOpen, isSettingsOpen, isHelpOpen, isQuickAddOpen, isBalancePromptOpen]);
+  }, [shouldStartTour, hasOnboarded, showTourOnNextLaunch, isTourOpen, isSettingsOpen, isHelpOpen, isQuickAddOpen, isBalancePromptOpen]);
 
   // Storage & RAM diagnostics state
   const [isDiagnosticsActive, setIsDiagnosticsActive] = useState<boolean>(() => isDiagnosticsEnabled());
@@ -533,9 +535,23 @@ export const App: React.FC = () => {
     setIsTourOpen(true);
   };
 
+  const handleToggleTourOnNextLaunch = (enabled: boolean) => {
+    setShowTourOnNextLaunch(enabled);
+    if (enabled) {
+      resetGuidedTour();
+      setShouldStartTour(true);
+      showToast('The guided tour will start when you close Settings');
+    } else {
+      markGuidedTourSeen();
+      setShouldStartTour(false);
+      showToast('Guided tour disabled for future launches');
+    }
+  };
+
   const handleCloseTour = (action?: 'add-transaction') => {
     setIsTourOpen(false);
     setShouldStartTour(false);
+    setShowTourOnNextLaunch(false);
     markGuidedTourSeen();
     if (action === 'add-transaction') {
       setEditingTransaction(null);
@@ -814,6 +830,8 @@ export const App: React.FC = () => {
         onConnectServer={handleConnectServer}
         onDisconnectServer={handleDisconnectServer}
         onStartTour={handleStartTour}
+        showTourOnNextLaunch={showTourOnNextLaunch}
+        onToggleShowTourOnNextLaunch={handleToggleTourOnNextLaunch}
       /></React.Suspense>}
 
       {archivePreview && (

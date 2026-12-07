@@ -181,6 +181,15 @@ export function markGuidedTourSeen(): void {
   }
 }
 
+// Clear the completion flag so the tour is offered again on the next launch.
+export function resetGuidedTour(): void {
+  try {
+    localStorage.removeItem(STORAGE_KEYS.HAS_SEEN_TOUR);
+  } catch (e) {
+    console.error('Error resetting guided tour status', e);
+  }
+}
+
 // Check if current dataset is demo data
 export function isDemoModeActive(): boolean {
   try {
