@@ -2,7 +2,7 @@
 # Docker Hub is the primary registry; ghcr.io/diamachi/brufin carries the same image.
 services:
   brufin:
-    image: ${BRUFIN_IMAGE:-diamachi/brufin:v0.7.1}
+    image: ${BRUFIN_IMAGE:-diamachi/brufin:v0.7.2}
     container_name: brufin
     restart: unless-stopped
     environment:
