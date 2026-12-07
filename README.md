@@ -42,7 +42,7 @@ All screenshots use BruFin's built-in sample data, which you can load from the f
   <img src="screenshots/desktop-cards.png" alt="Credit card limits and card-linked spending" width="49%" />
   <img src="screenshots/desktop-investments.png" alt="Investments and loan payoff planning" width="49%" />
   <img src="screenshots/desktop-add-transaction.png" alt="Add transaction dialog" width="49%" />
-  <img src="screenshots/desktop-settings.png" alt="Settings with general, budget, payment, and sync tabs" width="49%" />
+  <img src="screenshots/desktop-settings.png" alt="Settings with general, budget, payment and bills, and sync tabs" width="49%" />
 </div>
 
 ### Mobile
@@ -64,10 +64,11 @@ All screenshots use BruFin's built-in sample data, which you can load from the f
 | **Balances** | Track opening and closing liquid balances by month, compare changes, and optionally enable balance prompts. |
 | **Cards** | Manage credit cards, limits, statement dates, and card-linked spending. |
 | **Investments & loans** | Keep a manual investment list, estimate returns, record loans, and explore the effect of extra repayments. |
-| **Categories** | Add, remove, and restore default income and expense categories in Settings. Existing transactions keep their saved category label. |
+| **Categories** | Add, remove, and restore default income and expense categories in Settings, or add a new category right inside the transaction form. Existing transactions keep their saved category label. |
+| **Payment methods** | Use the defaults (UPI, cash, debit card, net banking) or add your own channel — Sodexo, cheque, forex card, and so on — from Settings or the transaction form. |
 | **Data tools** | Export JSON backups or transaction CSVs; import backups; preview older BruFin exports and restore only new transactions. |
 | **Self-hosting** | Run the web dashboard and private SQLite API with Docker Compose; pair Android phones by scanning a short-lived QR shown by the connected server dashboard, then sync offline edits. |
-| **Personalization** | Switch between light/dark modes and BruFin/monochrome palettes, adjust display scale, and optionally show storage and memory diagnostics. |
+| **Personalization** | Switch between light/dark modes and BruFin/monochrome palettes, pick a discrete display size with instant undo/reset, and optionally show storage and memory diagnostics. |
 | **Guided tour** | First-run coach marks point out the budget card, month picker, quick add, navigation, and settings. Replay it from Settings → General, or switch on "Show on next launch" to see it when BruFin opens again. |
 | **Demo mode** | Explore with sample records, then clear them and begin with an empty local database. |
 
@@ -251,7 +252,7 @@ src/
     InvestmentsView.tsx       Investments + loans + returns calculator (sub-tabs)
     QuickAddModal.tsx         Add/edit transaction form (the + button)
     AddRecurringModal.tsx     Full recurring-bill editor
-    SettingsModal.tsx         Tabbed settings (General / Budget / Payment / Sync & data)
+    SettingsModal.tsx         Tabbed settings (General / Budget / Payment & bills / Sync & data)
     Navbar.tsx                Top bar: month picker, theme, sync status
     BottomNav.tsx             Mobile nav with "More" sheet · DesktopNav.tsx
     CategoryIcon.tsx          Icon-name → Lucide component resolver

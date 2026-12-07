@@ -61,7 +61,7 @@ const STEPS: TourStep[] = [
   {
     id: 'settings',
     title: 'Make BruFin yours',
-    body: 'Settings holds your budget target, categories, payment methods, themes, backups, and server pairing. It is also where you can replay this tour.',
+    body: 'Settings holds your budget target, custom categories, payment methods, recurring bills, themes, backups, and server pairing. It is also where you can replay this tour.',
     targets: ['[data-tour="settings"]'],
     icon: Settings,
   },

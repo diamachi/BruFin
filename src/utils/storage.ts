@@ -38,7 +38,7 @@ export const APP_SCALE_PRESETS = [
   { value: 1.0, label: '100%', name: 'Default' },
   { value: 1.1, label: '110%', name: 'Comfort' },
   { value: 1.2, label: '120%', name: 'Large' },
-  { value: 1.3, label: '130%', name: 'Extra Large' },
+  { value: 1.3, label: '130%', name: 'XL' },
 ];
 
 export { initializeLocalDatabase };

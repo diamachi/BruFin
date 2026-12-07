@@ -132,10 +132,11 @@ export function useFinanceData(showToast: ToastFn) {
     showToast('Credit cards updated');
   };
 
-  const handleUpdatePaymentMethods = async (methods: PaymentMethodItem[]) => {
-    if (!(await persistWrite(savePaymentMethods(methods)))) return;
+  const handleUpdatePaymentMethods = async (methods: PaymentMethodItem[]): Promise<boolean> => {
+    if (!(await persistWrite(savePaymentMethods(methods)))) return false;
     setPaymentMethods(methods);
     showToast('Payment methods updated');
+    return true;
   };
 
   const handleUpdateCategories = async (type: TransactionCategoryType, categories: string[]): Promise<boolean> => {

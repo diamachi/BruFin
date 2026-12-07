@@ -3,7 +3,7 @@
  */
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Check, RotateCcw } from 'lucide-react';
+import { X, Check, RotateCcw, Plus } from 'lucide-react';
 import { Transaction, TransactionType, CreditCard, PaymentMethodItem } from '../types';
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, getCategoryMeta, getCategoryOptions, getPaymentModes, getThemedCategoryColor } from '../utils/categories';
 import { getTodayDateString, getCurrentTimestampString } from '../utils/dateUtils';
@@ -19,6 +19,8 @@ interface Props {
   paymentMethods?: PaymentMethodItem[];
   expenseCategories?: string[];
   incomeCategories?: string[];
+  onCreateCategory?: (type: TransactionType, name: string) => Promise<boolean>;
+  onCreatePaymentMethod?: (name: string) => Promise<boolean>;
 }
 
 export const QuickAddModal: React.FC<Props> = ({
@@ -31,6 +33,8 @@ export const QuickAddModal: React.FC<Props> = ({
   paymentMethods = [],
   expenseCategories,
   incomeCategories,
+  onCreateCategory,
+  onCreatePaymentMethod,
 }) => {
   const [type, setType] = useState<TransactionType>('Expense');
   const [category, setCategory] = useState<string>('Dining out / Food Delivery');
@@ -42,6 +46,14 @@ export const QuickAddModal: React.FC<Props> = ({
   const [date, setDate] = useState<string>(getTodayDateString());
   const [remarks, setRemarks] = useState<string>('');
   const [error, setError] = useState<string>('');
+  const [showNewCategory, setShowNewCategory] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState('');
+  const [categoryCreateError, setCategoryCreateError] = useState('');
+  const [isCreatingCategory, setIsCreatingCategory] = useState(false);
+  const [showNewPaymentMethod, setShowNewPaymentMethod] = useState(false);
+  const [newPaymentMethodName, setNewPaymentMethodName] = useState('');
+  const [paymentCreateError, setPaymentCreateError] = useState('');
+  const [isCreatingPaymentMethod, setIsCreatingPaymentMethod] = useState(false);
   const amountRef = useRef<HTMLInputElement>(null);
 
   const paymentModes = useMemo(() => getPaymentModes(creditCards, paymentMethods), [creditCards, paymentMethods]);
@@ -89,6 +101,12 @@ export const QuickAddModal: React.FC<Props> = ({
     setDate(getTodayDateString());
     setRemarks('');
     setError('');
+    setShowNewCategory(false);
+    setNewCategoryName('');
+    setCategoryCreateError('');
+    setShowNewPaymentMethod(false);
+    setNewPaymentMethodName('');
+    setPaymentCreateError('');
   };
 
   const handleTypeChange = (newType: TransactionType) => {
@@ -96,6 +114,57 @@ export const QuickAddModal: React.FC<Props> = ({
     const categoryNames = newType === 'Expense' ? expenseCategories : incomeCategories;
     const options = getCategoryOptions(newType, categoryNames);
     setCategory(options[0]?.name || (newType === 'Expense' ? EXPENSE_CATEGORIES[0].name : INCOME_CATEGORIES[0].name));
+    setShowNewCategory(false);
+    setNewCategoryName('');
+    setCategoryCreateError('');
+  };
+
+  const handleCreateCategory = async () => {
+    const name = newCategoryName.trim();
+    if (!name || !onCreateCategory) return;
+    if (categories.some((item) => item.name.toLowerCase() === name.toLowerCase())) {
+      setCategoryCreateError('That category already exists.');
+      return;
+    }
+    if (categories.length >= 40) {
+      setCategoryCreateError('You can have up to 40 categories in this group.');
+      return;
+    }
+    setIsCreatingCategory(true);
+    setCategoryCreateError('');
+    try {
+      if (await onCreateCategory(type, name)) {
+        setCategory(name);
+        setNewCategoryName('');
+        setShowNewCategory(false);
+      } else {
+        setCategoryCreateError('Could not add this category. Try again.');
+      }
+    } finally {
+      setIsCreatingCategory(false);
+    }
+  };
+
+  const handleCreatePaymentMethod = async () => {
+    const name = newPaymentMethodName.trim();
+    if (!name || !onCreatePaymentMethod) return;
+    if (paymentModes.some((mode) => mode.name.toLowerCase() === name.toLowerCase())) {
+      setPaymentCreateError('That payment method already exists.');
+      return;
+    }
+    setIsCreatingPaymentMethod(true);
+    setPaymentCreateError('');
+    try {
+      if (await onCreatePaymentMethod(name)) {
+        setPaymentMode(name);
+        setNewPaymentMethodName('');
+        setShowNewPaymentMethod(false);
+      } else {
+        setPaymentCreateError('Could not add this payment method. Try again.');
+      }
+    } finally {
+      setIsCreatingPaymentMethod(false);
+    }
   };
 
   const handleQuickAmount = (val: number) => {
@@ -261,6 +330,58 @@ export const QuickAddModal: React.FC<Props> = ({
                 );
               })}
             </div>
+            {onCreateCategory && (
+              <div className="mt-2">
+                {!showNewCategory ? (
+                  <button
+                    type="button"
+                    onClick={() => { setShowNewCategory(true); setCategoryCreateError(''); }}
+                    className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#E8E1DB] px-3 py-2 text-[11px] font-semibold text-slate-500 transition-colors hover:border-[var(--brufin-accent-border)] hover:text-[var(--brufin-accent-ink)] dark:border-[#363B44] dark:text-slate-400 dark:hover:text-[var(--brufin-accent-ink)] cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Add your own {type.toLowerCase()} category</span>
+                  </button>
+                ) : (
+                  <div className="space-y-2 rounded-xl border border-[#E8E1DB] bg-slate-50 p-2 dark:border-[#363B44] dark:bg-[#17191C] animate-fadeIn">
+                    <div className="flex gap-2">
+                      <input
+                        autoFocus
+                        type="text"
+                        maxLength={36}
+                        placeholder={type === 'Expense' ? 'e.g. Pet care' : 'e.g. Freelance'}
+                        value={newCategoryName}
+                        onChange={(event) => { setNewCategoryName(event.target.value); setCategoryCreateError(''); }}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter') {
+                            event.preventDefault();
+                            void handleCreateCategory();
+                          }
+                        }}
+                        aria-label={`New ${type.toLowerCase()} category name`}
+                        className="min-w-0 flex-1 rounded-lg border border-[#E8E1DB] bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-white"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => void handleCreateCategory()}
+                        disabled={!newCategoryName.trim() || isCreatingCategory}
+                        className="rounded-lg bg-[var(--brufin-accent-bg)] px-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[var(--brufin-accent-bg-hover)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+                      >
+                        {isCreatingCategory ? 'Adding…' : 'Add'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setShowNewCategory(false); setNewCategoryName(''); setCategoryCreateError(''); }}
+                        aria-label="Cancel new category"
+                        className="rounded-lg px-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-[#363C3A] dark:hover:text-white cursor-pointer"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
+                    {categoryCreateError && <p role="alert" className="text-[11px] text-rose-600 dark:text-rose-400">{categoryCreateError}</p>}
+                  </div>
+                )}
+              </div>
+            )}
             {category === 'Other' && (
               <input
                 type="text"
@@ -331,6 +452,58 @@ export const QuickAddModal: React.FC<Props> = ({
                 );
               })}
             </div>
+            {onCreatePaymentMethod && (
+              <div className="mt-2">
+                {!showNewPaymentMethod ? (
+                  <button
+                    type="button"
+                    onClick={() => { setShowNewPaymentMethod(true); setPaymentCreateError(''); }}
+                    className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#E8E1DB] px-3 py-2 text-[11px] font-semibold text-slate-500 transition-colors hover:border-[var(--brufin-accent-border)] hover:text-[var(--brufin-accent-ink)] dark:border-[#363B44] dark:text-slate-400 dark:hover:text-[var(--brufin-accent-ink)] cursor-pointer"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    <span>Add your own payment method</span>
+                  </button>
+                ) : (
+                  <div className="space-y-2 rounded-xl border border-[#E8E1DB] bg-slate-50 p-2 dark:border-[#363B44] dark:bg-[#17191C] animate-fadeIn">
+                    <div className="flex gap-2">
+                      <input
+                        autoFocus
+                        type="text"
+                        maxLength={36}
+                        placeholder="e.g. Sodexo, Cheque, Forex card"
+                        value={newPaymentMethodName}
+                        onChange={(event) => { setNewPaymentMethodName(event.target.value); setPaymentCreateError(''); }}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter') {
+                            event.preventDefault();
+                            void handleCreatePaymentMethod();
+                          }
+                        }}
+                        aria-label="New payment method name"
+                        className="min-w-0 flex-1 rounded-lg border border-[#E8E1DB] bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-white"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => void handleCreatePaymentMethod()}
+                        disabled={!newPaymentMethodName.trim() || isCreatingPaymentMethod}
+                        className="rounded-lg bg-[var(--brufin-accent-bg)] px-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[var(--brufin-accent-bg-hover)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+                      >
+                        {isCreatingPaymentMethod ? 'Adding…' : 'Add'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setShowNewPaymentMethod(false); setNewPaymentMethodName(''); setPaymentCreateError(''); }}
+                        aria-label="Cancel new payment method"
+                        className="rounded-lg px-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-[#363C3A] dark:hover:text-white cursor-pointer"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
+                    {paymentCreateError && <p role="alert" className="text-[11px] text-rose-600 dark:text-rose-400">{paymentCreateError}</p>}
+                  </div>
+                )}
+              </div>
+            )}
             {paymentMode === 'Other' && (
               <input
                 type="text"

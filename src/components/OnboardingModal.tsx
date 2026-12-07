@@ -91,7 +91,7 @@ export const OnboardingModal: React.FC<Props> = ({
         )}
 
         <p className="text-center text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
-          After you choose, a short guided tour will point out the essentials. You can skip it anytime.
+          After you choose, a short guided tour will point out the essentials, including where to add your own categories and payment methods. You can skip it anytime.
         </p>
 
         <div className="flex items-center justify-center gap-2 border-t border-[#E8E1DB]/70 pt-3 text-xs text-slate-400 dark:border-[#363B44] dark:text-slate-500">

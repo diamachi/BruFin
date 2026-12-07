@@ -1,7 +1,7 @@
 /**
  * Edits categories, payment methods, recurring payments, appearance, and storage preferences; delegates persistence to supplied callbacks.
  */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   X,
@@ -19,10 +19,12 @@ import {
   Archive,
   Type,
   Palette,
-  ZoomIn,
-  ZoomOut,
   Tag,
   Compass,
+  ChevronRight,
+  CreditCard,
+  Repeat,
+  Sparkles,
 } from 'lucide-react';
 import { RecurringPayment, PaymentMethodItem } from '../types';
 import { formatINR } from '../utils/dateUtils';
@@ -82,7 +84,7 @@ type SettingsSection = 'general' | 'budget' | 'payment' | 'data';
 const SECTION_TABS: { id: SettingsSection; label: string }[] = [
   { id: 'general', label: 'General' },
   { id: 'budget', label: 'Budget & categories' },
-  { id: 'payment', label: 'Payment' },
+  { id: 'payment', label: 'Payment & bills' },
   { id: 'data', label: 'Sync & data' },
 ];
 
@@ -127,6 +129,10 @@ export const SettingsModal: React.FC<Props> = ({
   }, [isOpen, monthlyTarget]);
   const [targetSaved, setTargetSaved] = useState(false);
 
+  const contentRef = useRef<HTMLDivElement>(null);
+  const pendingScrollRef = useRef<string | null>(null);
+  const [undoScale, setUndoScale] = useState<number | null>(null);
+
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -135,6 +141,51 @@ export const SettingsModal: React.FC<Props> = ({
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, onClose]);
+
+  // Drop transient UI state when the modal closes so Undo never points at a stale size later.
+  useEffect(() => {
+    if (isOpen) return;
+    setUndoScale(null);
+    pendingScrollRef.current = null;
+  }, [isOpen]);
+
+  const scrollToAnchor = (anchorId?: string) => {
+    if (anchorId) {
+      document.getElementById(anchorId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      contentRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  // Switch tabs from the shortcut cards and scroll the requested section into view after it renders.
+  const goToSection = (section: SettingsSection, anchorId?: string) => {
+    if (section === activeSection) {
+      scrollToAnchor(anchorId);
+      return;
+    }
+    pendingScrollRef.current = anchorId ?? '';
+    setActiveSection(section);
+  };
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const target = pendingScrollRef.current;
+    if (target === null) return;
+    pendingScrollRef.current = null;
+    const frame = requestAnimationFrame(() => scrollToAnchor(target || undefined));
+    return () => cancelAnimationFrame(frame);
+  }, [activeSection, isOpen]);
+
+  const applyScale = (nextScale: number) => {
+    if (Math.abs(nextScale - appScale) < 0.005) return;
+    setUndoScale(appScale);
+    onUpdateAppScale?.(nextScale);
+  };
+
+  const resetScale = () => {
+    setUndoScale(null);
+    onUpdateAppScale?.(1.0);
+  };
 
   // New recurring payment form state
   const [showAddRecurring, setShowAddRecurring] = useState(false);
@@ -294,7 +345,7 @@ export const SettingsModal: React.FC<Props> = ({
                 key={tab.id}
                 role="tab"
                 aria-selected={activeSection === tab.id}
-                onClick={() => setActiveSection(tab.id)}
+                onClick={() => goToSection(tab.id)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   activeSection === tab.id
                     ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
@@ -308,9 +359,72 @@ export const SettingsModal: React.FC<Props> = ({
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-6">
+        <div ref={contentRef} className="flex-1 overflow-y-auto p-5 space-y-6">
           {activeSection === 'general' && (
             <>
+              {/* Customization shortcuts */}
+              <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[var(--brufin-accent-ink)]" />
+                  <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">Make BruFin yours</h3>
+                </div>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  BruFin starts with sensible defaults. Add the categories, payment channels, and recurring bills you actually use.
+                </p>
+                <div className="space-y-1.5">
+                  <button
+                    type="button"
+                    onClick={() => goToSection('budget', 'settings-categories')}
+                    className="group flex w-full items-center gap-2.5 rounded-xl border border-[#E8E1DB] bg-[#F7F6F3]/60 p-2.5 text-left transition-colors hover:border-[var(--brufin-accent-border)] hover:bg-[#F7F6F3] dark:border-[#363B44] dark:bg-[#1B1E22]/60 dark:hover:bg-[#1B1E22] cursor-pointer sm:gap-3"
+                  >
+                    <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] sm:flex">
+                      <Tag className="h-4 w-4" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">Categories</span>
+                      <span className="block text-[11px] text-slate-500 dark:text-slate-400">
+                        {expenseCategories.length} expense · {incomeCategories.length} income · add your own
+                      </span>
+                    </span>
+                    <ChevronRight className="hidden h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 sm:block" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => goToSection('payment', 'settings-payment-methods')}
+                    className="group flex w-full items-center gap-2.5 rounded-xl border border-[#E8E1DB] bg-[#F7F6F3]/60 p-2.5 text-left transition-colors hover:border-[var(--brufin-accent-border)] hover:bg-[#F7F6F3] dark:border-[#363B44] dark:bg-[#1B1E22]/60 dark:hover:bg-[#1B1E22] cursor-pointer sm:gap-3"
+                  >
+                    <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] sm:flex">
+                      <CreditCard className="h-4 w-4" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">Payment methods</span>
+                      <span className="block text-[11px] text-slate-500 dark:text-slate-400">
+                        {paymentMethods.length} available · UPI, cards, cash, or your own channel
+                      </span>
+                    </span>
+                    <ChevronRight className="hidden h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 sm:block" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => goToSection('payment', 'settings-recurring')}
+                    className="group flex w-full items-center gap-2.5 rounded-xl border border-[#E8E1DB] bg-[#F7F6F3]/60 p-2.5 text-left transition-colors hover:border-[var(--brufin-accent-border)] hover:bg-[#F7F6F3] dark:border-[#363B44] dark:bg-[#1B1E22]/60 dark:hover:bg-[#1B1E22] cursor-pointer sm:gap-3"
+                  >
+                    <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] sm:flex">
+                      <Repeat className="h-4 w-4" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">Recurring bills</span>
+                      <span className="block text-[11px] text-slate-500 dark:text-slate-400">
+                        {recurringPayments.length === 0
+                          ? 'Track subscriptions and fixed monthly bills'
+                          : `${recurringPayments.length} ${recurringPayments.length === 1 ? 'bill' : 'bills'} tracked · add another`}
+                      </span>
+                    </span>
+                    <ChevronRight className="hidden h-4 w-4 shrink-0 text-slate-400 transition-transform group-hover:translate-x-0.5 sm:block" />
+                  </button>
+                </div>
+              </div>
+
               {/* Guided Tour Replay */}
               {onStartTour && (
                 <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
@@ -389,87 +503,74 @@ export const SettingsModal: React.FC<Props> = ({
 
               {/* Display & Text Size Scaling */}
               <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3.5 shadow-xs">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center space-x-2">
                     <Type className="w-4 h-4 text-[var(--brufin-accent-ink)]" />
                     <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">
                       Display & Text Size
                     </h3>
                   </div>
-                  <span className="text-xs font-bold text-[var(--brufin-accent-ink)] bg-[var(--brufin-accent-bg)]/15 px-2 py-0.5 rounded-full border border-[var(--brufin-accent-border)]/30">
+                  <span aria-live="polite" className="text-xs font-bold text-[var(--brufin-accent-ink)] bg-[var(--brufin-accent-bg)]/15 px-2 py-0.5 rounded-full border border-[var(--brufin-accent-border)]/30">
                     {Math.round(appScale * 100)}%
                   </span>
                 </div>
 
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Scale up buttons, text, and tap targets if the default interface is too small to read comfortably.
+                  Choose a size for text, buttons, and tap targets. Pick an option below — it applies immediately and you can undo or reset it.
                 </p>
 
-                {/* Scale Segmented Presets */}
-                <div className="grid grid-cols-5 gap-1.5 p-1 bg-[#F7F6F3] dark:bg-[#1B1E22] rounded-xl border border-[#E8E1DB] dark:border-[#363B44]">
-                  {APP_SCALE_PRESETS.map((preset) => {
+                {/* Discrete size presets: no draggable slider, so scrolling the page cannot change the scale by accident. */}
+                <div role="group" aria-label="Display size" className="grid grid-cols-3 gap-1.5 rounded-xl border border-[#E8E1DB] bg-[#F7F6F3] p-1 dark:border-[#363B44] dark:bg-[#1B1E22] sm:grid-cols-5">
+                  {APP_SCALE_PRESETS.map((preset, index) => {
                     const isSelected = Math.abs(appScale - preset.value) < 0.02;
                     return (
                       <button
                         key={preset.value}
                         type="button"
-                        onClick={() => onUpdateAppScale?.(preset.value)}
-                        className={`py-1.5 px-1 rounded-lg text-center transition-all cursor-pointer ${
+                        aria-pressed={isSelected}
+                        aria-label={`${preset.name} size (${preset.label})`}
+                        onClick={() => applyScale(preset.value)}
+                        className={`flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-2 transition-all cursor-pointer ${
                           isSelected
                             ? 'bg-[var(--brufin-accent-bg)] text-white font-bold shadow-sm'
-                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                            : 'text-slate-600 dark:text-slate-400 hover:bg-white/70 hover:text-slate-900 dark:hover:bg-[#363B44] dark:hover:text-white'
                         }`}
                       >
-                        <div className="text-xs font-bold">{preset.label}</div>
-                        <div className="text-[10px] opacity-80 truncate">{preset.name}</div>
+                        <span aria-hidden="true" className="font-black leading-none" style={{ fontSize: `${11 + index * 2}px` }}>A</span>
+                        <span className="w-full truncate text-[9px] font-bold uppercase tracking-wide">{preset.name}</span>
+                        <span className="text-[9px] opacity-75">{preset.label}</span>
                       </button>
                     );
                   })}
                 </div>
 
-                {/* Continuous Slider for Fine Tuning */}
-                <div className="space-y-1 pt-1">
-                  <div className="flex items-center justify-between text-[11px] text-slate-400 dark:text-slate-500 font-medium">
-                    <span className="flex items-center gap-1">
-                      <ZoomOut className="w-3 h-3" /> Compact (85%)
-                    </span>
-                    <span className="flex items-center gap-1">
-                      Larger (135%) <ZoomIn className="w-3 h-3" />
-                    </span>
+                {/* Preview and recovery actions */}
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white dark:bg-[#1B1E22] border border-dashed border-[#E8E1DB] dark:border-[#363B44] p-3">
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Preview</p>
+                    <p className="mt-0.5 truncate text-xs font-semibold text-slate-700 dark:text-slate-200">
+                      ₹17,153 free to spend · 29 days left
+                    </p>
                   </div>
-                  <input
-                    type="range"
-                    min="0.85"
-                    max="1.35"
-                    step="0.05"
-                    value={appScale}
-                    onChange={(e) => onUpdateAppScale?.(parseFloat(e.target.value))}
-                    className="w-full accent-[var(--brufin-accent-bg)] cursor-pointer"
-                  />
-                </div>
-
-                {/* Quick Live Preview Box */}
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#1B1E22] border border-dashed border-[#E8E1DB] dark:border-[#363B44] flex items-center justify-between text-xs">
-                  <div>
-                    <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                      <span>☕ BruFin Preview</span>
-                      <span className="text-[10px] font-normal px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                        Live
-                      </span>
-                    </div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                      ₹17,153 Free to spend • 29 days left
-                    </div>
-                  </div>
-                  {Math.abs(appScale - 1.0) > 0.02 && (
+                  <div className="flex shrink-0 items-center gap-2">
+                    {undoScale !== null && (
+                      <button
+                        type="button"
+                        onClick={() => { onUpdateAppScale?.(undoScale); setUndoScale(null); }}
+                        className="rounded-lg px-2 py-1 text-[11px] font-bold text-[var(--brufin-accent-ink)] transition-colors hover:bg-[var(--brufin-accent-bg)]/10 cursor-pointer"
+                      >
+                        Undo
+                      </button>
+                    )}
                     <button
                       type="button"
-                      onClick={() => onUpdateAppScale?.(1.0)}
-                      className="text-[11px] font-bold text-[var(--brufin-accent-ink)] hover:underline cursor-pointer"
+                      onClick={resetScale}
+                      disabled={Math.abs(appScale - 1.0) < 0.02}
+                      className="rounded-lg border border-[#E8E1DB] px-2 py-1 text-[11px] font-semibold text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#363B44] dark:text-slate-300 dark:hover:bg-[#363B44] cursor-pointer"
                     >
-                      Reset (100%)
+                      Reset 100%
                     </button>
-                  )}
+                  </div>
                 </div>
               </div>
 
@@ -586,7 +687,7 @@ export const SettingsModal: React.FC<Props> = ({
               </div>
 
               {/* Manage transaction categories */}
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
+              <div id="settings-categories" className="scroll-mt-4 p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <Tag className="w-4 h-4 text-[var(--brufin-accent-ink)]" />
@@ -662,22 +763,26 @@ export const SettingsModal: React.FC<Props> = ({
           {activeSection === 'payment' && (
             <>
               {/* Manage Pre-Existing Payment Methods */}
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
-                <div className="flex items-center justify-between">
+              <div id="settings-payment-methods" className="scroll-mt-4 p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
+                <div className="flex items-start justify-between gap-3">
                   <div>
                     <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">
                       Payment Methods
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Pre-existing channels (UPI, Cash, Sodexo, etc.). Credit cards are managed in Cards tab.
+                      UPI, cash, Sodexo, or any channel you use. Credit cards are managed in the Cards tab.
                     </p>
                   </div>
                   <button
                     onClick={() => setShowAddPaymentMethod(!showAddPaymentMethod)}
-                    className="text-xs text-[var(--brufin-accent-ink)] hover:opacity-80 font-semibold flex items-center gap-1 shrink-0 cursor-pointer"
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer ${
+                      showAddPaymentMethod
+                        ? 'border border-[#E8E1DB] bg-white text-slate-600 hover:bg-slate-50 dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-slate-300 dark:hover:bg-[#363C3A]'
+                        : 'bg-[var(--brufin-accent-bg)] text-white shadow-sm hover:bg-[var(--brufin-accent-bg-hover)]'
+                    }`}
                   >
-                    <Plus className="w-3.5 h-3.5" />
-                    <span>{showAddPaymentMethod ? 'Cancel' : 'Add Method'}</span>
+                    {showAddPaymentMethod ? <X className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                    <span>{showAddPaymentMethod ? 'Cancel' : 'Add method'}</span>
                   </button>
                 </div>
 
@@ -735,6 +840,11 @@ export const SettingsModal: React.FC<Props> = ({
 
                 {/* List of active payment methods */}
                 <div className="space-y-1.5 pt-1">
+                  {paymentMethods.length === 0 && (
+                    <p className="rounded-xl border border-dashed border-[#E8E1DB] p-3 text-center text-[11px] text-slate-500 dark:border-[#363B44] dark:text-slate-400">
+                      No payment methods yet. Use <strong>Add method</strong> above to create your first one.
+                    </p>
+                  )}
                   {paymentMethods.map((pm) => (
                     <div
                       key={pm.id}
@@ -778,20 +888,24 @@ export const SettingsModal: React.FC<Props> = ({
               </div>
 
               {/* Manage Recurring Payments */}
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
-                <div className="flex items-center justify-between">
+              <div id="settings-recurring" className="scroll-mt-4 p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
+                <div className="flex items-start justify-between gap-3">
                   <div>
                     <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">
                       Recurring Payments
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Fixed subscriptions & bills</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Track subscriptions and fixed monthly bills so they appear in Expenses each month.</p>
                   </div>
                   <button
                     onClick={() => setShowAddRecurring(!showAddRecurring)}
-                    className="text-xs text-[var(--brufin-accent-ink)] hover:opacity-80 font-semibold flex items-center gap-1 cursor-pointer"
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer ${
+                      showAddRecurring
+                        ? 'border border-[#E8E1DB] bg-white text-slate-600 hover:bg-slate-50 dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-slate-300 dark:hover:bg-[#363C3A]'
+                        : 'bg-[var(--brufin-accent-bg)] text-white shadow-sm hover:bg-[var(--brufin-accent-bg-hover)]'
+                    }`}
                   >
-                    <Plus className="w-3.5 h-3.5" />
-                    <span>{showAddRecurring ? 'Cancel' : 'Add Bill'}</span>
+                    {showAddRecurring ? <X className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
+                    <span>{showAddRecurring ? 'Cancel' : 'Add bill'}</span>
                   </button>
                 </div>
 
@@ -830,6 +944,11 @@ export const SettingsModal: React.FC<Props> = ({
                 )}
 
                 <div className="divide-y divide-slate-200/80 dark:divide-[#363B44]">
+                  {recurringPayments.length === 0 && (
+                    <p className="rounded-xl border border-dashed border-[#E8E1DB] p-3 text-center text-[11px] text-slate-500 dark:border-[#363B44] dark:text-slate-400">
+                      No recurring bills yet. Use <strong>Add bill</strong> above to track a subscription or fixed payment.
+                    </p>
+                  )}
                   {recurringPayments.map((r) => (
                     <div key={r.id} className="py-2 flex items-center justify-between text-xs">
                       <div>

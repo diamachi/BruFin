@@ -788,6 +788,18 @@ export const App: React.FC = () => {
         paymentMethods={paymentMethods}
         expenseCategories={expenseCategories}
         incomeCategories={incomeCategories}
+        onCreateCategory={(type, name) => {
+          const list = type === 'Expense' ? expenseCategories : incomeCategories;
+          if (list.some((category) => category.toLowerCase() === name.toLowerCase())) return Promise.resolve(false);
+          return handleUpdateCategories(type, [...list, name]);
+        }}
+        onCreatePaymentMethod={async (name) => {
+          if (paymentMethods.some((method) => method.name.toLowerCase() === name.toLowerCase())) return false;
+          return handleUpdatePaymentMethods([
+            ...paymentMethods,
+            { id: `pm_${Date.now()}`, name, type: 'other', icon: 'HelpCircle', isCustom: true },
+          ]);
+        }}
       />
 
       <AddRecurringModal

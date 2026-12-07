@@ -306,7 +306,7 @@ export const ExpensesView: React.FC<Props> = ({
             <span className="font-semibold text-slate-700 dark:text-slate-300">
               {recurringPayments.length > 0
                 ? `All ${recurringPayments.length} monthly recurring bills recorded for ${formatMonthYear(activeMonthKey)}`
-                : 'No recurring bills tracked yet'}
+                : 'No recurring bills yet — add subscriptions or fixed payments to post them each month'}
             </span>
           </div>
 
@@ -322,10 +322,14 @@ export const ExpensesView: React.FC<Props> = ({
             )}
             <button
               onClick={onOpenAddRecurring}
-              className="px-2.5 py-1 rounded-xl bg-[#F7F6F3] dark:bg-[#1B1E22] text-[var(--brufin-accent-ink)] border border-[#E8E1DB] dark:border-[#363B44] hover:bg-[var(--brufin-accent-soft)]/30 font-bold text-[11px] flex items-center gap-1 transition-colors cursor-pointer"
+              className={`px-2.5 py-1 rounded-xl font-bold text-[11px] flex items-center gap-1 transition-colors cursor-pointer ${
+                recurringPayments.length === 0
+                  ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm hover:bg-[var(--brufin-accent-bg-hover)]'
+                  : 'bg-[#F7F6F3] dark:bg-[#1B1E22] text-[var(--brufin-accent-ink)] border border-[#E8E1DB] dark:border-[#363B44] hover:bg-[var(--brufin-accent-soft)]/30'
+              }`}
             >
               <Plus className="w-3 h-3" />
-              <span>+ New Bill</span>
+              <span>{recurringPayments.length === 0 ? 'Add first bill' : 'New Bill'}</span>
             </button>
           </div>
         </div>
