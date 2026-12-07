@@ -5,6 +5,7 @@
   <p>
     <a href="https://github.com/diamachi/BruFin/actions/workflows/android-apk.yml"><img src="https://github.com/diamachi/BruFin/actions/workflows/android-apk.yml/badge.svg?branch=main" alt="Android build status" /></a>
     <a href="https://github.com/diamachi/BruFin/releases/latest"><img src="https://img.shields.io/github/v/release/diamachi/BruFin?label=release" alt="Latest release" /></a>
+    <a href="#license"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0" /></a>
   </p>
 </div>
 
@@ -315,4 +316,4 @@ The signing key changed from the debug key used for v0.4. Before installing the 
 
 ## License
 
-BruFin is released under the [ISC License](LICENSE).
+BruFin is released under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0). You may use, modify, and self-host it freely. If you run a modified version as a network service, the AGPL requires you to offer the corresponding source under the same license.

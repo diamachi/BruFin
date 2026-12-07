@@ -11,7 +11,7 @@
     "cap:sync": "vite build && npx cap sync android",
     "cap:open": "npx cap open android"
   },
-  "license": "ISC",
+  "license": "AGPL-3.0-only",
   "type": "module",
   "devDependencies": {
     "@capacitor/android": "^8.6.0",
