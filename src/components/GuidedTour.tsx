@@ -366,27 +366,25 @@ export const GuidedTour: React.FC<Props> = ({ isOpen, isDemoMode = false, onClos
                 <button
                   type="button"
                   onClick={() => onClose('add-transaction')}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--brufin-accent-bg)] px-3 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-[var(--brufin-accent-bg-hover)] active:scale-[0.98]"
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--brufin-accent-bg)] px-3 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[var(--brufin-accent-bg-hover)] active:scale-[0.98]"
                 >
                   <Plus className="h-3.5 w-3.5 shrink-0" />Add a transaction
                 </button>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onClose()}
-                    className="min-w-0 flex-1 rounded-xl border border-[#E8E1DB] bg-white px-2 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#4A505A] dark:bg-[#1B1E22] dark:text-slate-200 dark:hover:bg-[#363C3A] sm:px-3"
-                  >
-                    Explore dashboard
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onClose('customize')}
-                    className="flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl border border-[var(--brufin-accent-border)] bg-[var(--brufin-accent-soft)]/20 px-2 py-2 text-xs font-bold text-[var(--brufin-accent-ink)] transition-colors hover:bg-[var(--brufin-accent-soft)]/40 dark:bg-[var(--brufin-accent-bg)]/10 dark:hover:bg-[var(--brufin-accent-bg)]/20 sm:px-3"
-                  >
-                    <Settings className="h-3.5 w-3.5 shrink-0" />
-                    <span className="truncate">Make BruFin yours</span>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => onClose('customize')}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--brufin-accent-border)] bg-[var(--brufin-accent-soft)]/20 px-3 py-2.5 text-xs font-bold text-[var(--brufin-accent-ink)] transition-colors hover:bg-[var(--brufin-accent-soft)]/40 dark:bg-[var(--brufin-accent-bg)]/10 dark:hover:bg-[var(--brufin-accent-bg)]/20"
+                >
+                  <Settings className="h-3.5 w-3.5 shrink-0" />
+                  Make BruFin yours
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onClose()}
+                  className="w-full rounded-xl border border-[#E8E1DB] bg-white px-3 py-2.5 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-50 dark:border-[#4A505A] dark:bg-[#1B1E22] dark:text-slate-200 dark:hover:bg-[#363C3A]"
+                >
+                  Explore dashboard
+                </button>
               </div>
             ) : (
               <button
