@@ -72,6 +72,15 @@ const GuidedTour = React.lazy(() => import('./components/GuidedTour').then((modu
 import { InstallGuide } from './components/InstallGuide';
 import { HOSTED_DEMO_ONLY, consumeInstallQueryParam, isIOSDevice, isIOSInstallRequest, isStandalonePwa } from './utils/installMode';
 
+const VIEW_TITLES: Record<ViewTab, string> = {
+  dashboard: 'Dashboard',
+  expenses: 'Expenses',
+  income: 'Income',
+  balances: 'Balances',
+  cards: 'Cards',
+  investments: 'Investments & loans',
+};
+
 export const App: React.FC = () => {
   const { theme, toggleTheme, colorPalette, setColorPalette, appScale, updateAppScale } = useTheme();
   const { toast, showToast, dismiss } = useToast();
@@ -692,6 +701,7 @@ export const App: React.FC = () => {
           diagnosticsExpanded={isDiagnosticsExpanded}
           syncState={serverSyncStatus.state}
           syncLabel={{ local: 'Local', setup: 'Setup', syncing: 'Syncing', connected: 'Synced', offline: 'Queued', conflict: 'Conflict' }[serverSyncStatus.state]}
+          pageTitle={VIEW_TITLES[activeTab]}
         >
           {/* Compact diagnostics dropdown anchored to the BruFin logo */}
           {isDiagnosticsActive && (
@@ -841,10 +851,6 @@ export const App: React.FC = () => {
             setIsQuickAddOpen(true);
           }}
           onOpenLoans={() => openInvestments('loans')}
-          theme={theme}
-          onToggleTheme={toggleTheme}
-          onOpenHelp={() => setIsHelpOpen(true)}
-          onOpenSettings={() => setIsSettingsOpen(true)}
         />
       </div>
 

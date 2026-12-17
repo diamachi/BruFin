@@ -1,4 +1,35 @@
 (() => {
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const themeStorageKey = 'brufin_landing_theme';
+
+  const applyTheme = (dark, persist) => {
+    root.classList.toggle('dark', dark);
+    if (persist) {
+      try {
+        localStorage.setItem(themeStorageKey, dark ? 'dark' : 'light');
+      } catch (error) {
+        // Theme still applies for this page view when storage is unavailable.
+      }
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeToggle.setAttribute('title', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#17191C' : '#F7F6F3');
+    document.querySelectorAll('img[data-dark-src]').forEach((img) => {
+      const nextSrc = dark ? img.getAttribute('data-dark-src') : img.getAttribute('data-light-src');
+      if (nextSrc) img.setAttribute('src', nextSrc);
+    });
+  };
+
+  applyTheme(root.classList.contains('dark'), false);
+  themeToggle?.addEventListener('click', () => {
+    applyTheme(!root.classList.contains('dark'), true);
+  });
+
   const header = document.querySelector('[data-header]');
   const updateHeader = () => {
     if (!header) return;

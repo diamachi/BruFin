@@ -992,21 +992,22 @@ export const SettingsModal: React.FC<Props> = ({
 
               {/* Demo Mode & Database State */}
               <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
-                <div className="flex items-center justify-between">
-                  <div>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
                     <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">
-                      Database & Demo Data
+                      Database &amp; Demo Data
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Manage sample preview vs clean personal database
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                      Sample preview vs personal database
                     </p>
                   </div>
-                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${
+                  <span className={`mt-0.5 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-bold leading-none ${
                     isDemoMode
                       ? 'bg-amber-50 dark:bg-[var(--brufin-accent-active)]/15 text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-warm-ink)] border-[var(--brufin-warm-border)] dark:border-[var(--brufin-accent-border)]/30'
                       : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/40'
                   }`}>
-                    {isDemoMode ? '🟡 Demo Mode Active' : '🟢 Personal Database'}
+                    <span aria-hidden="true" className={`h-2 w-2 rounded-full ${isDemoMode ? 'bg-amber-500' : 'bg-emerald-500'}`} />
+                    {isDemoMode ? 'Demo Mode Active' : 'Personal Database'}
                   </span>
                 </div>
 

@@ -17,6 +17,7 @@ interface Props {
   diagnosticsExpanded?: boolean;
   syncLabel?: string;
   syncState?: 'local' | 'setup' | 'syncing' | 'connected' | 'offline' | 'conflict';
+  pageTitle?: string;
   children?: React.ReactNode;
 }
 
@@ -50,6 +51,7 @@ export const Navbar: React.FC<Props> = ({
   diagnosticsExpanded = false,
   syncLabel = 'Local',
   syncState = 'local',
+  pageTitle,
   children,
 }) => {
   const [isMonthMenuOpen, setIsMonthMenuOpen] = useState(false);
@@ -99,59 +101,64 @@ export const Navbar: React.FC<Props> = ({
         }}
       >
         <div className="max-w-7xl mx-auto grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 sm:gap-2">
-        {/* Brand & Coffee Logo (tap coffee to toggle RAM/Storage diagnostics monitor) */}
-        <div className="relative flex items-center space-x-1.5 sm:space-x-2.5 min-w-0 shrink lg:hidden">
-          <button
-            type="button"
-            onClick={onTapCoffee}
-            title={diagnosticsExpanded ? 'Collapse diagnostics monitor' : 'Expand diagnostics monitor'}
-            aria-label={diagnosticsExpanded ? 'Collapse diagnostics monitor' : 'Expand diagnostics monitor'}
-            aria-expanded={diagnosticsExpanded}
-            aria-controls="diagnostics-dropdown"
-            className="relative cursor-pointer active:scale-90 transition-transform focus:outline-none rounded-2xl"
-          >
-            <BruFinLogo className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
-          </button>
-          
-          <div className="min-w-0">
-            <div className="flex items-center space-x-1.5">
-              <h1 className="font-black text-slate-900 dark:text-[#F2F3F5] text-base sm:text-lg leading-none tracking-tight flex items-center shrink-0">
-                BruFin
-              </h1>
-              <button
-                type="button"
-                onClick={onOpenSettings}
-                aria-label={`Server sync status: ${syncLabel}. Open settings.`}
-                className={`${syncState === 'local' ? 'hidden sm:inline-flex' : 'inline-flex'} items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold border border-[#E8E1DB] dark:border-[#363B44] hover:ring-2 hover:ring-[var(--brufin-accent-ink)]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 ${
-                syncState === 'connected' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300' :
-                syncState === 'offline' || syncState === 'conflict' ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300' :
-                'bg-[var(--brufin-accent-soft)] dark:bg-[var(--brufin-accent-active)]/15 text-[var(--brufin-accent-ink)]'
-              }`} title={`Server sync: ${syncLabel}`}>
-                <span className={`w-1.5 h-1.5 rounded-full mr-1 ${syncState === 'connected' ? 'bg-emerald-500' : syncState === 'syncing' ? 'bg-amber-500 animate-pulse' : syncState === 'offline' || syncState === 'conflict' ? 'bg-amber-500' : 'bg-[var(--brufin-accent-bg)]'}`} />
-                <span className={syncState === 'local' ? '' : 'hidden sm:inline'}>{syncLabel}</span>
-              </button>
-            </div>
-            <p className="text-[10px] sm:text-[11px] text-slate-500 dark:text-[#A5ACB7] font-medium tracking-tight mt-0.5 truncate hidden xs:block">
-              Brewing calm finances
-            </p>
-          </div>
-
-          {children && (
-            <div
-              id="diagnostics-dropdown"
-              aria-hidden={!diagnosticsExpanded}
-              inert={!diagnosticsExpanded}
-              className={`absolute left-0 top-full z-50 w-max max-w-[calc(100vw-1.5rem)] overflow-hidden pt-2 transition-[max-height,opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
-                diagnosticsExpanded
-                  ? 'max-h-40 translate-y-0 opacity-100'
-                  : 'pointer-events-none max-h-0 -translate-y-1 opacity-0'
-              }`}
+        {/* Brand (tablet/phone) / current section (desktop sidebar layout) */}
+        <div className="relative flex min-w-0 items-center">
+          {pageTitle && (
+            <h1 className="hidden min-w-0 truncate text-base font-black tracking-tight text-slate-900 dark:text-[#F2F3F5] lg:block">
+              {pageTitle}
+            </h1>
+          )}
+          {/* Brand & Coffee Logo (tap coffee to toggle RAM/Storage diagnostics monitor) */}
+          <div className="relative flex min-w-0 shrink items-center space-x-1.5 sm:space-x-2.5 lg:hidden">
+            <button
+              type="button"
+              onClick={onTapCoffee}
+              title={diagnosticsExpanded ? 'Collapse diagnostics monitor' : 'Expand diagnostics monitor'}
+              aria-label={diagnosticsExpanded ? 'Collapse diagnostics monitor' : 'Expand diagnostics monitor'}
+              aria-expanded={diagnosticsExpanded}
+              aria-controls="diagnostics-dropdown"
+              className="relative cursor-pointer active:scale-90 transition-transform focus:outline-none rounded-2xl"
             >
-              <div className="rounded-2xl border border-[#E8E1DB]/90 bg-[#F7F6F3]/95 p-2.5 shadow-xl shadow-slate-900/10 backdrop-blur-xl dark:border-[#363B44]/90 dark:bg-[#202328]/95 dark:shadow-black/40">
-                {children}
+              <BruFinLogo className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
+            </button>
+
+            <div className="min-w-0">
+              <div className="flex items-center space-x-1.5">
+                <span className="hidden min-[360px]:inline text-base sm:text-lg font-black leading-none tracking-tight text-slate-900 dark:text-[#F2F3F5] shrink-0">
+                  BruFin
+                </span>
+                <button
+                  type="button"
+                  onClick={onOpenSettings}
+                  aria-label={`Server sync status: ${syncLabel}. Open settings.`}
+                  className={`${syncState === 'local' ? 'hidden sm:inline-flex' : 'inline-flex'} items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold border border-[#E8E1DB] dark:border-[#363B44] hover:ring-2 hover:ring-[var(--brufin-accent-ink)]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 ${
+                  syncState === 'connected' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300' :
+                  syncState === 'offline' || syncState === 'conflict' ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300' :
+                  'bg-[var(--brufin-accent-soft)] dark:bg-[var(--brufin-accent-active)]/15 text-[var(--brufin-accent-ink)]'
+                }`} title={`Server sync: ${syncLabel}`}>
+                  <span className={`w-1.5 h-1.5 rounded-full mr-1 ${syncState === 'connected' ? 'bg-emerald-500' : syncState === 'syncing' ? 'bg-amber-500 animate-pulse' : syncState === 'offline' || syncState === 'conflict' ? 'bg-amber-500' : 'bg-[var(--brufin-accent-bg)]'}`} />
+                  <span className={syncState === 'local' ? '' : 'hidden sm:inline'}>{syncLabel}</span>
+                </button>
               </div>
             </div>
-          )}
+
+            {children && (
+              <div
+                id="diagnostics-dropdown"
+                aria-hidden={!diagnosticsExpanded}
+                inert={!diagnosticsExpanded}
+                className={`absolute left-0 top-full z-50 w-max max-w-[calc(100vw-1.5rem)] overflow-hidden pt-2 transition-[max-height,opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
+                  diagnosticsExpanded
+                    ? 'max-h-40 translate-y-0 opacity-100'
+                    : 'pointer-events-none max-h-0 -translate-y-1 opacity-0'
+                }`}
+              >
+                <div className="rounded-2xl border border-[#E8E1DB]/90 bg-[#F7F6F3]/95 p-2.5 shadow-xl shadow-slate-900/10 backdrop-blur-xl dark:border-[#363B44]/90 dark:bg-[#202328]/95 dark:shadow-black/40">
+                  {children}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Centered global month filter */}
@@ -262,7 +269,7 @@ export const Navbar: React.FC<Props> = ({
             <button
               onClick={onOpenHelp}
               title="Page Guide & Tips"
-              className="hidden h-9 w-9 items-center justify-center rounded-xl bg-white/95 dark:bg-[#22252A] text-slate-600 dark:text-[var(--brufin-accent-ink)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5] border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] transition-all active:scale-95 shadow-sm shrink-0 cursor-pointer sm:inline-flex"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 dark:bg-[#22252A] text-slate-600 dark:text-[var(--brufin-accent-ink)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5] border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] transition-all active:scale-95 shadow-sm shrink-0 cursor-pointer"
             >
               <HelpCircle className="h-4 w-4" />
             </button>
@@ -272,7 +279,7 @@ export const Navbar: React.FC<Props> = ({
           <button
             onClick={onToggleTheme}
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            className="hidden h-9 w-9 items-center justify-center rounded-xl bg-white/95 dark:bg-[#22252A] text-slate-600 dark:text-[var(--brufin-accent-ink)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5] border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] transition-all active:scale-95 shadow-sm shrink-0 cursor-pointer sm:inline-flex"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 dark:bg-[#22252A] text-slate-600 dark:text-[var(--brufin-accent-ink)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5] border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] transition-all active:scale-95 shadow-sm shrink-0 cursor-pointer"
           >
             {theme === 'dark' ? (
               <Sun className="h-4 w-4 text-[var(--brufin-accent-ink)] hover:rotate-45 transition-transform duration-300" />

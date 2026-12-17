@@ -2,7 +2,7 @@
  * Mobile navigation: renders primary destinations, a center quick-add FAB, and a "More" sheet for secondary views.
  */
 import React, { useState } from 'react';
-import { LayoutDashboard, ReceiptText, Plus, CreditCard, MoreHorizontal, ArrowUpRight, Wallet, TrendingUp, Banknote, X, Moon, Sun, Settings, HelpCircle } from 'lucide-react';
+import { LayoutDashboard, ReceiptText, Plus, CreditCard, MoreHorizontal, ArrowUpRight, Wallet, TrendingUp, Banknote, X } from 'lucide-react';
 import { ViewTab } from '../types';
 
 interface Props {
@@ -10,10 +10,6 @@ interface Props {
   onTabChange: (tab: ViewTab) => void;
   onOpenQuickAdd: () => void;
   onOpenLoans?: () => void;
-  theme?: 'dark' | 'light';
-  onToggleTheme?: () => void;
-  onOpenHelp?: () => void;
-  onOpenSettings?: () => void;
 }
 
 const moreItems: { id: ViewTab | 'loans'; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
@@ -23,16 +19,7 @@ const moreItems: { id: ViewTab | 'loans'; label: string; icon: React.ComponentTy
   { id: 'loans', label: 'Loans', icon: Banknote },
 ];
 
-export const BottomNav: React.FC<Props> = ({
-  activeTab,
-  onTabChange,
-  onOpenQuickAdd,
-  onOpenLoans,
-  theme = 'light',
-  onToggleTheme,
-  onOpenHelp,
-  onOpenSettings,
-}) => {
+export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuickAdd, onOpenLoans }) => {
   const [moreOpen, setMoreOpen] = useState(false);
   const isExpensesActive = activeTab === 'expenses';
   const isMoreActive = moreItems.some((item) => item.id === activeTab);
@@ -82,55 +69,6 @@ export const BottomNav: React.FC<Props> = ({
                 </button>
               ))}
             </div>
-
-            {(onToggleTheme || onOpenHelp || onOpenSettings) && (
-              <div className="mt-3 border-t border-[#E8E1DB] pt-3 dark:border-[#363B44]">
-                <p className="mb-2 px-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">
-                  Quick actions
-                </p>
-                <div className="grid grid-cols-3 gap-2">
-                  {onToggleTheme && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMoreOpen(false);
-                        onToggleTheme();
-                      }}
-                      className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#E8E1DB] bg-white p-2.5 text-[11px] font-semibold text-slate-600 transition-colors hover:border-[var(--brufin-accent-border)]/50 dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-slate-300 cursor-pointer"
-                    >
-                      {theme === 'dark' ? <Sun className="h-4 w-4 text-[var(--brufin-accent-ink)]" /> : <Moon className="h-4 w-4" />}
-                      <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
-                    </button>
-                  )}
-                  {onOpenHelp && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMoreOpen(false);
-                        onOpenHelp();
-                      }}
-                      className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#E8E1DB] bg-white p-2.5 text-[11px] font-semibold text-slate-600 transition-colors hover:border-[var(--brufin-accent-border)]/50 dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-slate-300 cursor-pointer"
-                    >
-                      <HelpCircle className="h-4 w-4" />
-                      <span>Page guide</span>
-                    </button>
-                  )}
-                  {onOpenSettings && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMoreOpen(false);
-                        onOpenSettings();
-                      }}
-                      className="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#E8E1DB] bg-white p-2.5 text-[11px] font-semibold text-slate-600 transition-colors hover:border-[var(--brufin-accent-border)]/50 dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-slate-300 cursor-pointer"
-                    >
-                      <Settings className="h-4 w-4" />
-                      <span>Settings</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-            )}
           </div>
         </div>
       )}
