@@ -62,7 +62,14 @@ def connect_db() -> sqlite3.Connection:
 
 def load_or_create_api_token() -> str:
     """Use a configured token or persist a new random token in the data volume."""
-    DATA_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
+    try:
+        DATA_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
+    except OSError as error:
+        raise SystemExit(
+            f"BruFin data directory {DATA_DIR} is not writable ({error}). "
+            f"If you use a bind mount, make sure the host directory is writable by UID 1000, " 
+            f"or let the container start as root so the entrypoint can fix ownership."
+        ) from error
     token_path = DATA_DIR / "api-token"
     configured = API_TOKEN
     if configured:
@@ -79,6 +86,12 @@ def load_or_create_api_token() -> str:
         descriptor = os.open(token_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     except FileExistsError:
         token = token_path.read_text(encoding="utf-8").strip()
+    except OSError as error:
+        raise SystemExit(
+            f"BruFin cannot create {token_path} ({error}). " 
+            f"If you use a bind mount, make sure the host directory is writable by UID 1000, " 
+            f"or let the container start as root so the entrypoint can fix ownership."
+        ) from error
     else:
         token = secrets.token_hex(32)
         with os.fdopen(descriptor, "w", encoding="utf-8") as token_file:

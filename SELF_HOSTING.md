@@ -9,7 +9,7 @@ This guide covers both Docker Compose from source and the prebuilt Docker Hub im
 | Setup | Image/source | Persistent storage |
 | --- | --- | --- |
 | Docker Compose on a Mac or Linux host | Build from this repository | `./data/` beside `docker-compose.yml` |
-| Portainer on a homelab | `diamachi/brufin:v0.7.2` (also `ghcr.io/diamachi/brufin:v0.7.2`) | Named Docker volume `brufin-data` |
+| Portainer on a homelab | `diamachi/brufin:v0.7.3` (also `ghcr.io/diamachi/brufin:v0.7.3`) | Named Docker volume `brufin-data` |
 
 In both setups, the container listens internally on port `8080` and publishes host port `8780` by default. You can choose another host port with `BRUFIN_HTTP_PORT`.
 
@@ -42,7 +42,7 @@ Requirements: a homelab machine with Docker and Portainer, and host port `8780` 
 
    | Variable | Value | Purpose |
    | --- | --- | --- |
-   | `BRUFIN_IMAGE` | `diamachi/brufin:v0.7.2` | Pin the BruFin image version |
+   | `BRUFIN_IMAGE` | `diamachi/brufin:v0.7.3` | Pin the BruFin image version |
    | `BRUFIN_BIND_ADDRESS` | `0.0.0.0` | Allow access from your LAN/VPN |
    | `BRUFIN_HTTP_PORT` | `8780` | Host port to open in the browser and app |
    | `BRUFIN_ALLOW_FIRST_RUN_PAIRING` | `true` | Enable one-time fresh-server setup |
@@ -103,6 +103,7 @@ On first connection, BruFin asks which data copy to use because it cannot safely
 
 ## Troubleshooting
 
+- **`PermissionError` on `/data/api-token`:** Older images ran the server as root and created the volume with root ownership; newer images run as UID 1000. Since v0.7.3 the container entrypoint fixes `/data` ownership automatically on startup, so updating the image and redeploying resolves it. If you run the container with an explicit non-root `user:` override, remove the override or update the mount ownership to UID 1000.
 - **401:** Confirm that the client token matches `/data/api-token`, unless you configured `BRUFIN_API_TOKEN` yourself.
 - **Cannot connect:** Check the host URL and port (default `8780`), container health, firewall, and LAN/VPN route.
 - **Android cleartext error:** Enable **Allow HTTP for trusted LAN/VPN** only when connecting on a network you trust, or use HTTPS/a VPN-provided HTTPS hostname.

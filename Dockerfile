@@ -14,14 +14,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     BRUFIN_PORT=8080 \
     BRUFIN_DATA_DIR=/data \
     BRUFIN_WEB_DIR=/app/web
-# Run as a fixed-UID unprivileged user for least-privilege (matches host data-dir ownership).
+# Create an unprivileged runtime user. The entrypoint fixes /data ownership when
+# upgrading from older root-run images or using bind mounts, then drops privileges.
 RUN groupadd --gid 1000 brufin \
     && useradd --uid 1000 --gid brufin --home-dir /app --shell /usr/sbin/nologin brufin
 WORKDIR /app
 COPY server/app.py /app/server/app.py
+COPY server/entrypoint.sh /app/server/entrypoint.sh
 COPY --from=web-build /src/dist /app/web
-RUN mkdir -p /data && chown -R brufin:brufin /app /data
-USER brufin
+RUN mkdir -p /data && chown -R brufin:brufin /app /data && chmod +x /app/server/entrypoint.sh
 EXPOSE 8080
 VOLUME ["/data"]
+ENTRYPOINT ["/app/server/entrypoint.sh"]
 CMD ["python", "/app/server/app.py"]
