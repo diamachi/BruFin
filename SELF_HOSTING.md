@@ -9,7 +9,7 @@ This guide covers both Docker Compose from source and the prebuilt Docker Hub im
 | Setup | Image/source | Persistent storage |
 | --- | --- | --- |
 | Docker Compose on a Mac or Linux host | Build from this repository | `./data/` beside `docker-compose.yml` |
-| Portainer on a homelab | `diamachi/brufin:v0.7.3` (also `ghcr.io/diamachi/brufin:v0.7.3`) | Named Docker volume `brufin-data` |
+| Portainer on a homelab | `diamachi/brufin:latest` by default; pin with `BRUFIN_IMAGE` (for example `diamachi/brufin:v0.7.3`, also `ghcr.io/diamachi/brufin:v0.7.3`) | Named Docker volume `brufin-data` |
 
 In both setups, the container listens internally on port `8080` and publishes host port `8780` by default. You can choose another host port with `BRUFIN_HTTP_PORT`.
 
@@ -42,7 +42,7 @@ Requirements: a homelab machine with Docker and Portainer, and host port `8780` 
 
    | Variable | Value | Purpose |
    | --- | --- | --- |
-   | `BRUFIN_IMAGE` | `diamachi/brufin:v0.7.3` | Pin the BruFin image version |
+   | `BRUFIN_IMAGE` | `diamachi/brufin:latest` | Optional image override; the only value to change for updates |
    | `BRUFIN_BIND_ADDRESS` | `0.0.0.0` | Allow access from your LAN/VPN |
    | `BRUFIN_HTTP_PORT` | `8780` | Host port to open in the browser and app |
    | `BRUFIN_ALLOW_FIRST_RUN_PAIRING` | `true` | Enable one-time fresh-server setup |
@@ -74,7 +74,7 @@ Treat the token like a password because it grants access to the finance database
 
 ## Update and back up
 
-For Portainer, change `BRUFIN_IMAGE` to the new version tag, pull the image, and redeploy the stack. Keep the existing `brufin-data` volume selected. Replacing the container does not remove this volume, but deleting the volume does remove the SQLite database and token. This release does not require a database reset or data import.
+For Portainer, change only the `BRUFIN_IMAGE` environment variable to the new image tag (or leave it unset to use `latest`), then redeploy with Re-pull image. The Compose file does not need editing. Keep the existing `brufin-data` volume selected. Replacing the container does not remove this volume, but deleting the volume does remove the SQLite database and token. This release does not require a database reset or data import.
 
 For Compose from source, pull the source updates and run `docker compose up -d --build`. Keep the `./data` directory. To stop the local server without deleting its data, run `docker compose down`; do not add `-v` if you want to preserve named volumes.
 

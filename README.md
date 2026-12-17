@@ -200,8 +200,8 @@ Replace the server container while keeping its existing data storage attached. N
 
 **Portainer**
 
-1. In the stack's environment variables, set `BRUFIN_IMAGE` to the new tag, for example `diamachi/brufin:v0.7.3` (or `ghcr.io/diamachi/brufin:v0.7.3`).
-2. Pull the image and redeploy the stack, keeping the existing `brufin-data` volume selected.
+1. Change only `BRUFIN_IMAGE` in the stack's environment variables to the new tag, for example `diamachi/brufin:v0.7.3` (or `ghcr.io/diamachi/brufin:v0.7.3`). If it is unset, the stack follows `diamachi/brufin:latest`.
+2. Redeploy with **Re-pull image and redeploy**, keeping the existing `brufin-data` volume selected. The Compose file does not need editing.
 
 **Docker Compose from source**
 
