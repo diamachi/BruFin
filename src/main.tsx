@@ -3,6 +3,7 @@
  */
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { Capacitor } from '@capacitor/core';
 import App from './App';
 import './index.css';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -54,3 +55,12 @@ const bootApp = async () => {
 };
 
 void bootApp();
+
+// Register the service worker for offline support and PWA installability in production builds.
+if (import.meta.env.PROD && typeof window !== 'undefined' && 'serviceWorker' in navigator && !Capacitor.isNativePlatform()) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch((error) => {
+      console.warn('BruFin service worker registration failed', error);
+    });
+  });
+}

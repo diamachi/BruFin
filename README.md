@@ -3,8 +3,8 @@
   <h1>BruFin</h1>
   <p><strong>Brewing calmer finances.</strong><br />A private, local-first personal finance tracker for the web and Android.</p>
   <p>
-    <a href="https://github.com/diamachi/BruFin/actions/workflows/android-apk.yml"><img src="https://github.com/diamachi/BruFin/actions/workflows/android-apk.yml/badge.svg?branch=main" alt="Android build status" /></a>
-    <a href="https://github.com/diamachi/BruFin/releases/latest"><img src="https://img.shields.io/github/v/release/diamachi/BruFin?label=release" alt="Latest release" /></a>
+    <a href="https://github.com/diamachi/brufin/actions/workflows/android-apk.yml"><img src="https://github.com/diamachi/brufin/actions/workflows/android-apk.yml/badge.svg?branch=main" alt="Android build status" /></a>
+    <a href="https://github.com/diamachi/brufin/releases/latest"><img src="https://img.shields.io/github/v/release/diamachi/brufin?label=release" alt="Latest release" /></a>
     <a href="#license"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0" /></a>
   </p>
 </div>
@@ -85,11 +85,13 @@ By default, BruFin works locally without an account or server. Financial records
 
 ## Get BruFin
 
-The current release is **v0.7.3** (`versionCode` 12).
+The current release is **v0.7.3** (`versionCode` 13).
 
 | Platform | How to get it |
 | --- | --- |
-| **Android** | Download the signed APK from [GitHub Releases](https://github.com/diamachi/BruFin/releases) and install it over the existing app. |
+| **Android** | Download the signed APK from [GitHub Releases](https://github.com/diamachi/brufin/releases) and install it over the existing app. |
+| **iOS (web app)** | Open [diamachi.github.io/brufin](https://diamachi.github.io/brufin/) on your iPhone, tap **For iOS · Add to Home Screen**, and follow the Safari guide. It runs as an installed PWA with data stored on your iPhone. |
+| **Web demo** | Try the browser demo at [diamachi.github.io/brufin/app](https://diamachi.github.io/brufin/app/). Browser tabs are demo-only; install the PWA or Android app to store personal records. |
 | **Web (development)** | Run from source with `npm run dev` — see [Run on the web](#run-on-the-web). |
 | **Web (self-hosted)** | Run the Docker image on a homelab — see [Self-hosting](#self-hosting). |
 

@@ -69,17 +69,68 @@ const SettingsModal = React.lazy(() => import('./components/SettingsModal').then
 const PageHelpModal = React.lazy(() => import('./components/PageHelpModal').then((module) => ({ default: module.PageHelpModal })));
 const OnboardingModal = React.lazy(() => import('./components/OnboardingModal').then((module) => ({ default: module.OnboardingModal })));
 const GuidedTour = React.lazy(() => import('./components/GuidedTour').then((module) => ({ default: module.GuidedTour })));
+import { InstallGuide } from './components/InstallGuide';
+import { HOSTED_DEMO_ONLY, consumeInstallQueryParam, isIOSDevice, isIOSInstallRequest, isStandalonePwa } from './utils/installMode';
 
 export const App: React.FC = () => {
   const { theme, toggleTheme, colorPalette, setColorPalette, appScale, updateAppScale } = useTheme();
   const { toast, showToast, dismiss } = useToast();
 
+  const [isStandalone] = useState<boolean>(() => isStandalonePwa());
+  const browserDemoOnly = HOSTED_DEMO_ONLY && !isStandalone;
+
   // Onboarding & Demo Mode state
-  const [hasOnboarded, setHasOnboarded] = useState<boolean>(() => hasUserOnboarded());
-  const [isDemoMode, setIsDemoMode] = useState<boolean>(() => isDemoModeActive());
+  const [hasOnboarded, setHasOnboarded] = useState<boolean>(() => (browserDemoOnly ? true : hasUserOnboarded()));
+  const [isDemoMode, setIsDemoMode] = useState<boolean>(() => (browserDemoOnly ? true : isDemoModeActive()));
+  const [browserDemoReady, setBrowserDemoReady] = useState<boolean>(() => !browserDemoOnly || isDemoModeActive());
   const [isTourOpen, setIsTourOpen] = useState(false);
-  const [shouldStartTour, setShouldStartTour] = useState<boolean>(() => hasUserOnboarded() && !hasSeenGuidedTour());
-  const [showTourOnNextLaunch, setShowTourOnNextLaunch] = useState<boolean>(() => !hasSeenGuidedTour());
+  const [shouldStartTour, setShouldStartTour] = useState<boolean>(() => !browserDemoOnly && hasUserOnboarded() && !hasSeenGuidedTour());
+  const [showTourOnNextLaunch, setShowTourOnNextLaunch] = useState<boolean>(() => !browserDemoOnly && !hasSeenGuidedTour());
+  const [isInstallGuideOpen, setIsInstallGuideOpen] = useState(false);
+  const [installGuideIOS, setInstallGuideIOS] = useState<boolean>(() => isIOSInstallRequest() || isIOSDevice());
+
+  // Browser tabs are demo-only. Personal data is reserved for the installed app.
+  useEffect(() => {
+    if (!browserDemoOnly || browserDemoReady) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const data = await loadDemoDataset();
+        if (cancelled) return;
+        setTransactions(data.transactions);
+        setCreditCards(data.creditCards);
+        setRecurringPayments(data.recurringPayments);
+        setMonthlyTarget(data.monthlyTarget);
+        setInvestments(data.investments);
+        setLoans(data.loans);
+        setMonthlyBalances(data.monthlyBalances);
+        setPaymentMethods(loadPaymentMethods());
+        setExpenseCategories(loadExpenseCategories());
+        setIncomeCategories(loadIncomeCategories());
+        setIsDemoMode(true);
+        setHasOnboarded(true);
+        setShouldStartTour(false);
+        setShowTourOnNextLaunch(false);
+      } catch (error) {
+        console.error(error);
+        showToast('Could not load the demo dataset.');
+      } finally {
+        if (!cancelled) setBrowserDemoReady(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [browserDemoOnly, browserDemoReady]);
+
+  // Opening the app from the landing page's iOS button shows the Home Screen guide.
+  useEffect(() => {
+    if (!HOSTED_DEMO_ONLY || isStandalone) return;
+    if (consumeInstallQueryParam()) {
+      setInstallGuideIOS(true);
+      setIsInstallGuideOpen(true);
+    }
+  }, [isStandalone]);
 
   const {
     transactions, setTransactions,
@@ -663,12 +714,22 @@ export const App: React.FC = () => {
                 Previewing sample records
               </span>
             </div>
-            <button
-              onClick={handleClearDemoAndStartFresh}
-              className="px-2.5 py-1 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white font-bold text-[11px] shadow-sm shrink-0 transition-transform active:scale-95 flex items-center gap-1 cursor-pointer"
-            >
-              <span>Clear & Start Fresh</span>
-            </button>
+            {browserDemoOnly ? (
+              <button
+                onClick={() => setIsInstallGuideOpen(true)}
+                className="px-2.5 py-1 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white font-bold text-[11px] shadow-sm shrink-0 transition-transform active:scale-95 flex items-center gap-1 cursor-pointer"
+              >
+                <Smartphone className="h-3 w-3" />
+                <span>{installGuideIOS ? 'Add to Home Screen' : 'Install app'}</span>
+              </button>
+            ) : (
+              <button
+                onClick={handleClearDemoAndStartFresh}
+                className="px-2.5 py-1 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white font-bold text-[11px] shadow-sm shrink-0 transition-transform active:scale-95 flex items-center gap-1 cursor-pointer"
+              >
+                <span>Clear &amp; Start Fresh</span>
+              </button>
+            )}
           </div>
         )}
 
@@ -888,7 +949,7 @@ export const App: React.FC = () => {
       /></React.Suspense>}
 
       {/* First-time Welcome & Onboarding Modal */}
-      {!hasOnboarded && <React.Suspense fallback={null}><OnboardingModal
+      {!hasOnboarded && !browserDemoOnly && <React.Suspense fallback={null}><OnboardingModal
         isOpen={!hasOnboarded}
         onSelectDemo={handleSelectDemo}
         onSelectFresh={handleSelectFresh}
@@ -903,6 +964,12 @@ export const App: React.FC = () => {
         isDemoMode={isDemoMode}
         onClose={handleCloseTour}
       /></React.Suspense>}
+
+      <InstallGuide
+        isOpen={isInstallGuideOpen}
+        iosMode={installGuideIOS}
+        onClose={() => setIsInstallGuideOpen(false)}
+      />
     </div>
   );
 };

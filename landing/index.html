@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F7F6F3" />
+    <meta
+      name="description"
+      content="BruFin is a private, local-first personal finance tracker for Android, iPhone, and the web. Track spending, budgets, cards, balances, investments, and loans — your data stays on your device."
+    />
+    <title>BruFin — Brewing calm finances</title>
+    <link rel="icon" type="image/svg+xml" href="./app/icon.svg" />
+    <link rel="apple-touch-icon" href="./app/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="./" aria-label="BruFin home">
+          <img src="./app/icon.svg" alt="" width="36" height="36" />
+          <span>BruFin</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="#demo">Demo</a>
+          <a href="#features">Features</a>
+          <a href="#platforms">Android vs iOS</a>
+          <a href="#self-hosting">Self-hosting</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn-ghost btn-sm" href="./app/">Try demo</a>
+          <a class="btn btn-primary btn-sm" href="#download">Download</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="dot"></span> Private by design · Local-first</p>
+            <h1>Brewing <span class="highlight">calm</span> finances.</h1>
+            <p class="lede">
+              A beautiful, private personal finance tracker for Android, iPhone, and the web.
+              Track spending, budgets, cards, balances, investments, and loans — with your data
+              stored on your own device, not in someone else's cloud.
+            </p>
+            <div class="hero-actions" id="download">
+              <a
+                class="btn btn-primary btn-lg"
+                href="https://github.com/diamachi/brufin/releases/latest/download/app-release.apk"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v11.17l3.59-3.58L17 11l-5 5-5-5 1.41-1.41L11 13.17V2h1z" /></svg>
+                Download for Android
+              </a>
+              <a class="btn btn-ios btn-lg" href="./app/?install=ios">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.65c-.02-2.2 1.8-3.25 1.88-3.3-1.02-1.5-2.61-1.7-3.18-1.72-1.35-.14-2.64.8-3.32.8-.68 0-1.74-.78-2.86-.76-1.47.02-2.82.86-3.58 2.18-1.53 2.65-.39 6.57 1.1 8.72.73 1.05 1.6 2.24 2.74 2.2 1.1-.05 1.52-.71 2.85-.71 1.33 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.83-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.34-3.5zM14.2 5.6c.6-.73 1.01-1.74.9-2.75-.87.04-1.93.58-2.55 1.31-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.57-1.22z" /></svg>
+                For iOS · Add to Home Screen
+              </a>
+            </div>
+            <p class="hero-note">
+              Free &amp; open source (AGPL-3.0) · No account required ·
+              <a href="./app/">or try the live demo in your browser</a>
+            </p>
+            <ul class="hero-points" aria-label="Highlights">
+              <li>On-device storage</li>
+              <li>Works offline</li>
+              <li>Optional self-hosted sync</li>
+              <li>Light &amp; dark themes</li>
+            </ul>
+          </div>
+
+          <div class="hero-visual" aria-label="BruFin dashboard preview">
+            <div class="app-window reveal">
+              <div class="window-bar" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <div class="window-address">BruFin — Dashboard</div>
+              </div>
+              <img
+                src="./screenshots/desktop-dashboard-light.png"
+                alt="BruFin dashboard showing monthly budget, spending, balances, and cards"
+                width="1200"
+                height="1005"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="float-card float-card-top" aria-hidden="true">
+              <span class="float-icon">₹</span>
+              <div>
+                <strong>Free to spend</strong>
+                <small>Updated instantly</small>
+              </div>
+            </div>
+            <div class="float-card float-card-bottom" aria-hidden="true">
+              <span class="float-icon float-icon-green">
+                <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1 14-3-3 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6z" /></svg>
+              </span>
+              <div>
+                <strong>Stays on your device</strong>
+                <small>No cloud account</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust strip -->
+      <section class="trust-strip" aria-label="Why BruFin">
+        <div class="container trust-grid">
+          <div class="trust-item reveal">
+            <strong>Local-first</strong>
+            <span>Your records live in your device's private storage.</span>
+          </div>
+          <div class="trust-item reveal">
+            <strong>No subscriptions</strong>
+            <span>Free and open source. No ads, no tracking, no account.</span>
+          </div>
+          <div class="trust-item reveal">
+            <strong>Cross-platform</strong>
+            <span>Native Android app plus an installable web app for iPhone.</span>
+          </div>
+          <div class="trust-item reveal">
+            <strong>Yours to host</strong>
+            <span>Optional Docker sync server for your own devices.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo -->
+      <section class="section demo-section" id="demo">
+        <div class="container demo-card reveal">
+          <div class="demo-copy">
+            <p class="section-kicker">Try before you install</p>
+            <h2>A full demo, right in your browser.</h2>
+            <p>
+              Explore a complete dashboard filled with sample transactions, cards, balances,
+              and investments. Nothing to sign up for — the browser demo runs in sample mode.
+              When you're ready for your own data, install BruFin to your device.
+            </p>
+            <div class="demo-actions">
+              <a class="btn btn-primary btn-lg" href="./app/">Open the live demo</a>
+              <a class="btn btn-ios btn-lg" href="./app/?install=ios">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.65c-.02-2.2 1.8-3.25 1.88-3.3-1.02-1.5-2.61-1.7-3.18-1.72-1.35-.14-2.64.8-3.32.8-.68 0-1.74-.78-2.86-.76-1.47.02-2.82.86-3.58 2.18-1.53 2.65-.39 6.57 1.1 8.72.73 1.05 1.6 2.24 2.74 2.2 1.1-.05 1.52-.71 2.85-.71 1.33 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.83-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.34-3.5zM14.2 5.6c.6-.73 1.01-1.74.9-2.75-.87.04-1.93.58-2.55 1.31-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.57-1.22z" /></svg>
+                iOS demo &amp; install guide
+              </a>
+            </div>
+            <p class="demo-footnote">
+              The in-browser demo cannot save personal data. Install BruFin as an app to start fresh
+              with your own records.
+            </p>
+          </div>
+          <div class="demo-preview" aria-hidden="true">
+            <img src="./screenshots/desktop-dashboard-dark.png" alt="" width="1200" height="1005" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenshots -->
+      <section class="section" id="screenshots">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-kicker">Designed to feel calm</p>
+            <h2>Everything you need, without the clutter.</h2>
+            <p>
+              Light and dark themes, a responsive phone layout, and thoughtful details that make
+              tracking money feel less like work.
+            </p>
+          </div>
+
+          <div class="showcase reveal">
+            <div class="showcase-tabs" role="tablist" aria-label="Screenshot gallery">
+              <button class="showcase-tab is-active" role="tab" aria-selected="true" data-src="./screenshots/desktop-dashboard-light.png" data-alt="BruFin dashboard in light theme">Dashboard</button>
+              <button class="showcase-tab" role="tab" aria-selected="false" data-src="./screenshots/desktop-expenses.png" data-alt="Expense list with recurring bills">Expenses</button>
+              <button class="showcase-tab" role="tab" aria-selected="false" data-src="./screenshots/desktop-cards.png" data-alt="Credit cards and limits">Cards</button>
+              <button class="showcase-tab" role="tab" aria-selected="false" data-src="./screenshots/desktop-investments.png" data-alt="Investments and loan payoff planning">Investments &amp; loans</button>
+              <button class="showcase-tab" role="tab" aria-selected="false" data-src="./screenshots/desktop-balances.png" data-alt="Monthly balance history">Balances</button>
+              <button class="showcase-tab" role="tab" aria-selected="false" data-src="./screenshots/desktop-settings.png" data-alt="Settings and customization">Settings</button>
+            </div>
+            <figure class="showcase-frame">
+              <img
+                id="showcase-image"
+                src="./screenshots/desktop-dashboard-light.png"
+                alt="BruFin dashboard in light theme"
+                width="1200"
+                height="1005"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+
+          <div class="phone-strip">
+            <div class="phone-card reveal">
+              <div class="phone-frame">
+                <img src="./screenshots/dashboard-light.png" alt="BruFin on a phone in light theme" width="960" height="1350" loading="lazy" />
+              </div>
+              <p>Phone-ready layout with quick add and bottom navigation.</p>
+            </div>
+            <div class="phone-card reveal">
+              <div class="phone-frame">
+                <img src="./screenshots/dashboard-dark.png" alt="BruFin on a phone in dark theme" width="960" height="1350" loading="lazy" />
+              </div>
+              <p>Light and dark themes, plus warm or monochrome palettes.</p>
+            </div>
+            <div class="phone-card reveal">
+              <div class="phone-frame">
+                <img src="./screenshots/desktop-add-transaction.png" alt="Adding a transaction in BruFin" width="1200" height="1005" loading="lazy" />
+              </div>
+              <p>Log expenses in seconds with quick chips and custom categories.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section section-alt" id="features">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-kicker">Made for real life</p>
+            <h2>Your whole financial picture in one place.</h2>
+            <p>Simple enough for daily spending, deep enough for the bigger picture.</p>
+          </div>
+          <div class="features-grid">
+            <article class="feature-card reveal">
+              <span class="feature-icon">📊</span>
+              <h3>Dashboard &amp; budget</h3>
+              <p>See monthly income, spending, what's left to spend, category breakdowns, and balances at a glance.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon">🧾</span>
+              <h3>Transactions &amp; recurring bills</h3>
+              <p>Track income and expenses with categories, payment methods, notes, search, and monthly bill schedules.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon">💳</span>
+              <h3>Cards &amp; balances</h3>
+              <p>Manage credit limits and statement dates, and keep monthly opening and closing liquid balances.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon">📈</span>
+              <h3>Investments &amp; loans</h3>
+              <p>Keep a manual investment list, estimate returns, and explore how extra repayments affect your loans.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon">🎨</span>
+              <h3>Personalize it</h3>
+              <p>Add custom categories and payment methods, pick a discrete text size, and choose light, dark, warm, or monochrome looks.</p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon">🔐</span>
+              <h3>Private by default</h3>
+              <p>No account, no cloud lock-in. Export JSON or CSV backups whenever you want, and optionally self-host sync.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Platforms -->
+      <section class="section" id="platforms">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-kicker">Android vs iOS</p>
+            <h2>Same BruFin, tailored to your device.</h2>
+            <p>Both versions are local-first and keep your records on your device. The install path is what differs.</p>
+          </div>
+
+          <div class="platform-grid">
+            <article class="platform-card platform-card-android reveal">
+              <div class="platform-head">
+                <span class="platform-badge">Android</span>
+                <h3>Download the app</h3>
+                <p>Install the signed Android app directly — no app store required.</p>
+              </div>
+              <ul class="platform-list">
+                <li><strong>Install:</strong> download and open the signed APK from GitHub Releases.</li>
+                <li><strong>Data:</strong> stored in the app's private on-device database.</li>
+                <li><strong>Offline:</strong> full access with no internet connection.</li>
+                <li><strong>Updates:</strong> install the newer APK over the existing app and keep your data.</li>
+                <li><strong>Server sync:</strong> pair by scanning a QR from your own BruFin server.</li>
+              </ul>
+              <a class="btn btn-primary" href="https://github.com/diamachi/brufin/releases/latest/download/app-release.apk">Download APK</a>
+              <a class="text-link" href="https://github.com/diamachi/brufin/releases">View all releases →</a>
+            </article>
+
+            <article class="platform-card platform-card-ios reveal">
+              <div class="platform-head">
+                <span class="platform-badge platform-badge-ios">iOS</span>
+                <h3>Install as a web app</h3>
+                <p>Use BruFin full-screen from your Home Screen — no App Store or developer account needed.</p>
+              </div>
+              <ul class="platform-list">
+                <li><strong>Install:</strong> open the iPhone demo in Safari, tap Share → Add to Home Screen.</li>
+                <li><strong>Data:</strong> saved locally in the Home Screen app's storage on your iPhone.</li>
+                <li><strong>Offline:</strong> launches and works without a connection after the first load.</li>
+                <li><strong>Updates:</strong> open the app while online to receive the latest version.</li>
+                <li><strong>Server sync:</strong> connect to your self-hosted BruFin server if you want sync.</li>
+              </ul>
+              <a class="btn btn-ios" href="./app/?install=ios">Open iOS demo &amp; guide</a>
+              <a class="text-link" href="./app/">Try desktop demo →</a>
+            </article>
+          </div>
+
+          <div class="callout reveal">
+            <strong>Heads up for iPhone users:</strong>
+            Safari can clear website data for sites you don't visit often. Adding BruFin to your
+            Home Screen protects the app and its data from that cleanup. Always open BruFin from the
+            Home Screen icon, and export a JSON backup now and then.
+          </div>
+        </div>
+      </section>
+
+      <!-- Self hosting -->
+      <section class="section section-dark" id="self-hosting">
+        <div class="container selfhost-grid">
+          <div class="selfhost-copy reveal">
+            <p class="section-kicker section-kicker-light">Optional sync</p>
+            <h2>Host your own server.</h2>
+            <p>
+              BruFin is local-first, but you can run your own small sync server in Docker so your
+              Android phone, iPhone, and browser share one data store. It is designed for a private
+              homelab LAN or VPN — no third-party cloud involved.
+            </p>
+            <ul class="check-list">
+              <li>Docker Hub and GHCR images for AMD64 and ARM64</li>
+              <li>SQLite storage in one persistent volume</li>
+              <li>Short-lived QR pairing for phones</li>
+              <li>Offline edits queue and sync when the server returns</li>
+            </ul>
+            <div class="selfhost-actions">
+              <a class="btn btn-light" href="https://github.com/diamachi/brufin/blob/main/SELF_HOSTING.md">Self-hosting guide</a>
+              <a class="btn btn-outline-light" href="https://github.com/diamachi/brufin/blob/main/docker-compose.portainer.yml">Portainer Compose</a>
+            </div>
+          </div>
+          <div class="code-card reveal" aria-label="Docker image example">
+            <div class="code-card-head">
+              <span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span>
+              <span>docker-compose.yml</span>
+            </div>
+            <pre><code>services:
+  brufin:
+    image: ${BRUFIN_IMAGE:-diamachi/brufin:latest}
+    ports:
+      - "8780:8080"
+    volumes:
+      - brufin-data:/data
+
+volumes:
+  brufin-data:</code></pre>
+            <p class="code-note">Or pull <code>diamachi/brufin:v0.7.3</code> from Docker Hub.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="section cta-section">
+        <div class="container cta-card reveal">
+          <img src="./app/icon.svg" alt="" width="64" height="64" />
+          <h2>Start brewing calmer finances.</h2>
+          <p>Try the live demo, or install BruFin on your phone and keep your data on your own device.</p>
+          <div class="hero-actions center">
+            <a class="btn btn-primary btn-lg" href="https://github.com/diamachi/brufin/releases/latest/download/app-release.apk">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v11.17l3.59-3.58L17 11l-5 5-5-5 1.41-1.41L11 13.17V2h1z" /></svg>
+              Download for Android
+            </a>
+            <a class="btn btn-ios btn-lg" href="./app/?install=ios">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.65c-.02-2.2 1.8-3.25 1.88-3.3-1.02-1.5-2.61-1.7-3.18-1.72-1.35-.14-2.64.8-3.32.8-.68 0-1.74-.78-2.86-.76-1.47.02-2.82.86-3.58 2.18-1.53 2.65-.39 6.57 1.1 8.72.73 1.05 1.6 2.24 2.74 2.2 1.1-.05 1.52-.71 2.85-.71 1.33 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.83-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.34-3.5zM14.2 5.6c.6-.73 1.01-1.74.9-2.75-.87.04-1.93.58-2.55 1.31-.56.64-1.05 1.67-.92 2.66.97.08 1.96-.49 2.57-1.22z" /></svg>
+              For iOS · Add to Home Screen
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="./app/icon.svg" alt="" width="28" height="28" />
+          <div>
+            <strong>BruFin</strong>
+            <span>Brewing calm finances.</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="./app/">Live demo</a>
+          <a href="#features">Features</a>
+          <a href="#platforms">Platforms</a>
+          <a href="#self-hosting">Self-hosting</a>
+          <a href="https://github.com/diamachi/brufin">GitHub</a>
+          <a href="https://github.com/diamachi/brufin/releases">Releases</a>
+        </div>
+        <p class="footer-copy">© <span data-year>2026</span> BruFin · AGPL-3.0 · Built for your device.</p>
+      </div>
+    </footer>
+
+    <script src="./main.js" defer></script>
+  </body>
+</html>

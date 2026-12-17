@@ -26,6 +26,7 @@ yarn-error.log*
 *.jks
 android/signing/
 dist/
+_site/
 data/
 
 # Environment & Credentials
