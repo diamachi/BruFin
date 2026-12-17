@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F7F6F3" />
+    <meta
+      name="description"
+      content="BruFin's philosophy: manual tracking brings back the conscious pause of paying with cash. Every expense should feel like it matters."
+    />
+    <title>About &amp; Philosophy — BruFin</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('brufin_landing_theme');
+          if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="../app/icon.svg" />
+    <link rel="apple-touch-icon" href="../app/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="../" aria-label="BruFin home">
+          <img src="../app/icon.svg" alt="" width="36" height="36" />
+          <span>BruFin</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="./" aria-current="page">About</a>
+          <a href="../#demo">Demo</a>
+          <a href="../#features">Features</a>
+          <a href="../#platforms">Android vs iOS</a>
+          <a href="../#self-hosting">Self-hosting</a>
+        </nav>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch color theme"
+            title="Switch color theme"
+          >
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+          </button>
+          <a class="btn btn-ghost btn-sm" href="../app/">Try demo</a>
+          <a class="btn btn-primary btn-sm" href="../#download">Download</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Top of About: the philosophy of manual tracking -->
+      <section class="hero about-hero">
+        <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+        <div class="container about-grid">
+          <div class="hero-copy about-copy">
+            <p class="eyebrow"><span class="dot"></span> The philosophy of manual tracking</p>
+            <h1>Every spend should feel like it <span class="highlight">matters</span>.</h1>
+            <p class="lede">
+              There was a time when spending money felt like something. You opened a wallet,
+              counted out notes, handed them over, and watched what was left grow thinner.
+              You paused. You remembered it. Paying with cash had a weight that made you
+              conscious of what you were choosing to give away.
+            </p>
+            <p class="about-lead">
+              Digital money made spending frictionless — and invisible. One tap and it is gone,
+              reduced to a line item in an app you never open. BruFin is deliberately manual
+              because that tiny act of recording a purchase brings the pause back.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="../app/">Try the daily habit</a>
+              <a class="btn btn-ios btn-lg" href="../#download">Get BruFin</a>
+            </div>
+          </div>
+
+          <aside class="philosophy-panel reveal" aria-label="The manual tracking pause">
+            <p class="philosophy-kicker">The pause is the point</p>
+            <div class="philosophy-row">
+              <span class="philosophy-era">Then · Cash</span>
+              <strong>You felt it leave your hand.</strong>
+              <p>Counting notes made the cost real. You thought twice before breaking a note.</p>
+            </div>
+            <div class="philosophy-row">
+              <span class="philosophy-era philosophy-era-muted">Now · One tap</span>
+              <strong>You barely notice it happen.</strong>
+              <p>Autopay and instant payments removed the moment of awareness entirely.</p>
+            </div>
+            <div class="philosophy-row philosophy-row-accent">
+              <span class="philosophy-era">With BruFin · Manual</span>
+              <strong>You write it down. It becomes real.</strong>
+              <p>Logging the amount, category, and method takes seconds — and makes you conscious of every spend again.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Why manual matters -->
+      <section class="section section-alt about-principles">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-kicker">Being manual makes you conscious</p>
+            <h2>Friction with a purpose.</h2>
+            <p>
+              BruFin does not automatically pull bank messages or silently sync every card.
+              You are the one who records what you spend. That small effort is not busywork —
+              it is a moment of attention.
+            </p>
+          </div>
+
+          <div class="features-grid about-principle-grid">
+            <article class="feature-card reveal">
+              <span class="feature-icon">✋</span>
+              <h3>A deliberate pause</h3>
+              <p>
+                Typing an expense forces a split second between wanting something and paying for it.
+                That pause is where mindful spending lives — just like counting cash used to create it.
+              </p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon">👁️</span>
+              <h3>Notice, don't numb</h3>
+              <p>
+                When you record every purchase yourself, small snacks and forgotten subscriptions
+                stop hiding in the noise. You see your real habits, not a lagging bank feed.
+              </p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon">⚖️</span>
+              <h3>Awareness without guilt</h3>
+              <p>
+                Manual tracking is not about punishment or micromanagement. It is about feeling the
+                weight of your choices so you can spend on what genuinely matters to you — calmly.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing thought -->
+      <section class="section about-closing">
+        <div class="container about-closing-card reveal">
+          <p class="section-kicker">Back to how money used to feel</p>
+          <h2>Every entry is a small act of attention.</h2>
+          <p>
+            The old feeling of cash was never really about paper. It was about awareness:
+            knowing what you had, what you were giving up, and what remained. Manual tracking
+            brings that awareness back to modern money — one intentional entry at a time.
+          </p>
+          <div class="hero-actions center">
+            <a class="btn btn-primary btn-lg" href="../app/">Explore the live demo</a>
+            <a class="btn btn-ios btn-lg" href="../">Back to BruFin</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="../app/icon.svg" alt="" width="28" height="28" />
+          <div>
+            <strong>BruFin</strong>
+            <span>Brewing calm finances.</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="./">About</a>
+          <a href="../app/">Live demo</a>
+          <a href="../#features">Features</a>
+          <a href="../#platforms">Platforms</a>
+          <a href="../#self-hosting">Self-hosting</a>
+          <a href="https://github.com/diamachi/brufin">GitHub</a>
+        </div>
+        <p class="footer-copy">© <span data-year>2026</span> BruFin · AGPL-3.0 · Built for your device.</p>
+      </div>
+    </footer>
+
+    <script src="../main.js" defer></script>
+  </body>
+</html>
