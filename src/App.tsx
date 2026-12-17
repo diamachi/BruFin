@@ -710,8 +710,11 @@ export const App: React.FC = () => {
             <div className="flex items-center space-x-2 truncate">
               <span className="text-sm">☕</span>
               <span className="font-bold text-[var(--brufin-accent-ink)]">Demo Mode:</span>
-              <span className="text-slate-600 dark:text-slate-300 text-xs truncate">
+              <span className="hidden sm:inline text-slate-600 dark:text-slate-300 text-xs truncate">
                 Previewing sample records
+              </span>
+              <span className="sm:hidden text-slate-600 dark:text-slate-300 text-xs truncate">
+                Sample data
               </span>
             </div>
             {browserDemoOnly ? (
@@ -720,14 +723,16 @@ export const App: React.FC = () => {
                 className="px-2.5 py-1 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white font-bold text-[11px] shadow-sm shrink-0 transition-transform active:scale-95 flex items-center gap-1 cursor-pointer"
               >
                 <Smartphone className="h-3 w-3" />
-                <span>{installGuideIOS ? 'Add to Home Screen' : 'Install app'}</span>
+                <span className="sm:hidden">Install</span>
+                <span className="hidden sm:inline">{installGuideIOS ? 'Add to Home Screen' : 'Install app'}</span>
               </button>
             ) : (
               <button
                 onClick={handleClearDemoAndStartFresh}
                 className="px-2.5 py-1 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white font-bold text-[11px] shadow-sm shrink-0 transition-transform active:scale-95 flex items-center gap-1 cursor-pointer"
               >
-                <span>Clear &amp; Start Fresh</span>
+                <span className="sm:hidden">Start fresh</span>
+                <span className="hidden sm:inline">Clear &amp; Start Fresh</span>
               </button>
             )}
           </div>
@@ -836,6 +841,10 @@ export const App: React.FC = () => {
             setIsQuickAddOpen(true);
           }}
           onOpenLoans={() => openInvestments('loans')}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onOpenHelp={() => setIsHelpOpen(true)}
+          onOpenSettings={() => setIsSettingsOpen(true)}
         />
       </div>
 

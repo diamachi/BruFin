@@ -85,8 +85,8 @@ export const DashboardView: React.FC<Props> = ({
 
   return (
     <div className="dashboard-container space-y-4 animate-fadeIn">
-      {/* 1. Greeting & EOM Banner */}
-      <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] shadow-sm flex items-center justify-between gap-3 transition-colors">
+      {/* 1. Greeting & EOM Banner (compact info is also available in the dashboard cards on phones) */}
+      <div className="hidden sm:flex p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] shadow-sm items-center justify-between gap-3 transition-colors">
         <div className="space-y-0.5 min-w-0">
           <div className="flex items-center space-x-1.5 text-slate-500 dark:text-[#A5ACB7] text-xs font-semibold uppercase tracking-wider">
             <Calendar className="w-3.5 h-3.5 shrink-0" />
@@ -106,7 +106,7 @@ export const DashboardView: React.FC<Props> = ({
 
       <div className="dashboard-summary-grid grid grid-cols-1 items-start gap-4">
       {/* 2. Budget Health Card with Direct Link to Expenses Page */}
-      <div data-tour="budget-card" className={`p-5 rounded-3xl border transition-all shadow-sm dark:shadow-xl ${
+      <div data-tour="budget-card" className={`p-4 sm:p-5 rounded-3xl border transition-all shadow-sm dark:shadow-xl ${
         isBudgetOvershot
           ? 'bg-rose-50/50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-900/40'
           : 'bg-white dark:bg-[#22252A] border-[#E8E1DB] dark:border-[#363B44]'
@@ -155,7 +155,7 @@ export const DashboardView: React.FC<Props> = ({
         </div>
 
         {/* Progress Bar */}
-        <div className="space-y-1.5 mb-5">
+        <div className="space-y-1.5 mb-1 sm:mb-5">
           <div className="flex justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
             <button
               onClick={onNavigateToTransactions}
@@ -181,7 +181,7 @@ export const DashboardView: React.FC<Props> = ({
         </div>
 
         {/* Quick Navigate Buttons: Expenses & Income */}
-        <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-[#363B44]">
+        <div className="hidden sm:grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-[#363B44]">
           <button
             onClick={onNavigateToTransactions}
             className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] hover:bg-slate-100 dark:hover:bg-[#363C3A]/60 border border-[#E8E1DB] dark:border-[#363B44] flex items-center justify-between text-left transition-all group"
