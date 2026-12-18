@@ -25,7 +25,7 @@ const items: { id: ViewTab; label: string; icon: React.ComponentType<{ className
   { id: 'investments', label: 'Investments & loans', icon: Banknote },
 ];
 
-export const DesktopNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuickAdd, onOpenSettings, onOpenPhonePreview }) => (
+const DesktopNavComponent: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuickAdd, onOpenSettings, onOpenPhonePreview }) => (
   <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-[var(--brufin-line)] bg-[var(--brufin-canvas)] px-4 py-6 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-canvas)] lg:flex">
     <div className="mb-8 flex items-center gap-3 px-2">
       <BruFinLogo className="h-10 w-10" />
@@ -63,3 +63,5 @@ export const DesktopNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuic
     </div>
   </aside>
 );
+
+export const DesktopNav = React.memo(DesktopNavComponent);

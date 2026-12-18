@@ -57,7 +57,7 @@ const getCategoryChartColor = (name: string) => {
   return METHOD_COLORS[Math.abs(hash) % METHOD_COLORS.length];
 };
 
-export const ExpenseDistributionCard: React.FC<Props> = ({
+const ExpenseDistributionCardComponent: React.FC<Props> = ({
   transactions,
   selectedMonth,
   onNavigateToExpenses,
@@ -510,3 +510,5 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
     </div>
   );
 };
+
+export const ExpenseDistributionCard = React.memo(ExpenseDistributionCardComponent);

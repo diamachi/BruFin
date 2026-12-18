@@ -1,7 +1,7 @@
 /**
  * Transient toast notifications with an optional action (e.g. an "Undo" button).
  */
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 export interface ToastState {
   message: string;
@@ -18,16 +18,28 @@ export function useToast() {
   const [toast, setToast] = useState<ToastState | null>(null);
   const timer = useRef<number | null>(null);
 
-  const showToast = (message: string, action?: ToastAction) => {
-    if (timer.current) window.clearTimeout(timer.current);
-    setToast({ message, actionLabel: action?.label, onAction: action?.onAction });
-    timer.current = window.setTimeout(() => setToast(null), action ? 5000 : 3000);
-  };
+  const clearTimer = useCallback(() => {
+    if (timer.current) {
+      window.clearTimeout(timer.current);
+      timer.current = null;
+    }
+  }, []);
 
-  const dismiss = () => {
-    if (timer.current) window.clearTimeout(timer.current);
+  useEffect(() => clearTimer, [clearTimer]);
+
+  const showToast = useCallback((message: string, action?: ToastAction) => {
+    clearTimer();
+    setToast({ message, actionLabel: action?.label, onAction: action?.onAction });
+    timer.current = window.setTimeout(() => {
+      timer.current = null;
+      setToast(null);
+    }, action ? 5000 : 3000);
+  }, [clearTimer]);
+
+  const dismiss = useCallback(() => {
+    clearTimer();
     setToast(null);
-  };
+  }, [clearTimer]);
 
   return { toast, showToast, dismiss };
 }

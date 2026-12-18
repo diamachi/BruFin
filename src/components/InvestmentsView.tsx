@@ -32,7 +32,7 @@ interface Props {
   initialSubTab?: InvestSubTab;
 }
 
-export const InvestmentsView: React.FC<Props> = ({
+const InvestmentsViewComponent: React.FC<Props> = ({
   investments,
   onUpdateInvestments,
   loans = [],
@@ -516,3 +516,5 @@ export const InvestmentsView: React.FC<Props> = ({
     </div>
   );
 };
+
+export const InvestmentsView = React.memo(InvestmentsViewComponent);

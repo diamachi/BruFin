@@ -19,7 +19,7 @@ const moreItems: { id: ViewTab | 'loans'; label: string; icon: React.ComponentTy
   { id: 'loans', label: 'Loans', icon: Banknote },
 ];
 
-export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuickAdd, onOpenLoans }) => {
+const BottomNavComponent: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuickAdd, onOpenLoans }) => {
   const [moreOpen, setMoreOpen] = useState(false);
   const isExpensesActive = activeTab === 'expenses';
   const isMoreActive = moreItems.some((item) => item.id === activeTab);
@@ -152,3 +152,5 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
     </div>
   );
 };
+
+export const BottomNav = React.memo(BottomNavComponent);

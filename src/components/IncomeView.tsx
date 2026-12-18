@@ -31,7 +31,79 @@ interface Props {
   incomeCategories?: string[];
 }
 
-export const IncomeView: React.FC<Props> = ({
+interface IncomeRowProps {
+  transaction: Transaction;
+  onEditTransaction: (t: Transaction) => void;
+  onDeleteTransaction: (id: string) => void;
+}
+
+const IncomeRow = React.memo(function IncomeRow({
+  transaction: t,
+  onEditTransaction,
+  onDeleteTransaction,
+}: IncomeRowProps) {
+  const meta = getCategoryMeta(t.category, true);
+  return (
+    <div className="group flex items-start justify-between gap-3 p-3.5 transition-colors hover:bg-slate-50 dark:hover:bg-[var(--brufin-hover-dark)]/40 sm:items-center">
+      {/* Left: Icon & Details */}
+      <div className="flex min-w-0 flex-1 items-start gap-3">
+        <div
+          className="category-chip w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-sm"
+          style={{ '--cat-color': getThemedCategoryColor(meta.name, meta.color) } as React.CSSProperties}
+        >
+          <CategoryIcon name={meta.icon} className="w-5 h-5" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <h4 className="line-clamp-2 break-words text-xs font-bold leading-snug text-slate-900 dark:text-white sm:text-sm">
+            {t.description || t.category}
+          </h4>
+          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+            <span className="font-semibold text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]">{t.category}</span>
+            <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-slate-700 dark:bg-[var(--brufin-surface-alt)] dark:text-slate-300">
+              {t.paymentMode}
+            </span>
+            {t.remarks && (
+              <span className="break-words italic text-slate-500 dark:text-slate-400">
+                "{t.remarks}"
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Right: Amount & Actions */}
+      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <span className="whitespace-nowrap text-sm font-black text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)] sm:text-base">
+          +{formatINR(t.amount)}
+        </span>
+
+        {/* Quick Action Buttons */}
+        <div className="flex items-center gap-0.5 opacity-100 transition-opacity sm:opacity-80 sm:group-hover:opacity-100">
+          <button
+            type="button"
+            onClick={() => onEditTransaction(t)}
+            title="Edit"
+            aria-label="Edit income entry"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-[var(--brufin-hover-dark)] dark:hover:text-white"
+          >
+            <Edit2 className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onDeleteTransaction(t.id)}
+            title="Delete"
+            aria-label="Delete income entry"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-rose-600 dark:text-slate-400 dark:hover:bg-[var(--brufin-hover-dark)]"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+});
+
+const IncomeViewComponent: React.FC<Props> = ({
   transactions,
   selectedMonth,
   onEditTransaction,
@@ -253,7 +325,11 @@ export const IncomeView: React.FC<Props> = ({
             const dayIncome = items.reduce((sum, t) => sum + t.amount, 0);
 
             return (
-              <div key={dateStr} className="space-y-1.5">
+              <div
+                key={dateStr}
+                className="brufin-history-group space-y-1.5"
+                style={{ '--history-group-items': items.length } as React.CSSProperties}
+              >
                 {/* Date Header */}
                 <div className="flex items-center justify-between px-2 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                   <span>{formatDateLabel(dateStr)}</span>
@@ -262,71 +338,14 @@ export const IncomeView: React.FC<Props> = ({
 
                 {/* Date Items */}
                 <div className="rounded-3xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] divide-y divide-slate-100 dark:divide-slate-800/80 shadow-sm overflow-hidden">
-                  {items.map((t) => {
-                    const meta = getCategoryMeta(t.category, true);
-
-                    return (
-                      <div
-                        key={t.id}
-                        className="group flex items-start justify-between gap-3 p-3.5 transition-colors hover:bg-slate-50 dark:hover:bg-[var(--brufin-hover-dark)]/40 sm:items-center"
-                      >
-                        {/* Left: Icon & Details */}
-                        <div className="flex min-w-0 flex-1 items-start gap-3">
-                          <div
-                            className="category-chip w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-sm"
-                            style={{ '--cat-color': getThemedCategoryColor(meta.name, meta.color) } as React.CSSProperties}
-                          >
-                            <CategoryIcon name={meta.icon} className="w-5 h-5" />
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <h4 className="line-clamp-2 break-words text-xs font-bold leading-snug text-slate-900 dark:text-white sm:text-sm">
-                              {t.description || t.category}
-                            </h4>
-                            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                              <span className="font-semibold text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]">{t.category}</span>
-                              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-slate-700 dark:bg-[var(--brufin-surface-alt)] dark:text-slate-300">
-                                {t.paymentMode}
-                              </span>
-                              {t.remarks && (
-                                <span className="break-words italic text-slate-500 dark:text-slate-400">
-                                  "{t.remarks}"
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Right: Amount & Actions */}
-                        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-                          <span className="whitespace-nowrap text-sm font-black text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)] sm:text-base">
-                            +{formatINR(t.amount)}
-                          </span>
-
-                          {/* Quick Action Buttons */}
-                          <div className="flex items-center gap-0.5 opacity-100 transition-opacity sm:opacity-80 sm:group-hover:opacity-100">
-                            <button
-                              type="button"
-                              onClick={() => onEditTransaction(t)}
-                              title="Edit"
-                              aria-label="Edit income entry"
-                              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-[var(--brufin-hover-dark)] dark:hover:text-white"
-                            >
-                              <Edit2 className="h-3.5 w-3.5" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => onDeleteTransaction(t.id)}
-                              title="Delete"
-                              aria-label="Delete income entry"
-                              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-rose-600 dark:text-slate-400 dark:hover:bg-[var(--brufin-hover-dark)]"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
+                  {items.map((t) => (
+                    <IncomeRow
+                      key={t.id}
+                      transaction={t}
+                      onEditTransaction={onEditTransaction}
+                      onDeleteTransaction={onDeleteTransaction}
+                    />
+                  ))}
                 </div>
               </div>
             );
@@ -336,3 +355,5 @@ export const IncomeView: React.FC<Props> = ({
     </div>
   );
 };
+
+export const IncomeView = React.memo(IncomeViewComponent);

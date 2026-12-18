@@ -37,7 +37,65 @@ interface Props {
   expenseCategories?: string[];
 }
 
-export const ExpensesView: React.FC<Props> = ({
+interface ExpenseRowProps {
+  transaction: Transaction;
+  onEditTransaction: (t: Transaction) => void;
+  onDeleteTransaction: (id: string) => void;
+}
+
+const ExpenseRow = React.memo(function ExpenseRow({
+  transaction: t,
+  onEditTransaction,
+  onDeleteTransaction,
+}: ExpenseRowProps) {
+  const meta = getCategoryMeta(t.category);
+  const categoryColor = getThemedCategoryColor(meta.name, meta.color);
+  return (
+    <div
+      onClick={() => onEditTransaction(t)}
+      className="flex items-start justify-between gap-3 rounded-2xl border border-[var(--brufin-line)]/70 bg-white p-3 shadow-xs transition-all hover:border-[var(--brufin-accent-border)]/50 active:scale-[0.99] cursor-pointer dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)] sm:items-center"
+    >
+      {/* Left: Category Icon with subtle color tint + Clean Title & Meta */}
+      <div className="flex items-center space-x-3 min-w-0 flex-1">
+        <div
+          className="category-chip w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border border-black/5 dark:border-white/5"
+          style={{ '--cat-color': categoryColor } as React.CSSProperties}
+        >
+          <CategoryIcon name={meta.icon} className="w-4 h-4" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <h4 className="line-clamp-2 break-words text-xs font-bold leading-snug text-slate-900 dark:text-[var(--brufin-on-dark)] sm:text-sm">
+            {t.description || t.category}
+          </h4>
+          <p className="mt-0.5 break-words text-xs leading-snug text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
+            {t.category} • {t.paymentMode.replace('Credit Card - ', 'CC: ')}
+          </p>
+        </div>
+      </div>
+
+      {/* Right: Bold Amount + Minimal Delete Action */}
+      <div className="flex items-center space-x-2.5 shrink-0">
+        <span className="text-xs sm:text-sm font-black text-[var(--brufin-accent-ink)]">
+          -{formatINR(t.amount)}
+        </span>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            onDeleteTransaction(t.id);
+          }}
+          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:text-slate-500 dark:hover:text-rose-400 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
+          title="Delete"
+          aria-label="Delete transaction"
+        >
+          <Trash2 className="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </div>
+  );
+});
+
+const ExpensesViewComponent: React.FC<Props> = ({
   transactions,
   recurringPayments,
   selectedMonth,
@@ -480,7 +538,11 @@ export const ExpensesView: React.FC<Props> = ({
           </div>
         ) : (
           groupedByDate.map(({ dateKey, items, total }) => (
-            <div key={dateKey} className="space-y-1.5">
+            <div
+              key={dateKey}
+              className="brufin-history-group space-y-1.5"
+              style={{ '--history-group-items': items.length } as React.CSSProperties}
+            >
               {/* Clean Date Header with Day Total */}
               <div className="flex items-center justify-between px-2 pt-1">
                 <span className="text-xs font-bold text-slate-500 dark:text-slate-400 tracking-tight">
@@ -493,54 +555,14 @@ export const ExpensesView: React.FC<Props> = ({
 
               {/* Minimal Expense Cards */}
               <div className="space-y-1.5">
-                {items.map((t) => {
-                  const meta = getCategoryMeta(t.category);
-                  const categoryColor = getThemedCategoryColor(meta.name, meta.color);
-                  return (
-                    <div
-                      key={t.id}
-                      onClick={() => onEditTransaction(t)}
-                      className="flex items-start justify-between gap-3 rounded-2xl border border-[var(--brufin-line)]/70 bg-white p-3 shadow-xs transition-all hover:border-[var(--brufin-accent-border)]/50 active:scale-[0.99] cursor-pointer dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)] sm:items-center"
-                    >
-                      {/* Left: Category Icon with subtle color tint + Clean Title & Meta */}
-                      <div className="flex items-center space-x-3 min-w-0 flex-1">
-                        <div
-                          className="category-chip w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border border-black/5 dark:border-white/5"
-                          style={{ '--cat-color': categoryColor } as React.CSSProperties}
-                        >
-                          <CategoryIcon name={meta.icon} className="w-4 h-4" />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <h4 className="line-clamp-2 break-words text-xs font-bold leading-snug text-slate-900 dark:text-[var(--brufin-on-dark)] sm:text-sm">
-                            {t.description || t.category}
-                          </h4>
-                          <p className="mt-0.5 break-words text-xs leading-snug text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
-                            {t.category} • {t.paymentMode.replace('Credit Card - ', 'CC: ')}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Right: Bold Amount + Minimal Delete Action */}
-                      <div className="flex items-center space-x-2.5 shrink-0">
-                        <span className="text-xs sm:text-sm font-black text-[var(--brufin-accent-ink)]">
-                          -{formatINR(t.amount)}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onDeleteTransaction(t.id);
-                          }}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:text-slate-500 dark:hover:text-rose-400 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
-                          title="Delete"
-                          aria-label="Delete transaction"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
+                {items.map((t) => (
+                  <ExpenseRow
+                    key={t.id}
+                    transaction={t}
+                    onEditTransaction={onEditTransaction}
+                    onDeleteTransaction={onDeleteTransaction}
+                  />
+                ))}
               </div>
             </div>
           ))
@@ -549,3 +571,5 @@ export const ExpensesView: React.FC<Props> = ({
     </div>
   );
 };
+
+export const ExpensesView = React.memo(ExpensesViewComponent);

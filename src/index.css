@@ -90,7 +90,7 @@
     text-wrap: balance;
   }
   body {
-    @apply text-slate-800 antialiased font-sans transition-colors duration-200;
+    @apply text-slate-800 antialiased font-sans;
     background-color: var(--brufin-canvas);
     color: var(--color-slate-800);
     -webkit-tap-highlight-color: transparent !important;
@@ -176,6 +176,25 @@
   --chart-color-11: #90C4AB;
   --chart-color-12: #B9C5D1;
   --chart-color-13: #D9A586;
+}
+
+/* Long history lists: skip style, layout, and paint work for date groups that are scrolled out of view. */
+.brufin-history-group {
+  content-visibility: auto;
+  contain-intrinsic-size: auto calc(2rem + var(--history-group-items, 2) * 4.25rem);
+}
+
+@media (max-width: 639px) {
+  .brufin-history-group {
+    contain-intrinsic-size: auto calc(2rem + var(--history-group-items, 2) * 5.25rem);
+  }
+}
+
+/* Appearance switches (theme/palette) apply in a single paint: color transitions across the whole tree cause visible lag on phones. */
+html.brufin-switching-appearance *,
+html.brufin-switching-appearance *::before,
+html.brufin-switching-appearance *::after {
+  transition: none !important;
 }
 
 /* Calm selected state shared by tabs, segmented toggles, and filter pills. */

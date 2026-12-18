@@ -34,7 +34,7 @@ const COLOR_PRESETS = [
   { name: 'Hazelnut', colorHex: '#7D5A40', gradient: 'from-[#7D5A40] via-[#5C3E29] to-[#141210]', pastelBg: 'bg-[#F8F1EB] text-[#5C3E29] border-[#D9C6B8]', pastelText: 'text-[#5C3E29]', pastelBorder: 'border-[#7D5A40]' },
 ];
 
-export const CreditCardsView: React.FC<Props> = ({
+const CreditCardsViewComponent: React.FC<Props> = ({
   creditCards,
   transactions,
   selectedMonth,
@@ -630,3 +630,5 @@ export const CreditCardsView: React.FC<Props> = ({
     </div>
   );
 };
+
+export const CreditCardsView = React.memo(CreditCardsViewComponent);

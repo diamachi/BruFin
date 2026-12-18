@@ -16,7 +16,7 @@ interface Props {
   onUpdateBalances: (balances: MonthlyAccountBalance[]) => void;
 }
 
-export const BalancesView: React.FC<Props> = ({
+const BalancesViewComponent: React.FC<Props> = ({
   monthlyBalances,
   selectedMonth,
   onUpdateBalances,
@@ -314,3 +314,5 @@ export const BalancesView: React.FC<Props> = ({
     </div>
   );
 };
+
+export const BalancesView = React.memo(BalancesViewComponent);

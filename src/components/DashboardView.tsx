@@ -34,7 +34,7 @@ interface Props {
   onOpenUpdateBalance?: (monthKey: string) => void;
 }
 
-export const DashboardView: React.FC<Props> = ({
+const DashboardViewComponent: React.FC<Props> = ({
   transactions,
   monthlyTarget,
   creditCards,
@@ -365,3 +365,5 @@ export const DashboardView: React.FC<Props> = ({
     </div>
   );
 };
+
+export const DashboardView = React.memo(DashboardViewComponent);

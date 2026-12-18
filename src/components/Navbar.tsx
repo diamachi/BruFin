@@ -37,7 +37,7 @@ export const BruFinLogo: React.FC<{ className?: string }> = ({ className = 'w-9 
   </div>
 );
 
-export const Navbar: React.FC<Props> = ({
+const NavbarComponent: React.FC<Props> = ({
   selectedMonth,
   availableMonths,
   onSelectMonth,
@@ -290,3 +290,5 @@ export const Navbar: React.FC<Props> = ({
     </header>
   );
 };
+
+export const Navbar = React.memo(NavbarComponent);

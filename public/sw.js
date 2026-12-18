@@ -1,5 +1,5 @@
 /* BruFin service worker: serves navigations from the network with an offline shell fallback, and caches static assets. */
-const CACHE_NAME = 'brufin-shell-v2';
+const CACHE_NAME = 'brufin-shell-v3';
 const PRECACHE_URLS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (event) => {

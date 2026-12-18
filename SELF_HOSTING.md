@@ -9,7 +9,7 @@ This guide covers both Docker Compose from source and the prebuilt Docker Hub im
 | Setup | Image/source | Persistent storage |
 | --- | --- | --- |
 | Docker Compose on a Mac or Linux host | Build from this repository | `./data/` beside `docker-compose.yml` |
-| Portainer on a homelab | `diamachi/brufin:latest` by default; pin with `BRUFIN_IMAGE` (for example `diamachi/brufin:v0.8.2`, also `ghcr.io/diamachi/brufin:v0.8.2`) | Named Docker volume `brufin-data` |
+| Portainer on a homelab | `diamachi/brufin:latest` by default; pin with `BRUFIN_IMAGE` (for example `diamachi/brufin:v0.8.3`, also `ghcr.io/diamachi/brufin:v0.8.3`) | Named Docker volume `brufin-data` |
 
 In both setups, the container listens internally on port `8080` and publishes host port `8780` by default. You can choose another host port with `BRUFIN_HTTP_PORT`.
 

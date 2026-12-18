@@ -1,7 +1,7 @@
 /**
  * Application coordinator: owns finance state, navigation, imports, and persistence callbacks. Screens receive data and actions through props; storage and sync stay in the utility layer.
  */
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { Transaction, CreditCard, RecurringPayment, InvestmentItem, LoanItem, MonthlyAccountBalance, ViewTab, PaymentMethodItem } from './types';
 import {
   loadTransactions,
@@ -184,6 +184,29 @@ export const App: React.FC = () => {
     return () => unsubscribe();
   }, []);
 
+  // Warm the lazy route chunks while idle so the first visit to each page is immediate on phones.
+  useEffect(() => {
+    const preload = () => {
+      void import('./components/DashboardView');
+      void import('./components/ExpensesView');
+      void import('./components/IncomeView');
+      void import('./components/BalancesView');
+      void import('./components/CreditCardsView');
+      void import('./components/InvestmentsView');
+      void import('./components/SettingsModal');
+      void import('./components/ArchiveViewerModal');
+      void import('./components/DiagnosticsModal');
+      void import('./components/OnboardingModal');
+      void import('./components/GuidedTour');
+    };
+    if (typeof window.requestIdleCallback === 'function') {
+      const idleId = window.requestIdleCallback(preload, { timeout: 2500 });
+      return () => window.cancelIdleCallback(idleId);
+    }
+    const timer = window.setTimeout(preload, 800);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   // Monthly balance prompt states
   const [balancePromptsEnabled, setBalancePromptsEnabledState] = useState<boolean>(() => isBalancePromptsEnabled());
   const [isBalancePromptOpen, setIsBalancePromptOpen] = useState(false);
@@ -214,7 +237,7 @@ export const App: React.FC = () => {
     showToast(enabled ? 'Diagnostics monitor enabled' : 'Diagnostics monitor hidden');
   };
 
-  const handleTapCoffee = () => {
+  const handleTapCoffee = useCallback(() => {
     if (isDiagnosticsExpanded) {
       setIsDiagnosticsExpanded(false);
       return;
@@ -228,7 +251,7 @@ export const App: React.FC = () => {
     }
 
     setIsDiagnosticsExpanded(true);
-  };
+  }, [isDiagnosticsActive, isDiagnosticsExpanded]);
 
 
   // Automatic Start / End of Month Balance Check-in trigger
@@ -270,10 +293,10 @@ export const App: React.FC = () => {
   }, [hasOnboarded, balancePromptsEnabled, monthlyBalances]);
 
   /** Open the investments workspace on a specific sub-tab (e.g. loans). */
-  const openInvestments = (sub: InvestSubTab) => {
+  const openInvestments = useCallback((sub: InvestSubTab) => {
     setInvestSubTab(sub);
     setActiveTab('investments');
-  };
+  }, []);
 
   // Compute available months from transactions & balances
   const availableMonths = useMemo(() => {
@@ -307,6 +330,42 @@ export const App: React.FC = () => {
     return descs.slice(0, 10);
   }, [transactions]);
 
+  // Stable callbacks so memoized screens do not re-render when theme or dialog state changes.
+  const handleEditTransaction = useCallback((t: Transaction) => {
+    setEditingTransaction(t);
+    setIsQuickAddOpen(true);
+  }, []);
+
+  const handleOpenQuickAdd = useCallback(() => {
+    setEditingTransaction(null);
+    setIsQuickAddOpen(true);
+  }, []);
+
+  const handleOpenAddRecurring = useCallback(() => setIsAddRecurringOpen(true), []);
+  const handleOpenSettings = useCallback(() => setIsSettingsOpen(true), []);
+  const handleOpenHelp = useCallback(() => setIsHelpOpen(true), []);
+  const handleOpenPhonePreview = useCallback(() => setIsPhoneFrame(true), []);
+  const goDashboard = useCallback(() => setActiveTab('dashboard'), []);
+  const goExpenses = useCallback(() => setActiveTab('expenses'), []);
+  const goIncome = useCallback(() => setActiveTab('income'), []);
+  const goCards = useCallback(() => setActiveTab('cards'), []);
+  const goBalances = useCallback(() => setActiveTab('balances'), []);
+  const goLoans = useCallback(() => openInvestments('loans'), [openInvestments]);
+
+  const handleCreateCategory = useCallback((type: 'Expense' | 'Income', name: string) => {
+    const list = type === 'Expense' ? expenseCategories : incomeCategories;
+    if (list.some((category) => category.toLowerCase() === name.toLowerCase())) return Promise.resolve(false);
+    return handleUpdateCategories(type, [...list, name]);
+  }, [expenseCategories, incomeCategories, handleUpdateCategories]);
+
+  const handleCreatePaymentMethod = useCallback(async (name: string) => {
+    if (paymentMethods.some((method) => method.name.toLowerCase() === name.toLowerCase())) return false;
+    return handleUpdatePaymentMethods([
+      ...paymentMethods,
+      { id: `pm_${Date.now()}`, name, type: 'other', icon: 'HelpCircle', isCustom: true },
+    ]);
+  }, [paymentMethods, handleUpdatePaymentMethods]);
+
   // Handlers
   const handleSaveTransaction = async (transactionData: Omit<Transaction, 'id'>) => {
     if (editingTransaction) {
@@ -329,15 +388,15 @@ export const App: React.FC = () => {
     }
   };
 
-  const handlePostRecurring = async (rec: RecurringPayment) => {
+  const handlePostRecurring = useCallback(async (rec: RecurringPayment) => {
     const monthKey = selectedMonth === 'All' ? getCurrentMonthKey() : selectedMonth;
     const updated = postRecurringPaymentToExpenses(rec, monthKey, transactions);
     if (!(await persistWrite(saveTransactions(updated)))) return;
     setTransactions(updated);
     showToast(`Posted ${rec.name} (₹${rec.amount}) to expenses`);
-  };
+  }, [selectedMonth, transactions, persistWrite, showToast]);
 
-  const handlePostAllDueRecurring = async () => {
+  const handlePostAllDueRecurring = useCallback(async () => {
     const monthKey = selectedMonth === 'All' ? getCurrentMonthKey() : selectedMonth;
     const statuses = getRecurringPaymentStatuses(recurringPayments, transactions, monthKey);
     const unposted = statuses.filter((s) => s.isActive && !s.isPaid);
@@ -355,19 +414,19 @@ export const App: React.FC = () => {
     if (!(await persistWrite(saveTransactions(currentTx)))) return;
     setTransactions(currentTx);
     showToast(`Posted ${unposted.length} recurring bills to expenses!`);
-  };
+  }, [selectedMonth, recurringPayments, transactions, persistWrite, showToast]);
 
-  const handleOpenUpdateBalance = (monthKey: string) => {
+  const handleOpenUpdateBalance = useCallback((monthKey: string) => {
     setBalancePromptMonthKey(monthKey);
     setBalancePromptMode('manual_edit');
     setIsBalancePromptOpen(true);
-  };
+  }, []);
 
-  const handleToggleBalancePrompts = (enabled: boolean) => {
+  const handleToggleBalancePrompts = useCallback((enabled: boolean) => {
     setBalancePromptsEnabled(enabled);
     setBalancePromptsEnabledState(enabled);
     showToast(enabled ? 'Monthly balance prompts turned on' : 'Monthly balance prompts turned off');
-  };
+  }, [showToast]);
 
   const handleConnectServer = async (serverUrl: string, token: string, strategy: 'server' | 'device') => {
     await configureServerSync(serverUrl, token, strategy);
@@ -676,9 +735,9 @@ export const App: React.FC = () => {
       {!isPhoneFrame && <DesktopNav
         activeTab={activeTab}
         onTabChange={setActiveTab}
-        onOpenQuickAdd={() => { setEditingTransaction(null); setIsQuickAddOpen(true); }}
-        onOpenSettings={() => setIsSettingsOpen(true)}
-        onOpenPhonePreview={() => setIsPhoneFrame(true)}
+        onOpenQuickAdd={handleOpenQuickAdd}
+        onOpenSettings={handleOpenSettings}
+        onOpenPhonePreview={handleOpenPhonePreview}
       />}
 
       {isPhoneFrame && (
@@ -693,7 +752,7 @@ export const App: React.FC = () => {
 
       {/* Main Container */}
       <div
-        className={`w-full mx-auto transition-all duration-300 flex-1 flex flex-col ${
+        className={`w-full mx-auto flex-1 flex flex-col ${
           isPhoneFrame
             ? 'max-w-md my-6 rounded-[40px] border-8 border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-2xl overflow-hidden bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-canvas)] relative min-h-[820px]'
           : 'max-w-7xl lg:ml-64 lg:w-[calc(100%-16rem)] lg:max-w-none'
@@ -704,8 +763,8 @@ export const App: React.FC = () => {
           selectedMonth={selectedMonth}
           availableMonths={availableMonths}
           onSelectMonth={setSelectedMonth}
-          onOpenSettings={() => setIsSettingsOpen(true)}
-          onOpenHelp={() => setIsHelpOpen(true)}
+          onOpenSettings={handleOpenSettings}
+          onOpenHelp={handleOpenHelp}
           onTapCoffee={handleTapCoffee}
           diagnosticsExpanded={isDiagnosticsExpanded}
           syncState={serverSyncStatus.state}
@@ -770,11 +829,11 @@ export const App: React.FC = () => {
               creditCards={creditCards}
               monthlyBalances={monthlyBalances}
               selectedMonth={selectedMonth}
-              onNavigateToTransactions={() => setActiveTab('expenses')}
-              onNavigateToIncome={() => setActiveTab('income')}
-              onNavigateToCards={() => setActiveTab('cards')}
-              onNavigateToLoans={() => openInvestments('loans')}
-              onNavigateToBalances={() => setActiveTab('balances')}
+              onNavigateToTransactions={goExpenses}
+              onNavigateToIncome={goIncome}
+              onNavigateToCards={goCards}
+              onNavigateToLoans={goLoans}
+              onNavigateToBalances={goBalances}
               onOpenUpdateBalance={handleOpenUpdateBalance}
             />
           )}
@@ -784,12 +843,9 @@ export const App: React.FC = () => {
               transactions={transactions}
               recurringPayments={recurringPayments}
               selectedMonth={selectedMonth}
-              onEditTransaction={(t) => {
-                setEditingTransaction(t);
-                setIsQuickAddOpen(true);
-              }}
+              onEditTransaction={handleEditTransaction}
               onDeleteTransaction={handleDeleteTransaction}
-              onOpenAddRecurring={() => setIsAddRecurringOpen(true)}
+              onOpenAddRecurring={handleOpenAddRecurring}
               onPostRecurring={handlePostRecurring}
               onPostAllDueRecurring={handlePostAllDueRecurring}
               creditCards={creditCards}
@@ -810,16 +866,10 @@ export const App: React.FC = () => {
             <IncomeView
               transactions={transactions}
               selectedMonth={selectedMonth}
-              onEditTransaction={(t) => {
-                setEditingTransaction(t);
-                setIsQuickAddOpen(true);
-              }}
+              onEditTransaction={handleEditTransaction}
               onDeleteTransaction={handleDeleteTransaction}
-              onOpenQuickAdd={() => {
-                setEditingTransaction(null);
-                setIsQuickAddOpen(true);
-              }}
-              onBackToMonitor={() => setActiveTab('dashboard')}
+              onOpenQuickAdd={handleOpenQuickAdd}
+              onBackToMonitor={goDashboard}
               creditCards={creditCards}
               paymentMethods={paymentMethods}
               incomeCategories={incomeCategories}
@@ -831,10 +881,7 @@ export const App: React.FC = () => {
               creditCards={creditCards}
               transactions={transactions}
               selectedMonth={selectedMonth}
-              onEditTransaction={(t) => {
-                setEditingTransaction(t);
-                setIsQuickAddOpen(true);
-              }}
+              onEditTransaction={handleEditTransaction}
               onUpdateCreditCards={handleUpdateCreditCards}
             />
           )}
@@ -857,11 +904,8 @@ export const App: React.FC = () => {
         <BottomNav
           activeTab={activeTab}
           onTabChange={setActiveTab}
-          onOpenQuickAdd={() => {
-            setEditingTransaction(null);
-            setIsQuickAddOpen(true);
-          }}
-          onOpenLoans={() => openInvestments('loans')}
+          onOpenQuickAdd={handleOpenQuickAdd}
+          onOpenLoans={goLoans}
         />
       </div>
 
@@ -879,18 +923,8 @@ export const App: React.FC = () => {
         paymentMethods={paymentMethods}
         expenseCategories={expenseCategories}
         incomeCategories={incomeCategories}
-        onCreateCategory={(type, name) => {
-          const list = type === 'Expense' ? expenseCategories : incomeCategories;
-          if (list.some((category) => category.toLowerCase() === name.toLowerCase())) return Promise.resolve(false);
-          return handleUpdateCategories(type, [...list, name]);
-        }}
-        onCreatePaymentMethod={async (name) => {
-          if (paymentMethods.some((method) => method.name.toLowerCase() === name.toLowerCase())) return false;
-          return handleUpdatePaymentMethods([
-            ...paymentMethods,
-            { id: `pm_${Date.now()}`, name, type: 'other', icon: 'HelpCircle', isCustom: true },
-          ]);
-        }}
+        onCreateCategory={handleCreateCategory}
+        onCreatePaymentMethod={handleCreatePaymentMethod}
       />
 
       <AddRecurringModal
