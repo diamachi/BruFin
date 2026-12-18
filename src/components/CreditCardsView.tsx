@@ -310,7 +310,7 @@ export const CreditCardsView: React.FC<Props> = ({
                     </span>
                     <span className="min-w-0">
                       <span className="block text-xs font-bold text-slate-800 dark:text-[#F2F3F5] truncate">{activeCard.shortName}</span>
-                      <span className="block text-[11px] text-slate-500 dark:text-[#A5ACB7] truncate">{activeCard.bank} ···· {activeCard.last4}</span>
+                      <span className="block text-xs text-slate-500 dark:text-[#A5ACB7] truncate">{activeCard.bank} ···· {activeCard.last4}</span>
                     </span>
                   </span>
                   <ChevronDown className={`w-4 h-4 text-slate-500 dark:text-[#A5ACB7] shrink-0 transition-transform duration-200 ${isCardPickerOpen ? 'rotate-180' : ''}`} />
@@ -344,7 +344,7 @@ export const CreditCardsView: React.FC<Props> = ({
                             <span className={`block text-xs font-bold truncate ${isSelected ? 'text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-warm-ink)]' : 'text-slate-800 dark:text-[#F2F3F5]'}`}>
                               {card.shortName}
                             </span>
-                            <span className="block text-[11px] text-slate-500 dark:text-[#A5ACB7] truncate">{card.bank} ···· {card.last4}</span>
+                            <span className="block text-xs text-slate-500 dark:text-[#A5ACB7] truncate">{card.bank} ···· {card.last4}</span>
                           </span>
                           {isSelected && <span className="w-2 h-2 rounded-full bg-[var(--brufin-accent-bg)] shrink-0" aria-hidden="true" />}
                         </button>
@@ -363,7 +363,7 @@ export const CreditCardsView: React.FC<Props> = ({
               {/* Top row: Name, Statement cycle & Actions */}
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <span className="text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-widest block">
+                  <span className="text-xs font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-widest block">
                     {activeCard.bank}
                   </span>
                   <h3 className="text-base font-extrabold text-slate-900 dark:text-[#F2F3F5] tracking-tight">
@@ -394,10 +394,10 @@ export const CreditCardsView: React.FC<Props> = ({
 
               {/* Middle: Spent prominent number */}
               <div className="space-y-1 mb-6">
-                <span className="text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider block">
+                <span className="text-xs font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider block">
                   Spent this cycle
                 </span>
-                <span className="block text-[11px] text-slate-400 dark:text-[#A5ACB7]">{formatDateLabel(activeCard.cycleStart)} – {formatDateLabel(activeCard.cycleEnd)}</span>
+                <span className="block text-xs text-slate-400 dark:text-[#A5ACB7]">{formatDateLabel(activeCard.cycleStart)} – {formatDateLabel(activeCard.cycleEnd)}</span>
                 <div className="flex items-baseline space-x-2">
                   <span className="text-3xl font-black text-slate-900 dark:text-[#F2F3F5] tracking-tight">
                     {formatINR(activeCard.spent)}
@@ -435,7 +435,7 @@ export const CreditCardsView: React.FC<Props> = ({
               {/* Bottom: Card number mask */}
               <div className="flex justify-between items-center pt-2 border-t border-[#E8E1DB] dark:border-[#363B44] text-xs font-mono text-slate-500 dark:text-[#A5ACB7]">
                 <span>•••• •••• •••• {activeCard.last4}</span>
-                <span className="text-[11px] text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider font-sans">
+                <span className="text-xs text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider font-sans">
                   {activeCard.expenses.length} transaction{activeCard.expenses.length !== 1 ? 's' : ''}
                 </span>
               </div>
@@ -482,7 +482,7 @@ export const CreditCardsView: React.FC<Props> = ({
                         <p className="text-xs font-bold text-slate-800 dark:text-[#F2F3F5] truncate">
                           {t.description || t.category}
                         </p>
-                        <p className="text-[11px] text-slate-500 dark:text-[#A5ACB7]">
+                        <p className="text-xs text-slate-500 dark:text-[#A5ACB7]">
                           {formatDateLabel(t.date)} {t.remarks && `• ${t.remarks}`}
                         </p>
                       </div>
@@ -521,7 +521,7 @@ export const CreditCardsView: React.FC<Props> = ({
 
             <form onSubmit={handleSaveCard} className="space-y-3.5">
               <div>
-                <label className="block text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
                   Card Nickname / Display Label <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -535,7 +535,7 @@ export const CreditCardsView: React.FC<Props> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
                   Bank / Issuer
                 </label>
                 <input
@@ -549,7 +549,7 @@ export const CreditCardsView: React.FC<Props> = ({
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
                     Credit Limit (₹) <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -563,7 +563,7 @@ export const CreditCardsView: React.FC<Props> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
                     Statement Day (1-31)
                   </label>
                   <input
@@ -579,7 +579,7 @@ export const CreditCardsView: React.FC<Props> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
                   Last 4 Digits
                 </label>
                 <input

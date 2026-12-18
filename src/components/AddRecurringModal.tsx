@@ -363,7 +363,7 @@ export const AddRecurringModal: React.FC<Props> = ({
                     key={d}
                     type="button"
                     onClick={() => setDueDay(d.toString())}
-                    className={`text-[10px] px-1.5 py-0.5 rounded font-bold transition-colors cursor-pointer ${
+                    className={`text-xs px-1.5 py-0.5 rounded font-bold transition-colors cursor-pointer ${
                       dueDay === d.toString()
                         ? 'bg-[var(--brufin-accent-bg)] text-white shadow-xs'
                         : 'bg-slate-100 dark:bg-[#1B1E22] text-slate-500 hover:text-slate-800'
@@ -410,13 +410,13 @@ export const AddRecurringModal: React.FC<Props> = ({
           {/* Live Preview Card */}
           <div className="p-3 rounded-2xl bg-amber-50/60 dark:bg-[#1B1E22]/60 border border-amber-200/60 dark:border-[#363B44] flex items-center justify-between">
             <div className="truncate pr-2">
-              <span className="text-[11px] text-amber-800 dark:text-[var(--brufin-accent-ink)] font-bold uppercase block tracking-wider">
+              <span className="text-xs text-amber-800 dark:text-[var(--brufin-accent-ink)] font-bold uppercase block tracking-wider">
                 Monthly Card Preview
               </span>
               <p className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">
                 {name || 'Bill Name'} • Due on {dueDay || '5'}th
               </p>
-              <span className="text-[11px] text-slate-500 dark:text-slate-400">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
                 Via {paymentMode} • {category}
               </span>
             </div>
@@ -424,7 +424,7 @@ export const AddRecurringModal: React.FC<Props> = ({
               <span className="text-sm font-black text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] block">
                 {formatINR(computedMonthly)}
               </span>
-              <span className="text-[10px] text-slate-400">per month</span>
+              <span className="text-xs text-slate-400">per month</span>
             </div>
           </div>
 

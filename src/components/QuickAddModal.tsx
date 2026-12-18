@@ -8,6 +8,7 @@ import { Transaction, TransactionType, CreditCard, PaymentMethodItem } from '../
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, getCategoryMeta, getCategoryOptions, getPaymentModes, getThemedCategoryColor } from '../utils/categories';
 import { getTodayDateString, getCurrentTimestampString } from '../utils/dateUtils';
 import { CategoryIcon } from './CategoryIcon';
+import { useModalDialog } from '../hooks/useModalDialog';
 
 interface Props {
   isOpen: boolean;
@@ -55,6 +56,7 @@ export const QuickAddModal: React.FC<Props> = ({
   const [paymentCreateError, setPaymentCreateError] = useState('');
   const [isCreatingPaymentMethod, setIsCreatingPaymentMethod] = useState(false);
   const amountRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useModalDialog<HTMLDivElement>(isOpen, onClose, { initialFocusRef: amountRef });
 
   const paymentModes = useMemo(() => getPaymentModes(creditCards, paymentMethods), [creditCards, paymentMethods]);
   const categories = useMemo(
@@ -78,17 +80,6 @@ export const QuickAddModal: React.FC<Props> = ({
       handleClear();
     }
   }, [initialData, isOpen]);
-
-  // Close on Escape and focus the amount field when the modal opens.
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    requestAnimationFrame(() => amountRef.current?.focus());
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
 
   const handleClear = () => {
     setType('Expense');
@@ -201,21 +192,28 @@ export const QuickAddModal: React.FC<Props> = ({
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 transition-all animate-fadeIn" onClick={onClose}>
-      <div 
-        className="w-full max-w-lg max-h-[92vh] sm:max-h-[85vh] bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden text-slate-800 dark:text-slate-100"
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="quick-add-title"
+        tabIndex={-1}
+        className="w-full max-w-lg max-h-[92vh] sm:max-h-[85vh] bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden text-slate-800 dark:text-slate-100 outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="px-5 py-4 border-b border-[#E8E1DB] dark:border-[#363B44] flex items-center justify-between bg-white dark:bg-[#1B1E22] sticky top-0 z-10">
           <div className="flex items-center space-x-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[var(--brufin-accent-bg)]" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-white tracking-tight">
-              {initialData ? 'Edit Entry' : 'Budgeting Form'}
+            <h2 id="quick-add-title" className="text-base font-bold text-slate-900 dark:text-white tracking-tight">
+              {initialData ? 'Edit transaction' : 'Add transaction'}
             </h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-[#363C3A] text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors cursor-pointer"
+            aria-label="Close transaction form"
+            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-[#363C3A] text-slate-500 hover:text-slate-800 dark:hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -224,21 +222,22 @@ export const QuickAddModal: React.FC<Props> = ({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-5 space-y-5">
           {error && (
-            <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-medium">
+            <div role="alert" className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 text-xs font-medium">
               {error}
             </div>
           )}
 
           {/* Type Toggle (Expense / Income) */}
           <div>
-            <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
-              Expense / Income <span className="text-rose-500">*</span>
-            </label>
-            <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-[#17191C] rounded-2xl border border-[#E8E1DB] dark:border-[#363B44]">
+            <span id="quick-add-type-label" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+              Transaction type <span className="text-rose-600 dark:text-rose-400">*</span>
+            </span>
+            <div role="group" aria-labelledby="quick-add-type-label" className="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-[#17191C] rounded-2xl border border-[#E8E1DB] dark:border-[#363B44]">
               <button
                 type="button"
+                aria-pressed={type === 'Expense'}
                 onClick={() => handleTypeChange('Expense')}
-                className={`py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`min-h-11 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   type === 'Expense'
                     ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -248,8 +247,9 @@ export const QuickAddModal: React.FC<Props> = ({
               </button>
               <button
                 type="button"
+                aria-pressed={type === 'Income'}
                 onClick={() => handleTypeChange('Income')}
-                className={`py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`min-h-11 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   type === 'Income'
                     ? 'bg-emerald-600 text-white shadow-sm'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -262,17 +262,21 @@ export const QuickAddModal: React.FC<Props> = ({
 
           {/* Amount Input */}
           <div>
-            <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
-              Amount (₹) <span className="text-rose-500">*</span>
+            <label htmlFor="quick-add-amount" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+              Amount (₹) <span className="text-rose-600 dark:text-rose-400">*</span>
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 text-xl font-bold">
                 ₹
               </div>
               <input
+                id="quick-add-amount"
                 ref={amountRef}
                 type="number"
+                inputMode="decimal"
                 step="any"
+                required
+                aria-required="true"
                 placeholder="0.00"
                 value={amount}
                 onChange={(e) => {
@@ -289,7 +293,7 @@ export const QuickAddModal: React.FC<Props> = ({
                   key={quickVal}
                   type="button"
                   onClick={() => handleQuickAmount(quickVal)}
-                  className="px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-[#17191C] hover:bg-slate-200 dark:hover:bg-[#272B2A] text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap border border-[#E8E1DB] dark:border-[#363B44] transition-colors text-xs cursor-pointer"
+                  className="min-h-11 px-3 py-1 rounded-xl bg-slate-100 dark:bg-[#17191C] hover:bg-slate-200 dark:hover:bg-[#272B2A] text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap border border-[#E8E1DB] dark:border-[#363B44] transition-colors text-xs cursor-pointer"
                 >
                   ₹{quickVal}
                 </button>
@@ -299,21 +303,22 @@ export const QuickAddModal: React.FC<Props> = ({
 
           {/* Category Picker */}
           <div>
-            <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                {type} Category <span className="text-rose-500">*</span>
-              </label>
-              <span className="text-xs text-slate-500 truncate max-w-[180px]">{category}</span>
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <span id="quick-add-category-label" className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                {type} Category <span className="text-rose-600 dark:text-rose-400">*</span>
+              </span>
+              <span aria-live="polite" className="text-xs text-slate-500 truncate max-w-[180px]">{category}</span>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-44 overflow-y-auto pr-1">
+            <div role="group" aria-labelledby="quick-add-category-label" className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-52 overflow-y-auto pr-1">
               {categoryOptions.map((c) => {
                 const isSelected = category === c.name;
                 return (
                   <button
                     key={c.name}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => setCategory(c.name)}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs transition-all border cursor-pointer ${
+                    className={`flex min-h-11 items-center gap-2 px-3 py-2 rounded-xl text-left text-xs transition-all border cursor-pointer ${
                       isSelected
                         ? 'bg-[var(--brufin-accent-bg)] text-white border-[var(--brufin-accent-border)] font-bold shadow-sm'
                         : 'bg-slate-50 dark:bg-[#17191C] border-[#E8E1DB] dark:border-[#363B44] hover:border-slate-300 dark:hover:border-slate-600 text-slate-700 dark:text-slate-300'
@@ -336,7 +341,7 @@ export const QuickAddModal: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => { setShowNewCategory(true); setCategoryCreateError(''); }}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#E8E1DB] px-3 py-2 text-[11px] font-semibold text-slate-500 transition-colors hover:border-[var(--brufin-accent-border)] hover:text-[var(--brufin-accent-ink)] dark:border-[#363B44] dark:text-slate-400 dark:hover:text-[var(--brufin-accent-ink)] cursor-pointer"
+                    className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#E8E1DB] px-3 py-2 text-xs font-semibold text-slate-500 transition-colors hover:border-[var(--brufin-accent-border)] hover:text-[var(--brufin-accent-ink)] dark:border-[#363B44] dark:text-slate-400 dark:hover:text-[var(--brufin-accent-ink)] cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add your own {type.toLowerCase()} category</span>
@@ -358,13 +363,13 @@ export const QuickAddModal: React.FC<Props> = ({
                           }
                         }}
                         aria-label={`New ${type.toLowerCase()} category name`}
-                        className="min-w-0 flex-1 rounded-lg border border-[#E8E1DB] bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-white"
+                        className="min-h-11 min-w-0 flex-1 rounded-lg border border-[#E8E1DB] bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-white"
                       />
                       <button
                         type="button"
                         onClick={() => void handleCreateCategory()}
                         disabled={!newCategoryName.trim() || isCreatingCategory}
-                        className="rounded-lg bg-[var(--brufin-accent-bg)] px-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[var(--brufin-accent-bg-hover)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+                        className="min-h-11 rounded-lg bg-[var(--brufin-accent-bg)] px-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[var(--brufin-accent-bg-hover)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
                       >
                         {isCreatingCategory ? 'Adding…' : 'Add'}
                       </button>
@@ -372,12 +377,12 @@ export const QuickAddModal: React.FC<Props> = ({
                         type="button"
                         onClick={() => { setShowNewCategory(false); setNewCategoryName(''); setCategoryCreateError(''); }}
                         aria-label="Cancel new category"
-                        className="rounded-lg px-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-[#363C3A] dark:hover:text-white cursor-pointer"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-[#363C3A] dark:hover:text-white cursor-pointer"
                       >
                         <X className="h-4 w-4" />
                       </button>
                     </div>
-                    {categoryCreateError && <p role="alert" className="text-[11px] text-rose-600 dark:text-rose-400">{categoryCreateError}</p>}
+                    {categoryCreateError && <p role="alert" className="text-xs text-rose-600 dark:text-rose-400">{categoryCreateError}</p>}
                   </div>
                 )}
               </div>
@@ -385,6 +390,7 @@ export const QuickAddModal: React.FC<Props> = ({
             {category === 'Other' && (
               <input
                 type="text"
+                aria-label="Custom category name"
                 placeholder="Specify other category..."
                 value={customCategory}
                 onChange={(e) => setCustomCategory(e.target.value)}
@@ -395,16 +401,17 @@ export const QuickAddModal: React.FC<Props> = ({
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+            <label htmlFor="quick-add-description" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
               Description
             </label>
             <div className="relative">
               <input
+                id="quick-add-description"
                 type="text"
                 placeholder="e.g. Chai, Groceries, Rent, Salary..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="w-full bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] focus:border-[var(--brufin-accent-border)] focus:ring-1 focus:ring-[var(--brufin-accent-ink)] rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-[#F2F3F5] placeholder-slate-400 focus:outline-none transition-colors"
+                className="min-h-11 w-full bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] focus:border-[var(--brufin-accent-border)] focus:ring-1 focus:ring-[var(--brufin-accent-ink)] rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-[#F2F3F5] placeholder-slate-400 focus:outline-none transition-colors"
               />
             </div>
             {/* Suggestions */}
@@ -415,7 +422,7 @@ export const QuickAddModal: React.FC<Props> = ({
                     key={i}
                     type="button"
                     onClick={() => setDescription(desc)}
-                    className="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#1B1E22] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] cursor-pointer"
+                    className="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#1B1E22] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] cursor-pointer"
                   >
                     {desc}
                   </button>
@@ -426,21 +433,22 @@ export const QuickAddModal: React.FC<Props> = ({
 
           {/* Payment Mode (Dynamically includes added cards, removes deleted cards) */}
           <div>
-            <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                Payment Mode <span className="text-rose-500">*</span>
-              </label>
-              <span className="text-xs text-slate-500 truncate max-w-[200px]">{paymentMode}</span>
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <span id="quick-add-payment-label" className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                Payment Mode <span className="text-rose-600 dark:text-rose-400">*</span>
+              </span>
+              <span aria-live="polite" className="text-xs text-slate-500 truncate max-w-[200px]">{paymentMode}</span>
             </div>
-            <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1">
+            <div role="group" aria-labelledby="quick-add-payment-label" className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1">
               {paymentModes.map((pm) => {
                 const isSelected = paymentMode === pm.name;
                 return (
                   <button
                     key={pm.name}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => setPaymentMode(pm.name)}
-                    className={`px-2.5 py-1.5 rounded-xl text-xs transition-all border flex items-center gap-1.5 cursor-pointer ${
+                    className={`min-h-11 px-3 py-1.5 rounded-xl text-xs transition-all border flex items-center gap-1.5 cursor-pointer ${
                       isSelected
                         ? 'bg-[var(--brufin-accent-bg)] text-white font-bold border-[var(--brufin-accent-border)] shadow-sm'
                         : 'bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] text-slate-700 dark:text-slate-300 hover:border-[var(--brufin-accent-border)]/50'
@@ -458,7 +466,7 @@ export const QuickAddModal: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => { setShowNewPaymentMethod(true); setPaymentCreateError(''); }}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#E8E1DB] px-3 py-2 text-[11px] font-semibold text-slate-500 transition-colors hover:border-[var(--brufin-accent-border)] hover:text-[var(--brufin-accent-ink)] dark:border-[#363B44] dark:text-slate-400 dark:hover:text-[var(--brufin-accent-ink)] cursor-pointer"
+                    className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#E8E1DB] px-3 py-2 text-xs font-semibold text-slate-500 transition-colors hover:border-[var(--brufin-accent-border)] hover:text-[var(--brufin-accent-ink)] dark:border-[#363B44] dark:text-slate-400 dark:hover:text-[var(--brufin-accent-ink)] cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add your own payment method</span>
@@ -480,13 +488,13 @@ export const QuickAddModal: React.FC<Props> = ({
                           }
                         }}
                         aria-label="New payment method name"
-                        className="min-w-0 flex-1 rounded-lg border border-[#E8E1DB] bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-white"
+                        className="min-h-11 min-w-0 flex-1 rounded-lg border border-[#E8E1DB] bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-white"
                       />
                       <button
                         type="button"
                         onClick={() => void handleCreatePaymentMethod()}
                         disabled={!newPaymentMethodName.trim() || isCreatingPaymentMethod}
-                        className="rounded-lg bg-[var(--brufin-accent-bg)] px-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[var(--brufin-accent-bg-hover)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+                        className="min-h-11 rounded-lg bg-[var(--brufin-accent-bg)] px-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[var(--brufin-accent-bg-hover)] disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
                       >
                         {isCreatingPaymentMethod ? 'Adding…' : 'Add'}
                       </button>
@@ -494,12 +502,12 @@ export const QuickAddModal: React.FC<Props> = ({
                         type="button"
                         onClick={() => { setShowNewPaymentMethod(false); setNewPaymentMethodName(''); setPaymentCreateError(''); }}
                         aria-label="Cancel new payment method"
-                        className="rounded-lg px-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-[#363C3A] dark:hover:text-white cursor-pointer"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-[#363C3A] dark:hover:text-white cursor-pointer"
                       >
                         <X className="h-4 w-4" />
                       </button>
                     </div>
-                    {paymentCreateError && <p role="alert" className="text-[11px] text-rose-600 dark:text-rose-400">{paymentCreateError}</p>}
+                    {paymentCreateError && <p role="alert" className="text-xs text-rose-600 dark:text-rose-400">{paymentCreateError}</p>}
                   </div>
                 )}
               </div>
@@ -507,6 +515,7 @@ export const QuickAddModal: React.FC<Props> = ({
             {paymentMode === 'Other' && (
               <input
                 type="text"
+                aria-label="Custom payment mode name"
                 placeholder="Specify other payment mode..."
                 value={customPaymentMode}
                 onChange={(e) => setCustomPaymentMode(e.target.value)}
@@ -518,33 +527,35 @@ export const QuickAddModal: React.FC<Props> = ({
           {/* Date Picker */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+              <label htmlFor="quick-add-date" className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Date (Defaults to Today)
               </label>
               <div className="flex gap-1">
                 <button
                   type="button"
                   onClick={() => setDate(getTodayDateString())}
-                  className="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-[#1B1E22] text-slate-600 dark:text-slate-300 hover:bg-slate-200 cursor-pointer"
+                  className="min-h-9 text-xs px-3 py-1 rounded-lg bg-slate-100 dark:bg-[#1B1E22] text-slate-600 dark:text-slate-300 hover:bg-slate-200 cursor-pointer"
                 >
                   Today
                 </button>
               </div>
             </div>
             <input
+              id="quick-add-date"
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] focus:border-[var(--brufin-accent-border)] focus:ring-1 focus:ring-[var(--brufin-accent-ink)] rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-[#F2F3F5] focus:outline-none accent-[var(--brufin-accent-bg)] [color-scheme:light] dark:[color-scheme:dark]"
+              className="min-h-11 w-full bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] focus:border-[var(--brufin-accent-border)] focus:ring-1 focus:ring-[var(--brufin-accent-ink)] rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-[#F2F3F5] focus:outline-none accent-[var(--brufin-accent-bg)] [color-scheme:light] dark:[color-scheme:dark]"
             />
           </div>
 
           {/* Remarks / Custom Labels */}
           <div>
-            <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+            <label htmlFor="quick-add-remarks" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
               Remarks (Custom tags / notes)
             </label>
             <input
+              id="quick-add-remarks"
               type="text"
               placeholder="e.g. Coupon worked, Split with roommate, Bill #..."
               value={remarks}
@@ -558,7 +569,7 @@ export const QuickAddModal: React.FC<Props> = ({
             <button
               type="button"
               onClick={handleClear}
-              className="px-4 py-2.5 rounded-xl border border-[#E8E1DB] dark:border-[#363B44] hover:bg-slate-100 dark:hover:bg-[#363C3A] text-slate-600 dark:text-slate-400 text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="min-h-11 px-4 py-2.5 rounded-xl border border-[#E8E1DB] dark:border-[#363B44] hover:bg-slate-100 dark:hover:bg-[#363C3A] text-slate-600 dark:text-slate-400 text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Clear Form</span>
@@ -566,7 +577,7 @@ export const QuickAddModal: React.FC<Props> = ({
 
             <button
               type="submit"
-              className="flex-1 py-2.5 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white text-xs font-bold shadow-md transition-all flex items-center justify-center gap-1.5 active:scale-[0.98] cursor-pointer"
+              className="min-h-11 flex-1 py-2.5 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white text-xs font-bold shadow-md transition-all flex items-center justify-center gap-1.5 active:scale-[0.98] cursor-pointer"
             >
               <Check className="w-4 h-4 stroke-[2.5]" />
               <span>{initialData ? 'Update Entry' : 'Submit Entry'}</span>

@@ -136,7 +136,7 @@ export const BalancesView: React.FC<Props> = ({
 
         <div className="grid grid-cols-2 gap-3">
           <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB]/60 dark:border-[#363B44]">
-            <span className="text-[11px] text-slate-400 uppercase font-bold tracking-wider block">
+            <span className="text-xs text-slate-400 uppercase font-bold tracking-wider block">
               Starting (1st of month)
             </span>
             <span className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 block">
@@ -145,7 +145,7 @@ export const BalancesView: React.FC<Props> = ({
           </div>
 
           <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB]/60 dark:border-[#363B44]">
-            <span className="text-[11px] text-slate-400 uppercase font-bold tracking-wider block">
+            <span className="text-xs text-slate-400 uppercase font-bold tracking-wider block">
               Ending (End of month)
             </span>
             <span className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 block">
@@ -193,7 +193,7 @@ export const BalancesView: React.FC<Props> = ({
                     {formatMonthYear(m.month)}
                   </h4>
                   {m.difference !== 0 && (
-                    <span className={`text-[11px] font-bold ${
+                    <span className={`text-xs font-bold ${
                       m.isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'
                     }`}>
                       {m.isPositive ? `+${formatINR(m.difference)}` : `-${formatINR(Math.abs(m.difference))}`}
@@ -206,7 +206,7 @@ export const BalancesView: React.FC<Props> = ({
                   <span>End: {m.endBalance > 0 ? formatINR(m.endBalance) : '—'}</span>
                 </div>
                 {m.notes && (
-                  <p className="text-[11px] text-slate-400 italic truncate mt-0.5">
+                  <p className="text-xs text-slate-400 italic truncate mt-0.5">
                     {m.notes}
                   </p>
                 )}

@@ -132,7 +132,7 @@ export const DiagnosticsModal: React.FC<Props> = ({
               </h4>
             </div>
             <span
-              className={`text-[11px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 ${
+              className={`text-xs font-bold px-2 py-0.5 rounded-full flex items-center gap-1 ${
                 memory.status === 'healthy'
                   ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300'
                   : memory.status === 'moderate'
@@ -147,25 +147,25 @@ export const DiagnosticsModal: React.FC<Props> = ({
 
           <div className="grid grid-cols-3 gap-2 text-center">
             <div className="p-2.5 rounded-xl bg-white dark:bg-[#22252A] border border-slate-200/80 dark:border-[#363B44]">
-              <span className="text-[11px] text-slate-400 uppercase font-semibold block">Used Heap</span>
+              <span className="text-xs text-slate-400 uppercase font-semibold block">Used Heap</span>
               <span className="text-sm font-extrabold text-slate-900 dark:text-[#F2F3F5] mt-0.5 block font-mono">
                 {memory.usedMB}
               </span>
             </div>
             <div className="p-2.5 rounded-xl bg-white dark:bg-[#22252A] border border-slate-200/80 dark:border-[#363B44]">
-              <span className="text-[11px] text-slate-400 uppercase font-semibold block">Total Heap</span>
+              <span className="text-xs text-slate-400 uppercase font-semibold block">Total Heap</span>
               <span className="text-sm font-extrabold text-slate-700 dark:text-slate-300 mt-0.5 block font-mono">
                 {memory.totalMB}
               </span>
             </div>
             <div className="p-2.5 rounded-xl bg-white dark:bg-[#22252A] border border-slate-200/80 dark:border-[#363B44]">
-              <span className="text-[11px] text-slate-400 uppercase font-semibold block">Max Limit</span>
+              <span className="text-xs text-slate-400 uppercase font-semibold block">Max Limit</span>
               <span className="text-sm font-extrabold text-slate-500 dark:text-slate-400 mt-0.5 block font-mono">
                 {memory.limitMB}
               </span>
             </div>
           </div>
-          <p className="text-[11px] text-slate-500 dark:text-[#A5ACB7] italic">
+          <p className="text-xs text-slate-500 dark:text-[#A5ACB7] italic">
             {memory.isSupported
               ? 'Monitoring real-time Chromium / Android WebView V8 garbage collection heap.'
               : 'Performance memory API active in simulation / standard secure sandbox context.'}
@@ -194,7 +194,7 @@ export const DiagnosticsModal: React.FC<Props> = ({
                 style={{ width: `${Math.max(2, storage.percentOfQuota)}%` }}
               />
             </div>
-            <div className="flex justify-between text-[11px] text-slate-500 dark:text-[#A5ACB7]">
+            <div className="flex justify-between text-xs text-slate-500 dark:text-[#A5ACB7]">
               <span>{storage.quotaBytes ? `Using ${storage.percentOfQuota.toFixed(2)}% of browser storage` : 'Browser quota estimate unavailable'}</span>
               <span>{storage.quotaBytes ? `${formatBytes(Math.max(0, storage.quotaBytes - storage.totalBytes))} free` : ''}</span>
             </div>
@@ -205,7 +205,7 @@ export const DiagnosticsModal: React.FC<Props> = ({
             {storage.breakdown.map((item) => (
               <div key={item.key} className="py-1.5 flex items-center justify-between text-xs">
                 <span className="text-slate-700 dark:text-slate-300 font-medium">
-                  {item.name} <span className="text-[11px] text-slate-400 font-normal">({item.count} records)</span>
+                  {item.name} <span className="text-xs text-slate-400 font-normal">({item.count} records)</span>
                 </span>
                 <span className="font-mono text-slate-600 dark:text-[#A5ACB7] font-semibold">
                   {item.formatted}
@@ -286,7 +286,7 @@ export const DiagnosticsModal: React.FC<Props> = ({
             </div>
           </div>
 
-          <div className="text-[11px] text-slate-500 dark:text-[#A5ACB7] flex items-center gap-1 font-mono">
+          <div className="text-xs text-slate-500 dark:text-[#A5ACB7] flex items-center gap-1 font-mono">
             <Download className="w-3 h-3 text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)]" />
             <span>Exports are local downloads. Exporting does not remove records from this device.</span>
           </div>
@@ -294,7 +294,7 @@ export const DiagnosticsModal: React.FC<Props> = ({
           {/* Previous Archives Log */}
           {archiveHistory.length > 0 && (
             <div className="space-y-1.5 pt-1">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
+              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
                 Archive History
               </span>
               <div className="space-y-1 max-h-32 overflow-y-auto">
@@ -305,11 +305,11 @@ export const DiagnosticsModal: React.FC<Props> = ({
                   >
                     <div>
                       <span className="font-semibold text-slate-800 dark:text-white">{rec.fileName}</span>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-xs text-slate-400">
                         {rec.count} records • {rec.dateRange}
                       </p>
                     </div>
-                    <span className="text-[11px] text-slate-400 font-mono">
+                    <span className="text-xs text-slate-400 font-mono">
                       {new Date(rec.archivedAt).toLocaleDateString()}
                     </span>
                   </div>

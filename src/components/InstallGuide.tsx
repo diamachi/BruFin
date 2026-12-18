@@ -1,9 +1,10 @@
 /**
  * Guided install overlay shown in browser-tab demo mode, with iPhone/iPad Home Screen steps and generic browser instructions.
  */
-import React, { useEffect } from 'react';
+import React from 'react';
 import { createPortal } from 'react-dom';
 import { CheckCircle2, Download, Monitor, MoreVertical, Share, ShieldCheck, Smartphone, SquarePlus, X } from 'lucide-react';
+import { useModalDialog } from '../hooks/useModalDialog';
 
 interface Props {
   isOpen: boolean;
@@ -12,14 +13,7 @@ interface Props {
 }
 
 export const InstallGuide: React.FC<Props> = ({ isOpen, iosMode, onClose }) => {
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  const dialogRef = useModalDialog<HTMLDivElement>(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -49,10 +43,12 @@ export const InstallGuide: React.FC<Props> = ({ isOpen, iosMode, onClose }) => {
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="install-guide-title"
-        className="max-h-[calc(100vh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-[#E8E1DB] bg-white p-5 text-slate-800 shadow-2xl dark:border-[#4A505A] dark:bg-[#22252A] dark:text-[#F2F3F5] sm:p-6"
+        tabIndex={-1}
+        className="max-h-[calc(100vh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-[#E8E1DB] bg-[var(--brufin-surface)] p-5 text-slate-800 shadow-2xl dark:border-[#4A505A] dark:bg-[#22252A] dark:text-[#F2F3F5] sm:p-6 outline-none"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
@@ -60,7 +56,7 @@ export const InstallGuide: React.FC<Props> = ({ isOpen, iosMode, onClose }) => {
               {iosMode ? <Share className="h-5 w-5" /> : <Download className="h-5 w-5" />}
             </span>
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">
                 {iosMode ? 'iPhone & iPad · Safari' : 'Install app'}
               </p>
               <h2 id="install-guide-title" className="mt-0.5 text-lg font-black leading-tight tracking-tight text-slate-900 dark:text-[#F2F3F5]">
@@ -72,7 +68,7 @@ export const InstallGuide: React.FC<Props> = ({ isOpen, iosMode, onClose }) => {
             type="button"
             onClick={onClose}
             aria-label="Close install guide"
-            className="shrink-0 rounded-full p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-[#363C3A] dark:hover:text-white cursor-pointer"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-[#363C3A] dark:hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -95,13 +91,13 @@ export const InstallGuide: React.FC<Props> = ({ isOpen, iosMode, onClose }) => {
                 >
                   <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-[var(--brufin-accent-ink)] shadow-xs dark:bg-[#22252A]">
                     <Icon className="h-4 w-4" />
-                    <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--brufin-accent-bg)] text-[9px] font-black text-white">
+                    <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--brufin-accent-bg)] text-xs font-black text-white">
                       {index + 1}
                     </span>
                   </span>
                   <div className="min-w-0">
                     <p className="text-xs font-bold text-slate-800 dark:text-slate-100">{step.title}</p>
-                    <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">{step.body}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{step.body}</p>
                   </div>
                 </li>
               );
@@ -115,7 +111,7 @@ export const InstallGuide: React.FC<Props> = ({ isOpen, iosMode, onClose }) => {
               </span>
               <div>
                 <p className="font-bold text-slate-800 dark:text-slate-100">Chrome on Android</p>
-                <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                   Tap the browser menu → <strong>Install app</strong> or <strong>Add to Home screen</strong>.
                 </p>
               </div>
@@ -126,7 +122,7 @@ export const InstallGuide: React.FC<Props> = ({ isOpen, iosMode, onClose }) => {
               </span>
               <div>
                 <p className="font-bold text-slate-800 dark:text-slate-100">Chrome or Edge on desktop</p>
-                <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                <p className="mt-0.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                   Use the install icon in the address bar, or the browser menu → <strong>Install BruFin</strong>.
                 </p>
               </div>
@@ -134,7 +130,7 @@ export const InstallGuide: React.FC<Props> = ({ isOpen, iosMode, onClose }) => {
           </ul>
         )}
 
-        <div className="mt-4 flex items-start gap-2 rounded-2xl border border-[var(--brufin-accent-border)]/50 bg-[var(--brufin-accent-bg)]/10 p-3 text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+        <div className="mt-4 flex items-start gap-2 rounded-2xl border border-[var(--brufin-accent-border)]/50 bg-[var(--brufin-accent-bg)]/10 p-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brufin-accent-ink)]" />
           <span>
             {iosMode
@@ -146,7 +142,7 @@ export const InstallGuide: React.FC<Props> = ({ isOpen, iosMode, onClose }) => {
         <button
           type="button"
           onClick={onClose}
-          className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--brufin-accent-bg)] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[var(--brufin-accent-bg-hover)] cursor-pointer"
+          className="mt-4 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--brufin-accent-bg)] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[var(--brufin-accent-bg-hover)] cursor-pointer"
         >
           <CheckCircle2 className="h-4 w-4" />
           Continue browsing the demo

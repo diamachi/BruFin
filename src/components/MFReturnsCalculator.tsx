@@ -235,13 +235,13 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
               />
             </svg>
             <div className="absolute flex flex-col items-center text-center px-2 pointer-events-none">
-              <span className="text-[11px] text-slate-500 dark:text-[#A5ACB7] uppercase font-bold">
+              <span className="text-xs text-slate-500 dark:text-[#A5ACB7] uppercase font-bold">
                 Total Value
               </span>
               <span className="text-xs font-black text-[var(--brufin-accent-deep)] dark:text-[#F2F3F5]">
                 {formatINR(totalValue)}
               </span>
-              <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">
+              <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">
                 +{returnsPercent.toFixed(0)}% gain
               </span>
             </div>

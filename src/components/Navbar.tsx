@@ -94,13 +94,13 @@ export const Navbar: React.FC<Props> = ({
   return (
     <header className="sticky top-0 z-30 w-full bg-[#F7F6F3] dark:bg-[#17191C] border-b border-[#E8E1DB] dark:border-[#363B44] transition-colors duration-200 shadow-[0_1px_15px_-4px_rgba(89,23,27,0.08)] dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.5)]">
       <div
-        className="px-3 sm:px-4"
+        className="px-2 sm:px-4"
         style={{
           paddingTop: 'calc(var(--app-safe-top, 0px) + 0.625rem)',
           paddingBottom: '0.625rem',
         }}
       >
-        <div className="max-w-7xl mx-auto grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 sm:gap-2">
+        <div className="app-header-grid max-w-7xl mx-auto grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-0.5 sm:gap-2">
         {/* Brand (tablet/phone) / current section (desktop sidebar layout) */}
         <div className="relative flex min-w-0 items-center">
           {pageTitle && (
@@ -117,7 +117,7 @@ export const Navbar: React.FC<Props> = ({
               aria-label={diagnosticsExpanded ? 'Collapse diagnostics monitor' : 'Expand diagnostics monitor'}
               aria-expanded={diagnosticsExpanded}
               aria-controls="diagnostics-dropdown"
-              className="relative cursor-pointer active:scale-90 transition-transform focus:outline-none rounded-2xl"
+              className="relative -m-1.5 flex h-11 w-11 cursor-pointer items-center justify-center rounded-2xl transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 active:scale-90"
             >
               <BruFinLogo className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
             </button>
@@ -131,7 +131,7 @@ export const Navbar: React.FC<Props> = ({
                   type="button"
                   onClick={onOpenSettings}
                   aria-label={`Server sync status: ${syncLabel}. Open settings.`}
-                  className={`${syncState === 'local' ? 'hidden sm:inline-flex' : 'inline-flex'} items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold border border-[#E8E1DB] dark:border-[#363B44] hover:ring-2 hover:ring-[var(--brufin-accent-ink)]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 ${
+                  className={`${syncState === 'local' ? 'hidden sm:inline-flex' : 'inline-flex'} items-center px-1.5 py-0.5 rounded-full text-xs font-semibold border border-[#E8E1DB] dark:border-[#363B44] hover:ring-2 hover:ring-[var(--brufin-accent-ink)]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 ${
                   syncState === 'connected' ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300' :
                   syncState === 'offline' || syncState === 'conflict' ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300' :
                   'bg-[var(--brufin-accent-soft)] dark:bg-[var(--brufin-accent-active)]/15 text-[var(--brufin-accent-ink)]'
@@ -172,7 +172,7 @@ export const Navbar: React.FC<Props> = ({
               aria-haspopup="listbox"
               aria-expanded={isMonthMenuOpen}
               aria-controls="month-selector-listbox"
-              className="flex h-9 w-[120px] items-center gap-1.5 rounded-xl border border-[#E8E1DB] bg-white/95 px-2 text-left text-xs font-semibold text-slate-800 shadow-sm transition-colors hover:border-[#D8C8BC] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 dark:border-[#363B44] dark:bg-[#22252A] dark:text-[#F2F3F5] dark:hover:border-[#4A505A] dark:hover:bg-[#2B3037] sm:w-[152px] sm:gap-2 sm:px-2.5"
+              className="flex h-9 w-[100px] items-center gap-1.5 rounded-xl border border-[#E8E1DB] bg-white/95 px-1.5 text-left text-xs font-semibold text-slate-800 shadow-sm transition-colors hover:border-[#D8C8BC] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 dark:border-[#363B44] dark:bg-[#22252A] dark:text-[#F2F3F5] dark:hover:border-[#4A505A] dark:hover:bg-[#2B3037] min-[380px]:w-[112px] min-[380px]:h-10 min-[380px]:px-2 sm:h-11 sm:w-[152px] sm:gap-2 sm:px-2.5"
             >
               <Calendar className="h-3.5 w-3.5 shrink-0 text-[var(--brufin-accent-ink)]" />
               <span className="min-w-0 flex-1 truncate">{formatMonthYearShort(selectedMonth)}</span>
@@ -207,7 +207,7 @@ export const Navbar: React.FC<Props> = ({
               }`}
             >
               <div className="overflow-hidden rounded-2xl border border-[#E8E1DB] bg-[#F7F6F3]/95 p-1.5 shadow-xl shadow-slate-900/10 backdrop-blur-xl dark:border-[#363B44] dark:bg-[#202328]/95 dark:shadow-black/40">
-                <div className="px-2.5 pb-1.5 pt-2 text-[10px] font-bold tracking-[0.14em] text-slate-400 dark:text-slate-500">
+                <div className="px-2.5 pb-1.5 pt-2 text-xs font-bold tracking-[0.14em] text-slate-400 dark:text-slate-500">
                   FILTER BY MONTH
                 </div>
                 <div className="max-h-[min(60vh,20rem)] overflow-y-auto overscroll-contain scrollbar-none">
@@ -219,7 +219,7 @@ export const Navbar: React.FC<Props> = ({
                       onSelectMonth('All');
                       setIsMonthMenuOpen(false);
                     }}
-                    className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs transition-colors ${
+                    className={`flex min-h-11 w-full items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs transition-colors ${
                       selectedMonth === 'All'
                         ? 'bg-[var(--brufin-accent-selected)] font-bold text-[var(--brufin-accent-ink)] dark:bg-[var(--brufin-accent-active)]/20 dark:text-[var(--brufin-accent-ink)]'
                         : 'font-medium text-slate-700 hover:bg-white/80 dark:text-slate-200 dark:hover:bg-[#2B3037]'
@@ -231,7 +231,7 @@ export const Navbar: React.FC<Props> = ({
 
                   {Object.entries(monthsByYear).map(([year, months]) => (
                     <div key={year} role="group" aria-label={year}>
-                      <div className="px-2.5 pb-1 pt-3 text-[10px] font-bold tracking-wider text-slate-400 dark:text-slate-500">
+                      <div className="px-2.5 pb-1 pt-3 text-xs font-bold tracking-wider text-slate-400 dark:text-slate-500">
                         {year}
                       </div>
                       {months.map((month) => (
@@ -244,7 +244,7 @@ export const Navbar: React.FC<Props> = ({
                             onSelectMonth(month);
                             setIsMonthMenuOpen(false);
                           }}
-                          className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs transition-colors ${
+                          className={`flex min-h-11 w-full items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs transition-colors ${
                             selectedMonth === month
                               ? 'bg-[var(--brufin-accent-selected)] font-bold text-[var(--brufin-accent-ink)] dark:bg-[var(--brufin-accent-active)]/20 dark:text-[var(--brufin-accent-ink)]'
                               : 'font-medium text-slate-700 hover:bg-white/80 dark:text-slate-200 dark:hover:bg-[#2B3037]'
@@ -263,13 +263,15 @@ export const Navbar: React.FC<Props> = ({
         </div>
 
         {/* Right Controls: Page Guide, Light/Dark Toggle & Settings */}
-        <div className="flex items-center justify-self-end gap-1 sm:gap-1.5 shrink-0">
+        <div className="flex items-center justify-self-end gap-0.5 sm:gap-1.5 shrink-0">
           {/* Page Help / Guide Button */}
           {onOpenHelp && (
             <button
+              type="button"
               onClick={onOpenHelp}
               title="Page Guide & Tips"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 dark:bg-[#22252A] text-slate-600 dark:text-[var(--brufin-accent-ink)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5] border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] transition-all active:scale-95 shadow-sm shrink-0 cursor-pointer"
+              aria-label="Open page guide"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 min-[380px]:h-10 min-[380px]:w-10 sm:h-11 sm:w-11 dark:bg-[#22252A] text-slate-600 dark:text-[var(--brufin-accent-ink)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5] border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] transition-all active:scale-95 shadow-sm shrink-0 cursor-pointer"
             >
               <HelpCircle className="h-4 w-4" />
             </button>
@@ -277,9 +279,11 @@ export const Navbar: React.FC<Props> = ({
 
           {/* Theme Switcher Button */}
           <button
+            type="button"
             onClick={onToggleTheme}
             title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 dark:bg-[#22252A] text-slate-600 dark:text-[var(--brufin-accent-ink)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5] border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] transition-all active:scale-95 shadow-sm shrink-0 cursor-pointer"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 min-[380px]:h-10 min-[380px]:w-10 sm:h-11 sm:w-11 dark:bg-[#22252A] text-slate-600 dark:text-[var(--brufin-accent-ink)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5] border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] transition-all active:scale-95 shadow-sm shrink-0 cursor-pointer"
           >
             {theme === 'dark' ? (
               <Sun className="h-4 w-4 text-[var(--brufin-accent-ink)] hover:rotate-45 transition-transform duration-300" />
@@ -290,10 +294,12 @@ export const Navbar: React.FC<Props> = ({
 
           {/* Settings / Data Hub */}
           <button
+            type="button"
             onClick={onOpenSettings}
             data-tour="settings"
             title="Settings & Backup"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 dark:bg-[#22252A] text-slate-600 dark:text-[var(--brufin-accent-ink)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5] border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] transition-all active:scale-95 shadow-sm shrink-0 cursor-pointer"
+            aria-label="Open settings"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 min-[380px]:h-10 min-[380px]:w-10 sm:h-11 sm:w-11 dark:bg-[#22252A] text-slate-600 dark:text-[var(--brufin-accent-ink)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5] border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] transition-all active:scale-95 shadow-sm shrink-0 cursor-pointer"
           >
             <Settings className="h-4 w-4" />
           </button>

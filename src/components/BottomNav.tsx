@@ -48,7 +48,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
               <button
                 onClick={() => setMoreOpen(false)}
                 aria-label="Close menu"
-                className="p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-slate-500 hover:text-slate-800 dark:hover:text-white cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -58,7 +58,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
                 <button
                   key={id}
                   onClick={() => handleSelect(id)}
-                  className={`flex items-center gap-2.5 rounded-2xl border p-3 text-left text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`flex min-h-11 items-center gap-2.5 rounded-2xl border p-3 text-left text-xs font-semibold transition-colors cursor-pointer ${
                     activeTab === id
                       ? 'bg-[var(--brufin-accent-selected)] text-[var(--brufin-accent-ink)] border-[var(--brufin-accent-border)] dark:bg-[var(--brufin-accent-active)]/20'
                       : 'bg-white text-slate-700 border-[#E8E1DB] hover:border-[var(--brufin-accent-border)]/50 dark:bg-[#1B1E22] dark:text-slate-200 dark:border-[#363B44]'
@@ -84,36 +84,42 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
           <div className="flex items-center justify-around pr-7">
             {/* 1. Dashboard */}
             <button
+              type="button"
+              aria-current={activeTab === 'dashboard' ? 'page' : undefined}
               onClick={() => onTabChange('dashboard')}
-              className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all duration-200 cursor-pointer ${
+              className={`flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl py-1 transition-all duration-200 cursor-pointer ${
                 activeTab === 'dashboard'
                   ? 'text-[var(--brufin-accent-ink)] font-bold'
-                  : 'text-slate-500/70 dark:text-[#A5ACB7] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5]'
+                  : 'text-slate-500 dark:text-[#A5ACB7] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5]'
               }`}
             >
               <LayoutDashboard className={`w-5 h-5 transition-transform ${activeTab === 'dashboard' ? 'scale-110' : ''}`} />
-              <span className="text-[11px] mt-1 font-semibold">Dashboard</span>
+              <span className="text-xs mt-1 font-semibold">Dashboard</span>
             </button>
 
             {/* 2. Expenses */}
             <button
+              type="button"
+              aria-current={activeTab === 'expenses' ? 'page' : undefined}
               onClick={() => onTabChange('expenses')}
-              className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all duration-200 cursor-pointer ${
+              className={`flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl py-1 transition-all duration-200 cursor-pointer ${
                 isExpensesActive
                   ? 'text-[var(--brufin-accent-ink)] font-bold'
-                  : 'text-slate-500/70 dark:text-[#A5ACB7] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5]'
+                  : 'text-slate-500 dark:text-[#A5ACB7] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5]'
               }`}
             >
               <ReceiptText className={`w-5 h-5 transition-transform ${isExpensesActive ? 'scale-110' : ''}`} />
-              <span className="text-[11px] mt-1 font-semibold">Expenses</span>
+              <span className="text-xs mt-1 font-semibold">Expenses</span>
             </button>
           </div>
 
           {/* Absolute Center FAB */}
           <div className="absolute left-1/2 -translate-x-1/2 -top-5 z-20 pointer-events-auto">
             <button
+              type="button"
               onClick={onOpenQuickAdd}
               data-tour="quick-add"
+              aria-label="Add transaction"
               className="w-14 h-14 rounded-full bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white shadow-xl shadow-[var(--brufin-accent-bg)]/35 hover:scale-105 active:scale-95 transition-all flex items-center justify-center border-4 border-white dark:border-[#202322] cursor-pointer"
               title="Add Expense or Income"
             >
@@ -125,15 +131,17 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
           <div className="flex items-center justify-around pl-7">
             {/* 3. Cards */}
             <button
+              type="button"
+              aria-current={activeTab === 'cards' ? 'page' : undefined}
               onClick={() => onTabChange('cards')}
-              className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all duration-200 cursor-pointer ${
+              className={`flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl py-1 transition-all duration-200 cursor-pointer ${
                 activeTab === 'cards'
                   ? 'text-[var(--brufin-accent-ink)] font-bold'
-                  : 'text-slate-500/70 dark:text-[#A5ACB7] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5]'
+                  : 'text-slate-500 dark:text-[#A5ACB7] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5]'
               }`}
             >
               <CreditCard className={`w-5 h-5 transition-transform ${activeTab === 'cards' ? 'scale-110' : ''}`} />
-              <span className="text-[11px] mt-1 font-semibold">Cards</span>
+              <span className="text-xs mt-1 font-semibold">Cards</span>
             </button>
 
             {/* 4. More */}
@@ -142,14 +150,14 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
               data-tour="mobile-more"
               aria-label="More options"
               aria-expanded={moreOpen}
-              className={`flex flex-col items-center justify-center py-1 rounded-xl transition-all duration-200 cursor-pointer ${
+              className={`flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl py-1 transition-all duration-200 cursor-pointer ${
                 isMoreActive
                   ? 'text-[var(--brufin-accent-ink)] font-bold'
-                  : 'text-slate-500/70 dark:text-[#A5ACB7] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5]'
+                  : 'text-slate-500 dark:text-[#A5ACB7] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5]'
               }`}
             >
               <MoreHorizontal className={`w-5 h-5 transition-transform ${isMoreActive ? 'scale-110' : ''}`} />
-              <span className="text-[11px] mt-1 font-semibold">More</span>
+              <span className="text-xs mt-1 font-semibold">More</span>
             </button>
           </div>
         </nav>

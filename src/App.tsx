@@ -730,7 +730,7 @@ export const App: React.FC = () => {
             {browserDemoOnly ? (
               <button
                 onClick={() => setIsInstallGuideOpen(true)}
-                className="px-2.5 py-1 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white font-bold text-[11px] shadow-sm shrink-0 transition-transform active:scale-95 flex items-center gap-1 cursor-pointer"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl bg-[var(--brufin-accent-bg)] px-3 py-1 text-xs font-bold text-white shadow-sm transition-transform hover:bg-[var(--brufin-accent-bg-hover)] active:scale-95 cursor-pointer"
               >
                 <Smartphone className="h-3 w-3" />
                 <span className="sm:hidden">Install</span>
@@ -739,7 +739,7 @@ export const App: React.FC = () => {
             ) : (
               <button
                 onClick={handleClearDemoAndStartFresh}
-                className="px-2.5 py-1 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white font-bold text-[11px] shadow-sm shrink-0 transition-transform active:scale-95 flex items-center gap-1 cursor-pointer"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl bg-[var(--brufin-accent-bg)] px-3 py-1 text-xs font-bold text-white shadow-sm transition-transform hover:bg-[var(--brufin-accent-bg-hover)] active:scale-95 cursor-pointer"
               >
                 <span className="sm:hidden">Start fresh</span>
                 <span className="hidden sm:inline">Clear &amp; Start Fresh</span>

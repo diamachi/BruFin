@@ -34,6 +34,7 @@ import type { TransactionCategoryType } from '../utils/categories';
 import { CategoryIcon } from './CategoryIcon';
 import { ServerSyncPanel } from './ServerSyncPanel';
 import type { ServerSyncStatus } from '../utils/serverSync';
+import { useModalDialog } from '../hooks/useModalDialog';
 
 interface Props {
   isOpen: boolean;
@@ -134,15 +135,21 @@ export const SettingsModal: React.FC<Props> = ({
   const contentRef = useRef<HTMLDivElement>(null);
   const pendingScrollRef = useRef<string | null>(null);
   const [undoScale, setUndoScale] = useState<number | null>(null);
+  const dialogRef = useModalDialog<HTMLDivElement>(isOpen, onClose);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const currentIndex = SECTION_TABS.findIndex((tab) => tab.id === activeSection);
+    const nextIndex = event.key === 'Home'
+      ? 0
+      : event.key === 'End'
+        ? SECTION_TABS.length - 1
+        : (currentIndex + (event.key === 'ArrowRight' ? 1 : -1) + SECTION_TABS.length) % SECTION_TABS.length;
+    const nextTab = SECTION_TABS[nextIndex];
+    goToSection(nextTab.id);
+    requestAnimationFrame(() => document.getElementById(`settings-tab-${nextTab.id}`)?.focus());
+  };
 
   // Drop transient UI state when the modal closes so Undo never points at a stale size later.
   useEffect(() => {
@@ -331,33 +338,44 @@ export const SettingsModal: React.FC<Props> = ({
   return createPortal(
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 p-4 flex items-center justify-center animate-fadeIn" onClick={onClose}>
       <div
-        className="w-full max-w-lg max-h-[88vh] my-auto bg-[#F7F6F3] dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] rounded-3xl shadow-2xl flex flex-col overflow-hidden text-slate-800 dark:text-[#F2F3F5]"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-dialog-title"
+        tabIndex={-1}
+        className="w-full max-w-lg max-h-[88vh] my-auto bg-[#F7F6F3] dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] rounded-3xl shadow-2xl flex flex-col overflow-hidden text-slate-800 dark:text-[#F2F3F5] outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="px-5 py-4 border-b border-[#E8E1DB] dark:border-[#363B44] flex items-center justify-between bg-[#F7F6F3] dark:bg-[#22252A]">
           <div className="flex items-center space-x-2">
             <Database className="w-5 h-5 text-[var(--brufin-accent-ink)]" />
-            <h2 className="text-base font-bold text-slate-900 dark:text-[#F2F3F5] tracking-tight">Settings & Preferences</h2>
+            <h2 id="settings-dialog-title" className="text-base font-bold text-slate-900 dark:text-[#F2F3F5] tracking-tight">Settings & Preferences</h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-[#363C3A] text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors cursor-pointer"
+            aria-label="Close settings"
+            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-[#363C3A] text-slate-500 hover:text-slate-800 dark:hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Section Tabs */}
-        <div className="px-5 pt-3 border-b border-[#E8E1DB] dark:border-[#363B44]" role="tablist" aria-label="Settings sections">
-          <div className="flex gap-1 overflow-x-auto pb-2 scrollbar-none">
+        <div className="px-5 pt-3 border-b border-[#E8E1DB] dark:border-[#363B44]" role="tablist" aria-label="Settings sections" onKeyDown={handleTabKeyDown}>
+          <div className="grid grid-cols-2 gap-1.5 pb-3 sm:flex sm:gap-1 sm:pb-2 sm:overflow-x-auto scrollbar-none">
             {SECTION_TABS.map((tab) => (
               <button
                 key={tab.id}
+                id={`settings-tab-${tab.id}`}
+                type="button"
                 role="tab"
                 aria-selected={activeSection === tab.id}
+                aria-controls={`settings-panel-${tab.id}`}
+                tabIndex={activeSection === tab.id ? 0 : -1}
                 onClick={() => goToSection(tab.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                className={`inline-flex min-h-11 items-center justify-center rounded-xl px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer sm:min-h-9 sm:py-1.5 ${
                   activeSection === tab.id
                     ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
                     : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[#363B44]'
@@ -370,7 +388,14 @@ export const SettingsModal: React.FC<Props> = ({
         </div>
 
         {/* Content */}
-        <div ref={contentRef} className="flex-1 overflow-y-auto p-5 space-y-6">
+        <div
+          ref={contentRef}
+          id={`settings-panel-${activeSection}`}
+          role="tabpanel"
+          aria-labelledby={`settings-tab-${activeSection}`}
+          tabIndex={-1}
+          className="flex-1 overflow-y-auto p-5 space-y-6 outline-none"
+        >
           {activeSection === 'general' && (
             <>
               {/* Customization shortcuts */}
@@ -393,7 +418,7 @@ export const SettingsModal: React.FC<Props> = ({
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">Categories</span>
-                      <span className="block text-[11px] text-slate-500 dark:text-slate-400">
+                      <span className="block text-xs text-slate-500 dark:text-slate-400">
                         {expenseCategories.length} expense · {incomeCategories.length} income · add your own
                       </span>
                     </span>
@@ -409,7 +434,7 @@ export const SettingsModal: React.FC<Props> = ({
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">Payment methods</span>
-                      <span className="block text-[11px] text-slate-500 dark:text-slate-400">
+                      <span className="block text-xs text-slate-500 dark:text-slate-400">
                         {paymentMethods.length} available · UPI, cards, cash, or your own channel
                       </span>
                     </span>
@@ -425,7 +450,7 @@ export const SettingsModal: React.FC<Props> = ({
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-xs font-bold text-slate-800 dark:text-slate-200">Recurring bills</span>
-                      <span className="block text-[11px] text-slate-500 dark:text-slate-400">
+                      <span className="block text-xs text-slate-500 dark:text-slate-400">
                         {recurringPayments.length === 0
                           ? 'Track subscriptions and fixed monthly bills'
                           : `${recurringPayments.length} ${recurringPayments.length === 1 ? 'bill' : 'bills'} tracked · add another`}
@@ -454,7 +479,7 @@ export const SettingsModal: React.FC<Props> = ({
                     <button
                       type="button"
                       onClick={onStartTour}
-                      className="shrink-0 rounded-xl bg-[var(--brufin-accent-bg)] px-3 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[var(--brufin-accent-bg-hover)] cursor-pointer"
+                      className="inline-flex min-h-11 shrink-0 items-center rounded-xl bg-[var(--brufin-accent-bg)] px-4 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[var(--brufin-accent-bg-hover)] cursor-pointer"
                     >
                       Replay
                     </button>
@@ -463,7 +488,7 @@ export const SettingsModal: React.FC<Props> = ({
                     <div className="flex items-center justify-between gap-3 border-t border-[#E8E1DB]/70 pt-3 dark:border-[#363B44]">
                       <div className="space-y-0.5">
                         <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">Show on next launch</p>
-                        <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                        <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                           {showTourOnNextLaunch
                             ? 'The tour will start again when BruFin opens.'
                             : 'Turn on to start the tour again on the next launch.'}
@@ -475,7 +500,7 @@ export const SettingsModal: React.FC<Props> = ({
                         aria-checked={showTourOnNextLaunch}
                         aria-label="Show guided tour on next launch"
                         onClick={() => onToggleShowTourOnNextLaunch(!showTourOnNextLaunch)}
-                        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                        className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none after:absolute after:-inset-x-2 after:-inset-y-2.5 after:content-[''] ${
                           showTourOnNextLaunch ? 'bg-[var(--brufin-accent-bg)]' : 'bg-slate-300 dark:bg-slate-700'
                         }`}
                       >
@@ -504,7 +529,7 @@ export const SettingsModal: React.FC<Props> = ({
                       type="button"
                       aria-pressed={colorPalette === palette}
                       onClick={() => onColorPaletteChange(palette)}
-                      className={`rounded-lg py-2 text-xs font-semibold transition-colors ${colorPalette === palette ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[#363B44]'}`}
+                      className={`inline-flex min-h-11 items-center justify-center rounded-lg py-2 text-xs font-semibold transition-colors ${colorPalette === palette ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[#363B44]'}`}
                     >
                       {palette === 'standard' ? 'BruFin' : 'Monochrome'}
                     </button>
@@ -548,8 +573,8 @@ export const SettingsModal: React.FC<Props> = ({
                         }`}
                       >
                         <span aria-hidden="true" className="font-black leading-none" style={{ fontSize: `${11 + index * 2}px` }}>A</span>
-                        <span className="w-full truncate text-[9px] font-bold uppercase tracking-wide">{preset.name}</span>
-                        <span className="text-[9px] opacity-75">{preset.label}</span>
+                        <span className="w-full truncate text-xs font-bold uppercase tracking-wide">{preset.name}</span>
+                        <span className="text-xs opacity-75">{preset.label}</span>
                       </button>
                     );
                   })}
@@ -558,7 +583,7 @@ export const SettingsModal: React.FC<Props> = ({
                 {/* Preview and recovery actions */}
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white dark:bg-[#1B1E22] border border-dashed border-[#E8E1DB] dark:border-[#363B44] p-3">
                   <div className="min-w-0">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Preview</p>
+                    <p className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Preview</p>
                     <p className="mt-0.5 truncate text-xs font-semibold text-slate-700 dark:text-slate-200">
                       ₹17,153 free to spend · 29 days left
                     </p>
@@ -568,7 +593,7 @@ export const SettingsModal: React.FC<Props> = ({
                       <button
                         type="button"
                         onClick={() => { onUpdateAppScale?.(undoScale); setUndoScale(null); }}
-                        className="rounded-lg px-2 py-1 text-[11px] font-bold text-[var(--brufin-accent-ink)] transition-colors hover:bg-[var(--brufin-accent-bg)]/10 cursor-pointer"
+                        className="inline-flex min-h-11 items-center rounded-lg px-3 py-1 text-xs font-bold text-[var(--brufin-accent-ink)] transition-colors hover:bg-[var(--brufin-accent-bg)]/10 cursor-pointer"
                       >
                         Undo
                       </button>
@@ -577,7 +602,7 @@ export const SettingsModal: React.FC<Props> = ({
                       type="button"
                       onClick={resetScale}
                       disabled={Math.abs(appScale - 1.0) < 0.02}
-                      className="rounded-lg border border-[#E8E1DB] px-2 py-1 text-[11px] font-semibold text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#363B44] dark:text-slate-300 dark:hover:bg-[#363B44] cursor-pointer"
+                      className="inline-flex min-h-11 items-center rounded-lg border border-[#E8E1DB] px-3 py-1 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#363B44] dark:text-slate-300 dark:hover:bg-[#363B44] cursor-pointer"
                     >
                       Reset 100%
                     </button>
@@ -602,7 +627,7 @@ export const SettingsModal: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => onToggleBalancePrompts(!balancePromptsEnabled)}
-                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                    className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none after:absolute after:-inset-x-2 after:-inset-y-2.5 after:content-[''] ${
                       balancePromptsEnabled ? 'bg-[var(--brufin-accent-bg)]' : 'bg-slate-300 dark:bg-slate-700'
                     }`}
                     title="Toggle monthly balance check-in prompts"
@@ -634,7 +659,7 @@ export const SettingsModal: React.FC<Props> = ({
                     <button
                       type="button"
                       onClick={() => onToggleDiagnostics(!diagnosticsEnabled)}
-                      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
+                      className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none after:absolute after:-inset-x-2 after:-inset-y-2.5 after:content-[''] ${
                         diagnosticsEnabled ? 'bg-[var(--brufin-accent-bg)]' : 'bg-slate-300 dark:bg-slate-700'
                       }`}
                       title="Toggle the storage and RAM diagnostics monitor"
@@ -707,7 +732,7 @@ export const SettingsModal: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => void onUpdateCategories(categoryType, defaultCategoryNames)}
-                    className="text-[11px] text-slate-500 dark:text-slate-400 hover:text-[var(--brufin-accent-ink)] flex items-center gap-1"
+                    className="text-xs text-slate-500 dark:text-slate-400 hover:text-[var(--brufin-accent-ink)] flex items-center gap-1"
                   >
                     <RotateCcw className="w-3 h-3" /> Restore defaults
                   </button>
@@ -723,7 +748,7 @@ export const SettingsModal: React.FC<Props> = ({
                       key={type}
                       type="button"
                       onClick={() => { setCategoryType(type); setCategoryError(''); }}
-                      className={`rounded-lg py-1.5 text-xs font-semibold transition-colors ${categoryType === type ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[#363B44]'}`}
+                      className={`inline-flex min-h-11 items-center justify-center rounded-lg py-1.5 text-xs font-semibold transition-colors ${categoryType === type ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[#363B44]'}`}
                     >
                       {type} categories
                     </button>
@@ -766,7 +791,7 @@ export const SettingsModal: React.FC<Props> = ({
                     </div>
                   ))}
                 </div>
-                <p className="text-[11px] text-slate-400 dark:text-slate-500">{categoryNames.length} of 40 categories</p>
+                <p className="text-xs text-slate-400 dark:text-slate-500">{categoryNames.length} of 40 categories</p>
               </div>
             </>
           )}
@@ -786,7 +811,7 @@ export const SettingsModal: React.FC<Props> = ({
                   </div>
                   <button
                     onClick={() => setShowAddPaymentMethod(!showAddPaymentMethod)}
-                    className={`inline-flex shrink-0 items-center gap-1 rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer ${
+                    className={`inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                       showAddPaymentMethod
                         ? 'border border-[#E8E1DB] bg-white text-slate-600 hover:bg-slate-50 dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-slate-300 dark:hover:bg-[#363C3A]'
                         : 'bg-[var(--brufin-accent-bg)] text-white shadow-sm hover:bg-[var(--brufin-accent-bg-hover)]'
@@ -801,7 +826,7 @@ export const SettingsModal: React.FC<Props> = ({
                 {showAddPaymentMethod && (
                   <form onSubmit={handleAddPaymentMethod} className="p-3.5 rounded-xl bg-[#F7F6F3] dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 animate-fadeIn">
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                      <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
                         Method Name <span className="text-rose-500">*</span>
                       </label>
                       <input
@@ -815,7 +840,7 @@ export const SettingsModal: React.FC<Props> = ({
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                         Icon Type
                       </label>
                       <div className="grid grid-cols-3 gap-1.5">
@@ -852,7 +877,7 @@ export const SettingsModal: React.FC<Props> = ({
                 {/* List of active payment methods */}
                 <div className="space-y-1.5 pt-1">
                   {paymentMethods.length === 0 && (
-                    <p className="rounded-xl border border-dashed border-[#E8E1DB] p-3 text-center text-[11px] text-slate-500 dark:border-[#363B44] dark:text-slate-400">
+                    <p className="rounded-xl border border-dashed border-[#E8E1DB] p-3 text-center text-xs text-slate-500 dark:border-[#363B44] dark:text-slate-400">
                       No payment methods yet. Use <strong>Add method</strong> above to create your first one.
                     </p>
                   )}
@@ -869,7 +894,7 @@ export const SettingsModal: React.FC<Props> = ({
                           <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block">
                             {pm.name}
                           </span>
-                          <span className="text-[11px] text-slate-400 capitalize">
+                          <span className="text-xs text-slate-400 capitalize">
                             {pm.type || 'Custom'}
                           </span>
                         </div>
@@ -909,7 +934,7 @@ export const SettingsModal: React.FC<Props> = ({
                   </div>
                   <button
                     onClick={() => setShowAddRecurring(!showAddRecurring)}
-                    className={`inline-flex shrink-0 items-center gap-1 rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer ${
+                    className={`inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                       showAddRecurring
                         ? 'border border-[#E8E1DB] bg-white text-slate-600 hover:bg-slate-50 dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-slate-300 dark:hover:bg-[#363C3A]'
                         : 'bg-[var(--brufin-accent-bg)] text-white shadow-sm hover:bg-[var(--brufin-accent-bg-hover)]'
@@ -947,7 +972,7 @@ export const SettingsModal: React.FC<Props> = ({
                     />
                     <button
                       type="submit"
-                      className="w-full py-1.5 rounded-lg bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+                      className="min-h-11 w-full py-2 rounded-lg bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
                     >
                       Add Recurring Payment
                     </button>
@@ -956,7 +981,7 @@ export const SettingsModal: React.FC<Props> = ({
 
                 <div className="divide-y divide-slate-200/80 dark:divide-[#363B44]">
                   {recurringPayments.length === 0 && (
-                    <p className="rounded-xl border border-dashed border-[#E8E1DB] p-3 text-center text-[11px] text-slate-500 dark:border-[#363B44] dark:text-slate-400">
+                    <p className="rounded-xl border border-dashed border-[#E8E1DB] p-3 text-center text-xs text-slate-500 dark:border-[#363B44] dark:text-slate-400">
                       No recurring bills yet. Use <strong>Add bill</strong> above to track a subscription or fixed payment.
                     </p>
                   )}
@@ -964,7 +989,7 @@ export const SettingsModal: React.FC<Props> = ({
                     <div key={r.id} className="py-2 flex items-center justify-between text-xs">
                       <div>
                         <span className="font-semibold text-slate-800 dark:text-slate-200">{r.name}</span>
-                        <span className="text-[11px] text-slate-500 block">{r.validTill}</span>
+                        <span className="text-xs text-slate-500 block">{r.validTill}</span>
                       </div>
                       <div className="flex items-center space-x-2">
                         <span className="font-bold text-slate-900 dark:text-white">{formatINR(r.amount)}</span>
@@ -1001,7 +1026,7 @@ export const SettingsModal: React.FC<Props> = ({
                       Sample preview vs personal database
                     </p>
                   </div>
-                  <span className={`mt-0.5 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-bold leading-none ${
+                  <span className={`mt-0.5 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-bold leading-none ${
                     isDemoMode
                       ? 'bg-amber-50 dark:bg-[var(--brufin-accent-active)]/15 text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-warm-ink)] border-[var(--brufin-warm-border)] dark:border-[var(--brufin-accent-border)]/30'
                       : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/40'
@@ -1021,7 +1046,7 @@ export const SettingsModal: React.FC<Props> = ({
                           onClose();
                         }
                       }}
-                      className="flex-1 py-2.5 px-3 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--brufin-accent-bg)] px-3 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[var(--brufin-accent-bg-hover)] cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>Clear Demo & Start Fresh</span>
@@ -1088,7 +1113,7 @@ export const SettingsModal: React.FC<Props> = ({
                   <span>View or Restore Historical JSON / CSV</span>
                   <input type="file" accept=".json,.csv,application/json,text/csv" onChange={handleHistoricalFileChange} className="hidden" />
                 </label>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">Supports BruFin archive exports, BruFin CSV exports, and JSON files containing a transactions array.</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Supports BruFin archive exports, BruFin CSV exports, and JSON files containing a transactions array.</p>
               </div>
 
               {/* Delete Data */}

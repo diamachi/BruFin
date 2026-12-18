@@ -154,7 +154,7 @@ export const PageHelpModal: React.FC<Props> = ({ tab, isOpen, onClose }) => {
                 <h3 className="text-base font-extrabold text-slate-900 dark:text-[#F2F3F5] tracking-tight">
                   {info.title}
                 </h3>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] border border-[var(--brufin-accent-border)]/30">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] border border-[var(--brufin-accent-border)]/30">
                   Help & Guide
                 </span>
               </div>
@@ -196,7 +196,7 @@ export const PageHelpModal: React.FC<Props> = ({ tab, isOpen, onClose }) => {
           <ol className="space-y-2 bg-white/70 dark:bg-[#1B1E22] p-3 rounded-2xl border border-[#E8E1DB] dark:border-[#363B44] text-xs text-slate-700 dark:text-[#F2F3F5]">
             {info.howToUse.map((step, idx) => (
               <li key={idx} className="flex items-start space-x-2.5">
-                <span className="w-4 h-4 rounded-full bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">
+                <span className="w-4 h-4 rounded-full bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
                   {idx + 1}
                 </span>
                 <span className="leading-relaxed">{step}</span>

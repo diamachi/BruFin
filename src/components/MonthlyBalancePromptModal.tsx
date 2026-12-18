@@ -146,7 +146,7 @@ export const MonthlyBalancePromptModal: React.FC<Props> = ({
                 Starting Balance (1st of month)
               </label>
               {mode === 'start_of_month' && (
-                <span className="text-[11px] font-bold text-[var(--brufin-accent-ink)]">
+                <span className="text-xs font-bold text-[var(--brufin-accent-ink)]">
                   ★ Current Check-in
                 </span>
               )}
@@ -164,7 +164,7 @@ export const MonthlyBalancePromptModal: React.FC<Props> = ({
                 className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl pl-8 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-bold focus:outline-none focus:ring-1 focus:ring-[var(--brufin-accent-ink)]"
               />
             </div>
-            <p className="text-[11px] text-slate-400 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               Sum of all bank account balances & wallet cash on day 1.
             </p>
           </div>
@@ -176,7 +176,7 @@ export const MonthlyBalancePromptModal: React.FC<Props> = ({
                 Ending Balance (End of month)
               </label>
               {mode === 'end_of_month' && (
-                <span className="text-[11px] font-bold text-[var(--brufin-accent-ink)]">
+                <span className="text-xs font-bold text-[var(--brufin-accent-ink)]">
                   ★ Current Check-in
                 </span>
               )}
@@ -194,7 +194,7 @@ export const MonthlyBalancePromptModal: React.FC<Props> = ({
                 className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl pl-8 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-bold focus:outline-none focus:ring-1 focus:ring-[var(--brufin-accent-ink)]"
               />
             </div>
-            <p className="text-[11px] text-slate-400 mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               Current or final liquid balance at the close of the month.
             </p>
           </div>
@@ -229,7 +229,7 @@ export const MonthlyBalancePromptModal: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={handleTurnOffFeature}
-                className="text-[11px] text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 underline cursor-pointer"
+                className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 underline cursor-pointer"
               >
                 Disable prompts
               </button>

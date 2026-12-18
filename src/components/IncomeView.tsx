@@ -120,14 +120,14 @@ export const IncomeView: React.FC<Props> = ({
               <span>Back to Dashboard</span>
             </button>
           </div>
-          <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[var(--brufin-positive-soft)] dark:bg-[var(--brufin-accent-active)]/15 text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)] border border-[var(--brufin-positive-border)] dark:border-[var(--brufin-accent-border)]/30">
+          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brufin-positive-soft)] dark:bg-[var(--brufin-accent-active)]/15 text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)] border border-[var(--brufin-positive-border)] dark:border-[var(--brufin-accent-border)]/30">
             {selectedMonth === 'All' ? 'All Time' : selectedMonth}
           </span>
         </div>
 
         <div className="flex items-center justify-between pt-1">
           <div>
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
               Total Inflows Received
             </span>
             <span className="text-2xl sm:text-3xl font-black text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)] tracking-tight">
@@ -186,7 +186,7 @@ export const IncomeView: React.FC<Props> = ({
           <div className="p-3.5 rounded-2xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-sm animate-fadeIn">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <div>
-                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
                   Income Category
                 </label>
                 <select
@@ -202,7 +202,7 @@ export const IncomeView: React.FC<Props> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
                   Received Via
                 </label>
                 <select
@@ -282,7 +282,7 @@ export const IncomeView: React.FC<Props> = ({
                             <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
                               {t.description || t.category}
                             </h4>
-                            <div className="flex items-center gap-1.5 mt-0.5 text-[11px] text-slate-500 dark:text-slate-400 flex-wrap">
+                            <div className="flex items-center gap-1.5 mt-0.5 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
                               <span className="font-medium text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]">{t.category}</span>
                               <span>•</span>
                               <span className="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-[#1B1E22] text-slate-700 dark:text-slate-300">

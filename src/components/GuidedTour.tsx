@@ -292,7 +292,7 @@ export const GuidedTour: React.FC<Props> = ({ isOpen, isDemoMode = false, onClos
               <Icon className="h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400 dark:text-slate-500">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400 dark:text-slate-500">
                 Guided tour · {stepIndex + 1} of {STEPS.length}
               </p>
               <h2 id="guided-tour-title" className="mt-0.5 text-sm font-black tracking-tight text-slate-900 dark:text-[#F2F3F5]">
@@ -340,7 +340,7 @@ export const GuidedTour: React.FC<Props> = ({ isOpen, isDemoMode = false, onClos
             type="button"
             onClick={() => onClose()}
             title="Skip tour (Esc)"
-            className="rounded-lg px-2 py-1 text-[10px] font-semibold text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-500 dark:hover:bg-[#363C3A] dark:hover:text-slate-200"
+            className="rounded-lg px-2 py-1 text-xs font-semibold text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-500 dark:hover:bg-[#363C3A] dark:hover:text-slate-200"
           >
             Skip tour
           </button>
