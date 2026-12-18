@@ -122,8 +122,8 @@
   --color-white: #F3EAE1;
   --color-slate-200: #DCD2C8;
   --color-slate-300: #C9BEB4;
-  --color-slate-400: #B0A59B;
-  --color-slate-500: #A0958B;
+  --color-slate-400: #B8B0A8;
+  --color-slate-500: #A9A097;
   --color-emerald-300: #8FCDB2;
   --color-emerald-400: #82C4A9;
   --color-emerald-500: #72B094;
@@ -138,29 +138,29 @@
   --color-rose-400: #E09B9B;
   --color-rose-500: #D58484;
   --color-rose-600: #E09B9B;
-  --brufin-canvas: #191512;
-  --brufin-surface: #241E19;
-  --brufin-surface-alt: #1E1915;
-  --brufin-line: #483B32;
-  --brufin-on-dark: #EFE5DC;
-  --brufin-muted-on-dark: #B8ADA3;
-  --brufin-hover-dark: #332A24;
+  --brufin-canvas: #151312;
+  --brufin-surface: #201D1B;
+  --brufin-surface-alt: #1A1816;
+  --brufin-line: #3A3431;
+  --brufin-on-dark: #F1ECE7;
+  --brufin-muted-on-dark: #BAB1A9;
+  --brufin-hover-dark: #2C2826;
   --brufin-accent-bg: #9A5340;
   --brufin-accent-bg-hover: #8D4A37;
   --brufin-accent-ink: #E7A48D;
   --brufin-accent-border: #B46A53;
   --brufin-accent-soft: rgba(196, 112, 88, 0.20);
-  --brufin-accent-active: #7E4A3A;
+  --brufin-accent-active: #7A4B3D;
   --brufin-accent-deep: #E7A48D;
-  --brufin-accent-deep-bg: #7E4A3A;
-  --brufin-accent-selected: #3A2822;
+  --brufin-accent-deep-bg: #7A4B3D;
+  --brufin-accent-selected: #2F2420;
   --brufin-accent-on: #F7EEE6;
   --brufin-positive-ink: #8FCDB2;
-  --brufin-positive-soft: #172921;
+  --brufin-positive-soft: #182721;
   --brufin-positive-border: #2F5847;
-  --brufin-warm-soft: #2C251F;
-  --brufin-warm-cream: #332B24;
-  --brufin-warm-border: #5B4A3C;
+  --brufin-warm-soft: #262220;
+  --brufin-warm-cream: #2C2725;
+  --brufin-warm-border: #4A403B;
   --brufin-warm-ink: #D8BC87;
   --chart-ring-track: #3D332C;
   --chart-color-1: #E9A08C;
@@ -182,19 +182,27 @@
 .brufin-selected {
   background-color: var(--brufin-accent-selected);
   color: var(--brufin-accent-ink);
-  border-color: color-mix(in srgb, var(--brufin-accent-border) 38%, transparent);
-  box-shadow: none;
+  border-color: color-mix(in srgb, var(--brufin-accent-border) 55%, transparent);
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
 }
 .dark .brufin-selected {
-  background-color: color-mix(in srgb, var(--brufin-accent-border) 20%, var(--brufin-surface));
+  background-color: color-mix(in srgb, var(--brufin-accent-ink) 13%, var(--brufin-surface));
   color: var(--brufin-accent-ink);
-  border-color: color-mix(in srgb, var(--brufin-accent-border) 48%, transparent);
+  border-color: color-mix(in srgb, var(--brufin-accent-ink) 50%, transparent);
 }
 .brufin-selected-positive {
   background-color: var(--brufin-positive-soft);
   color: var(--brufin-positive-ink);
   border-color: var(--brufin-positive-border);
-  box-shadow: none;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+/* Shared segmented controls get smooth feedback on press and selection. */
+.brufin-segment {
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.18s ease;
+}
+.brufin-segment:active {
+  transform: scale(0.97);
 }
 
 /* Category icon chips: color comes from a per-category CSS variable; lightened in dark mode for readability. */
@@ -519,6 +527,36 @@ input[type="range"]::-moz-range-thumb {
   animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-viewIn {
+  animation: viewIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheetUp {
+  animation: sheetUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @keyframes tourCardIn {
   from {
     opacity: 0;
@@ -545,6 +583,8 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .animate-fadeIn,
+  .animate-viewIn,
+  .animate-sheetUp,
   .animate-tourCard {
     animation: none;
   }

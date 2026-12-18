@@ -109,7 +109,7 @@ export const Navbar: React.FC<Props> = ({
             </h1>
           )}
           {/* Brand & Coffee Logo (tap coffee to toggle RAM/Storage diagnostics monitor) */}
-          <div className="relative flex min-w-0 shrink items-center gap-2 sm:gap-2.5 lg:hidden">
+          <div className="relative flex min-w-0 shrink items-center gap-1.5 sm:gap-2 lg:hidden">
             <button
               type="button"
               onClick={onTapCoffee}
@@ -117,7 +117,7 @@ export const Navbar: React.FC<Props> = ({
               aria-label={diagnosticsExpanded ? 'Collapse diagnostics monitor' : 'Expand diagnostics monitor'}
               aria-expanded={diagnosticsExpanded}
               aria-controls="diagnostics-dropdown"
-              className="relative -ml-1.5 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-2xl pr-1 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 active:scale-95"
+              className="relative -ml-1 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-2xl transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 active:scale-95"
             >
               <BruFinLogo className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
             </button>

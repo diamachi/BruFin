@@ -764,6 +764,7 @@ export const App: React.FC = () => {
           className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-4 sm:px-6 lg:px-8 lg:pb-10 lg:pt-7"
         >
           <React.Suspense fallback={<div className="py-10 text-center text-sm text-slate-500">Loading view…</div>}>
+          <div key={activeTab} className="animate-viewIn">
           {activeTab === 'dashboard' && (
             <DashboardView
               transactions={transactions}
@@ -850,6 +851,7 @@ export const App: React.FC = () => {
               initialSubTab={investSubTab}
             />
           )}
+          </div>
           </React.Suspense>
         </main>
 

@@ -34,11 +34,12 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
   };
 
   const itemClass = (selected: boolean) =>
-    `flex min-h-12 shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-1.5 transition-colors cursor-pointer ${
+    `brufin-segment flex h-14 min-w-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border px-0.5 active:scale-95 ${
       selected
         ? 'brufin-selected font-semibold'
-        : 'border-transparent text-slate-500 hover:text-[var(--brufin-accent-ink)] dark:text-[var(--brufin-muted-on-dark)] dark:hover:text-[var(--brufin-on-dark)]'
+        : 'border-transparent text-slate-600 hover:text-[var(--brufin-accent-ink)] dark:text-[var(--brufin-muted-on-dark)] dark:hover:text-[var(--brufin-on-dark)]'
     }`;
+  const labelClass = 'whitespace-nowrap text-[11px] font-semibold leading-none tracking-tight min-[360px]:text-xs min-[360px]:tracking-normal';
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-30 pointer-events-auto lg:hidden">
@@ -46,7 +47,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
       {moreOpen && (
         <div className="fixed inset-0 z-40 bg-black/50 animate-fadeIn" onClick={() => setMoreOpen(false)}>
           <div
-            className="absolute inset-x-0 bottom-0 mx-auto max-w-md rounded-t-3xl border border-[var(--brufin-line)] bg-[var(--brufin-surface)] p-4 shadow-2xl dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)]"
+            className="animate-sheetUp absolute inset-x-0 bottom-0 mx-auto max-w-md rounded-t-3xl border border-[var(--brufin-line)] bg-[var(--brufin-surface)] p-4 shadow-2xl"
             style={{ paddingBottom: 'calc(var(--app-safe-bottom, 0px) + 1.5rem)' }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -87,7 +88,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
         }}
       >
         <div className="relative">
-          <nav className="flex items-center justify-between gap-1 rounded-3xl border border-[var(--brufin-line)] bg-[var(--brufin-surface)]/98 px-1.5 py-1.5 shadow-lg shadow-black/10 backdrop-blur dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)]/98 dark:shadow-black/35">
+          <nav className="grid grid-cols-[repeat(2,minmax(0,1fr))_3rem_repeat(2,minmax(0,1fr))] items-stretch gap-0.5 rounded-3xl border border-[var(--brufin-line)] bg-[var(--brufin-surface)] p-1 shadow-lg shadow-black/10 min-[360px]:grid-cols-[repeat(2,minmax(0,1fr))_3.5rem_repeat(2,minmax(0,1fr))] min-[360px]:gap-1 min-[360px]:p-1.5 dark:shadow-black/35">
             <button
               type="button"
               aria-current={activeTab === 'dashboard' ? 'page' : undefined}
@@ -95,7 +96,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
               className={itemClass(activeTab === 'dashboard')}
             >
               <LayoutDashboard className="h-5 w-5" />
-              <span className="whitespace-nowrap text-xs font-semibold leading-none">Dashboard</span>
+              <span className={labelClass}>Dashboard</span>
             </button>
 
             <button
@@ -105,10 +106,10 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
               className={itemClass(isExpensesActive)}
             >
               <ReceiptText className="h-5 w-5" />
-              <span className="whitespace-nowrap text-xs font-semibold leading-none">Expenses</span>
+              <span className={labelClass}>Expenses</span>
             </button>
 
-            <div className="h-12 w-11 shrink-0" aria-hidden="true" />
+            <div aria-hidden="true" />
 
             <button
               type="button"
@@ -117,7 +118,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
               className={itemClass(activeTab === 'cards')}
             >
               <CreditCard className="h-5 w-5" />
-              <span className="whitespace-nowrap text-xs font-semibold leading-none">Cards</span>
+              <span className={labelClass}>Cards</span>
             </button>
 
             <button
@@ -129,7 +130,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
               className={itemClass(isMoreActive)}
             >
               <MoreHorizontal className="h-5 w-5" />
-              <span className="whitespace-nowrap text-xs font-semibold leading-none">More</span>
+              <span className={labelClass}>More</span>
             </button>
           </nav>
 

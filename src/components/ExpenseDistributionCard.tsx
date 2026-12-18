@@ -226,16 +226,16 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
       </div>
 
       {/* Primary Filter Tabs: Monthly vs Day-wise vs Specific Date */}
-      <div className="flex flex-wrap items-center justify-between gap-1.5 border-y border-[var(--brufin-line)]/40 dark:border-[var(--brufin-line)] py-2 sm:py-2.5">
+      <div className="grid gap-2 border-y border-[var(--brufin-line)]/40 dark:border-[var(--brufin-line)] py-2.5 sm:flex sm:flex-wrap sm:items-center sm:justify-between sm:py-2.5">
         {/* Time Filters */}
-        <div className="flex items-center gap-1 text-xs font-bold">
+        <div className="grid auto-cols-fr grid-flow-col items-stretch gap-1 rounded-xl border border-[var(--brufin-line)] bg-[var(--brufin-surface-alt)] p-1 text-xs font-bold sm:flex sm:items-center">
           <button
             type="button"
             onClick={() => setFilterMode('monthly')}
-            className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 transition-all sm:px-2.5 ${
+            className={`brufin-segment flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1 rounded-lg border px-1.5 py-1 sm:px-2.5 ${
               filterMode === 'monthly'
                 ? 'brufin-selected'
-                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'
+                 : 'border-transparent text-slate-600 hover:border-[var(--brufin-line)] hover:bg-[var(--brufin-surface)] hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-hover-dark)] dark:hover:text-white'
             }`}
           >
             <Calendar className="hidden sm:block w-3 h-3" />
@@ -245,10 +245,10 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
           <button
             type="button"
             onClick={() => setFilterMode('day_wise')}
-            className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 transition-all sm:px-2.5 ${
+            className={`brufin-segment flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1 rounded-lg border px-1.5 py-1 sm:px-2.5 ${
               filterMode === 'day_wise'
                 ? 'brufin-selected'
-                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'
+                 : 'border-transparent text-slate-600 hover:border-[var(--brufin-line)] hover:bg-[var(--brufin-surface)] hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-hover-dark)] dark:hover:text-white'
             }`}
           >
             <Zap className="hidden sm:block w-3 h-3" />
@@ -258,10 +258,10 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
           <button
             type="button"
             onClick={() => setFilterMode('specific_date')}
-            className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 transition-all sm:px-2.5 ${
+            className={`brufin-segment flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1 rounded-lg border px-1.5 py-1 sm:px-2.5 ${
               filterMode === 'specific_date'
                 ? 'brufin-selected'
-                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'
+                 : 'border-transparent text-slate-600 hover:border-[var(--brufin-line)] hover:bg-[var(--brufin-surface)] hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-hover-dark)] dark:hover:text-white'
             }`}
           >
             <CalendarDays className="hidden sm:block w-3 h-3" />
@@ -271,14 +271,14 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
         </div>
 
         {/* View Toggle: By Category vs By Method */}
-        <div className="flex items-center gap-1 text-xs font-bold">
+        <div className="grid auto-cols-fr grid-flow-col items-stretch gap-1 rounded-xl border border-[var(--brufin-line)] bg-[var(--brufin-surface-alt)] p-1 text-xs font-bold sm:flex sm:items-center">
           <button
             type="button"
             onClick={() => setChartMode('category')}
-            className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 transition-all sm:px-2.5 ${
+            className={`brufin-segment flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1 rounded-lg border px-1.5 py-1 sm:px-2.5 ${
               chartMode === 'category'
                 ? 'brufin-selected'
-                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'
+                 : 'border-transparent text-slate-600 hover:border-[var(--brufin-line)] hover:bg-[var(--brufin-surface)] hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-hover-dark)] dark:hover:text-white'
             }`}
           >
             <Tag className="hidden sm:block w-3 h-3" />
@@ -287,10 +287,10 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
           <button
             type="button"
             onClick={() => setChartMode('method')}
-            className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 transition-all sm:px-2.5 ${
+            className={`brufin-segment flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1 rounded-lg border px-1.5 py-1 sm:px-2.5 ${
               chartMode === 'method'
                 ? 'brufin-selected'
-                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'
+                 : 'border-transparent text-slate-600 hover:border-[var(--brufin-line)] hover:bg-[var(--brufin-surface)] hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-hover-dark)] dark:hover:text-white'
             }`}
           >
             <CreditCard className="hidden sm:block w-3 h-3" />
