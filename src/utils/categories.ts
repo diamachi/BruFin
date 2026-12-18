@@ -4,28 +4,28 @@
 import { CreditCard, PaymentMethodItem } from '../types';
 
 export const EXPENSE_CATEGORIES = [
-  { name: 'Dining out / Food Delivery', icon: 'Utensils', color: '#E07053', bg: 'bg-orange-50 dark:bg-[var(--brufin-accent-bg)]/15 text-orange-700 dark:text-[var(--brufin-accent-ink)]' },
-  { name: 'Groceries', icon: 'ShoppingCart', color: '#8C6845', bg: 'bg-[#FDF6F0] dark:bg-[#1C1F1E] text-[#7A532E] dark:text-[#D4A373]' },
-  { name: 'Rent / Maintenance', icon: 'Home', color: '#6E6259', bg: 'bg-[#FFF8F3] dark:bg-[#1C1F1E] text-slate-700 dark:text-[#F4F6F5]' },
+  { name: 'Dining out / Food Delivery', icon: 'Utensils', color: 'var(--brufin-accent-bg)', bg: 'bg-orange-50 dark:bg-[var(--brufin-accent-bg)]/15 text-orange-700 dark:text-[var(--brufin-accent-ink)]' },
+  { name: 'Groceries', icon: 'ShoppingCart', color: '#8C6845', bg: 'bg-[#FDF6F0] dark:bg-[var(--brufin-surface-alt)] text-[#7A532E] dark:text-[#D4A373]' },
+  { name: 'Rent / Maintenance', icon: 'Home', color: '#6E6259', bg: 'bg-[#FFF8F3] dark:bg-[var(--brufin-surface-alt)] text-slate-700 dark:text-[#F4F6F5]' },
   { name: 'Utilities - Electricity / Gas / Internet', icon: 'Zap', color: '#C28E58', bg: 'bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300' },
-  { name: 'Commute', icon: 'Car', color: '#7D6B5C', bg: 'bg-[#F8F1EB] dark:bg-[#1C1F1E] text-[#635345] dark:text-[#A0A8A5]' },
+  { name: 'Commute', icon: 'Car', color: '#7D6B5C', bg: 'bg-[#F8F1EB] dark:bg-[var(--brufin-surface-alt)] text-[#635345] dark:text-[#A0A8A5]' },
   { name: 'Subscriptions', icon: 'Tv', color: '#8B5A70', bg: 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300' },
   { name: 'Clothes / Accessories / Personal Items', icon: 'Sparkles', color: '#B86B77', bg: 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300' },
   { name: 'Medical', icon: 'HeartPulse', color: '#B05A5A', bg: 'bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-300' },
   { name: 'Gifts', icon: 'Gift', color: '#A85A48', bg: 'bg-orange-50 dark:bg-orange-950/30 text-orange-700 dark:text-orange-300' },
   { name: 'Travel', icon: 'Plane', color: '#A65B2E', bg: 'bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300' },
-  { name: 'Insurance', icon: 'ShieldCheck', color: '#7D7065', bg: 'bg-[#FFF8F3] dark:bg-[#1C1F1E] text-slate-700 dark:text-[#F4F6F5]' },
-  { name: 'Loan EMI', icon: 'BadgePercent', color: '#E07053', bg: 'bg-[var(--brufin-accent-soft)]/40 dark:bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)]' },
-  { name: 'Other', icon: 'MoreHorizontal', color: '#78716C', bg: 'bg-stone-100 dark:bg-[#1C1F1E] text-stone-700 dark:text-stone-300' },
+  { name: 'Insurance', icon: 'ShieldCheck', color: '#7D7065', bg: 'bg-[#FFF8F3] dark:bg-[var(--brufin-surface-alt)] text-slate-700 dark:text-[#F4F6F5]' },
+  { name: 'Loan EMI', icon: 'BadgePercent', color: 'var(--brufin-accent-bg)', bg: 'bg-[var(--brufin-accent-soft)]/40 dark:bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)]' },
+  { name: 'Other', icon: 'MoreHorizontal', color: '#78716C', bg: 'bg-stone-100 dark:bg-[var(--brufin-surface-alt)] text-stone-700 dark:text-stone-300' },
 ];
 
 export const INCOME_CATEGORIES = [
-  { name: 'Salary', icon: 'Briefcase', color: '#E07053', bg: 'bg-[var(--brufin-positive-soft)] dark:bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]' },
+  { name: 'Salary', icon: 'Briefcase', color: 'var(--brufin-accent-bg)', bg: 'bg-[var(--brufin-positive-soft)] dark:bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]' },
   { name: 'Cashback / Refunds', icon: 'RefreshCw', color: '#C47D52', bg: 'bg-orange-50 dark:bg-orange-950/30 text-orange-700 dark:text-orange-300' },
-  { name: 'Interest', icon: 'TrendingUp', color: '#E07053', bg: 'bg-[var(--brufin-positive-soft)] dark:bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]' },
+  { name: 'Interest', icon: 'TrendingUp', color: 'var(--brufin-accent-bg)', bg: 'bg-[var(--brufin-positive-soft)] dark:bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]' },
   { name: 'Dividend', icon: 'Award', color: '#C28E58', bg: 'bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300' },
   { name: 'Gifts', icon: 'Gift', color: '#B86B77', bg: 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300' },
-  { name: 'Other', icon: 'MoreHorizontal', color: '#78716C', bg: 'bg-stone-100 dark:bg-[#1C1F1E] text-stone-700 dark:text-stone-300' },
+  { name: 'Other', icon: 'MoreHorizontal', color: '#78716C', bg: 'bg-stone-100 dark:bg-[var(--brufin-surface-alt)] text-stone-700 dark:text-stone-300' },
 ];
 
 export type TransactionCategoryType = 'Expense' | 'Income';

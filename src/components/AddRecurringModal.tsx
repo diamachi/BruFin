@@ -155,11 +155,11 @@ export const AddRecurringModal: React.FC<Props> = ({
   return createPortal(
     <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 p-4 flex items-center justify-center animate-fadeIn">
       <div 
-        className="w-full max-w-md bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-3xl shadow-2xl p-5 space-y-4 max-h-[88vh] overflow-y-auto my-auto"
+        className="w-full max-w-md bg-white dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-3xl shadow-2xl p-5 space-y-4 max-h-[88vh] overflow-y-auto my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#E8E1DB] dark:border-[#363B44] pb-3">
+        <div className="flex items-center justify-between border-b border-[var(--brufin-line)] dark:border-[var(--brufin-line)] pb-3">
           <div>
             <h3 className="text-sm font-bold text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] flex items-center gap-1.5">
               <CalendarClock className="w-4 h-4 text-[#8C2735] dark:text-[var(--brufin-accent-ink)]" />
@@ -171,7 +171,7 @@ export const AddRecurringModal: React.FC<Props> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#363C3A]"
+            className="p-1 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[var(--brufin-hover-dark)]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -188,13 +188,13 @@ export const AddRecurringModal: React.FC<Props> = ({
           <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
             How is this bill calculated?
           </label>
-          <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-[#22252A] rounded-2xl border border-[#E8E1DB]/40 dark:border-[#363B44]">
+          <div className="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-[var(--brufin-surface)] rounded-2xl border border-[var(--brufin-line)]/40 dark:border-[var(--brufin-line)]">
             <button
               type="button"
               onClick={() => setBillingMode('monthly')}
               className={`py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
                 billingMode === 'monthly'
-                  ? 'bg-white dark:bg-[#1B1E22] text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] shadow-sm border border-[#E8E1DB] dark:border-[#363B44]'
+                  ? 'bg-white dark:bg-[var(--brufin-surface-alt)] text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] shadow-sm border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -206,7 +206,7 @@ export const AddRecurringModal: React.FC<Props> = ({
               onClick={() => setBillingMode('total_split')}
               className={`py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
                 billingMode === 'total_split'
-                  ? 'bg-white dark:bg-[#1B1E22] text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] shadow-sm border border-[#E8E1DB] dark:border-[#363B44]'
+                  ? 'bg-white dark:bg-[var(--brufin-surface-alt)] text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] shadow-sm border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -230,7 +230,7 @@ export const AddRecurringModal: React.FC<Props> = ({
                 setName(e.target.value);
                 setError('');
               }}
-              className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-1 focus:ring-[var(--brufin-accent-ink)]"
+              className="w-full bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-medium focus:outline-none focus:ring-1 focus:ring-[var(--brufin-accent-ink)]"
               required
             />
           </div>
@@ -252,21 +252,21 @@ export const AddRecurringModal: React.FC<Props> = ({
                       setMonthlyAmount(e.target.value);
                       setError('');
                     }}
-                    className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl pl-8 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-bold focus:outline-none focus:ring-1 focus:ring-[var(--brufin-accent-ink)]"
+                    className="w-full bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl pl-8 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-bold focus:outline-none focus:ring-1 focus:ring-[var(--brufin-accent-ink)]"
                     required
                   />
                 </div>
               </div>
 
               {/* Duration: Ongoing vs Months */}
-              <div className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-[#1B1E22] rounded-xl border border-[#E8E1DB]/50 dark:border-[#363B44]">
+              <div className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-[var(--brufin-surface-alt)] rounded-xl border border-[var(--brufin-line)]/50 dark:border-[var(--brufin-line)]">
                 <div className="flex items-center space-x-2">
                   <input
                     type="checkbox"
                     id="ongoing-check"
                     checked={isOngoing}
                     onChange={(e) => setIsOngoing(e.target.checked)}
-                    className="w-4 h-4 rounded text-[var(--brufin-accent-ink)] focus:ring-[var(--brufin-accent-ink)] border-[#E8E1DB]"
+                    className="w-4 h-4 rounded text-[var(--brufin-accent-ink)] focus:ring-[var(--brufin-accent-ink)] border-[var(--brufin-line)]"
                   />
                   <label htmlFor="ongoing-check" className="text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
                     Ongoing indefinite bill (no end date)
@@ -280,7 +280,7 @@ export const AddRecurringModal: React.FC<Props> = ({
                       max="120"
                       value={durationMonths}
                       onChange={(e) => setDurationMonths(e.target.value)}
-                      className="w-14 bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-lg px-2 py-1 text-xs text-center font-bold text-slate-900 dark:text-white"
+                      className="w-14 bg-white dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-lg px-2 py-1 text-xs text-center font-bold text-slate-900 dark:text-white"
                     />
                     <span className="text-xs text-slate-500 dark:text-slate-400">mos</span>
                   </div>
@@ -288,7 +288,7 @@ export const AddRecurringModal: React.FC<Props> = ({
               </div>
             </div>
           ) : (
-            <div className="space-y-3 p-3 rounded-2xl bg-[#F7F6F3] dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44]">
+            <div className="space-y-3 p-3 rounded-2xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
                   <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1.5">
@@ -304,7 +304,7 @@ export const AddRecurringModal: React.FC<Props> = ({
                         setTotalAmount(e.target.value);
                         setError('');
                       }}
-                      className="w-full bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl pl-7 pr-3 py-2 text-xs text-slate-900 dark:text-white font-bold focus:outline-none"
+                      className="w-full bg-white dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl pl-7 pr-3 py-2 text-xs text-slate-900 dark:text-white font-bold focus:outline-none"
                       required
                     />
                   </div>
@@ -324,14 +324,14 @@ export const AddRecurringModal: React.FC<Props> = ({
                       setDurationMonths(e.target.value);
                       setError('');
                     }}
-                    className="w-full bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white font-bold text-center focus:outline-none"
+                    className="w-full bg-white dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white font-bold text-center focus:outline-none"
                     required
                   />
                 </div>
               </div>
 
               {/* Calculated Monthly Banner */}
-              <div className="p-2 rounded-xl bg-white/80 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] flex items-center justify-between">
+              <div className="p-2 rounded-xl bg-white/80 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] flex items-center justify-between">
                 <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
                   Monthly Commitment:
                 </span>
@@ -355,7 +355,7 @@ export const AddRecurringModal: React.FC<Props> = ({
                 placeholder="5"
                 value={dueDay}
                 onChange={(e) => setDueDay(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white font-bold focus:outline-none"
+                className="w-full bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white font-bold focus:outline-none"
               />
               <div className="flex gap-1 mt-1">
                 {[1, 5, 10, 15, 25].map((d) => (
@@ -366,7 +366,7 @@ export const AddRecurringModal: React.FC<Props> = ({
                     className={`text-xs px-1.5 py-0.5 rounded font-bold transition-colors cursor-pointer ${
                       dueDay === d.toString()
                         ? 'bg-[var(--brufin-accent-bg)] text-white shadow-xs'
-                        : 'bg-slate-100 dark:bg-[#1B1E22] text-slate-500 hover:text-slate-800'
+                        : 'bg-slate-100 dark:bg-[var(--brufin-surface-alt)] text-slate-500 hover:text-slate-800'
                     }`}
                   >
                     {d}th
@@ -382,7 +382,7 @@ export const AddRecurringModal: React.FC<Props> = ({
               <select
                 value={paymentMode}
                 onChange={(e) => setPaymentMode(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white font-medium focus:outline-none"
+                className="w-full bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white font-medium focus:outline-none"
               >
                 {paymentModes.map((pm) => (
                   <option key={pm.name} value={pm.name}>{pm.name}</option>
@@ -399,7 +399,7 @@ export const AddRecurringModal: React.FC<Props> = ({
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white font-medium focus:outline-none"
+              className="w-full bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white font-medium focus:outline-none"
             >
               {categoryOptions.map((c) => (
                 <option key={c.name} value={c.name}>{c.name}</option>
@@ -408,7 +408,7 @@ export const AddRecurringModal: React.FC<Props> = ({
           </div>
 
           {/* Live Preview Card */}
-          <div className="p-3 rounded-2xl bg-amber-50/60 dark:bg-[#1B1E22]/60 border border-amber-200/60 dark:border-[#363B44] flex items-center justify-between">
+          <div className="p-3 rounded-2xl bg-amber-50/60 dark:bg-[var(--brufin-surface-alt)]/60 border border-amber-200/60 dark:border-[var(--brufin-line)] flex items-center justify-between">
             <div className="truncate pr-2">
               <span className="text-xs text-amber-800 dark:text-[var(--brufin-accent-ink)] font-bold uppercase block tracking-wider">
                 Monthly Card Preview

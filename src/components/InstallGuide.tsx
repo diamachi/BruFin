@@ -48,7 +48,7 @@ export const InstallGuide: React.FC<Props> = ({ isOpen, iosMode, onClose }) => {
         aria-modal="true"
         aria-labelledby="install-guide-title"
         tabIndex={-1}
-        className="max-h-[calc(100vh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-[#E8E1DB] bg-[var(--brufin-surface)] p-5 text-slate-800 shadow-2xl dark:border-[#4A505A] dark:bg-[#22252A] dark:text-[#F2F3F5] sm:p-6 outline-none"
+        className="max-h-[calc(100vh-2rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-[var(--brufin-line)] bg-[var(--brufin-surface)] p-5 text-slate-800 shadow-2xl dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)] dark:text-[var(--brufin-on-dark)] sm:p-6 outline-none"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
@@ -59,7 +59,7 @@ export const InstallGuide: React.FC<Props> = ({ isOpen, iosMode, onClose }) => {
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">
                 {iosMode ? 'iPhone & iPad · Safari' : 'Install app'}
               </p>
-              <h2 id="install-guide-title" className="mt-0.5 text-lg font-black leading-tight tracking-tight text-slate-900 dark:text-[#F2F3F5]">
+              <h2 id="install-guide-title" className="mt-0.5 text-lg font-black leading-tight tracking-tight text-slate-900 dark:text-[var(--brufin-on-dark)]">
                 {iosMode ? 'Use BruFin on your iPhone' : 'Install BruFin on this device'}
               </h2>
             </div>
@@ -68,7 +68,7 @@ export const InstallGuide: React.FC<Props> = ({ isOpen, iosMode, onClose }) => {
             type="button"
             onClick={onClose}
             aria-label="Close install guide"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-[#363C3A] dark:hover:text-white cursor-pointer"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-[var(--brufin-hover-dark)] dark:hover:text-white cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -87,9 +87,9 @@ export const InstallGuide: React.FC<Props> = ({ isOpen, iosMode, onClose }) => {
               return (
                 <li
                   key={step.title}
-                  className="flex items-start gap-3 rounded-2xl border border-[#E8E1DB] bg-[#F7F6F3]/70 p-3 dark:border-[#363B44] dark:bg-[#1B1E22]/70"
+                  className="flex items-start gap-3 rounded-2xl border border-[var(--brufin-line)] bg-[var(--brufin-canvas)]/70 p-3 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface-alt)]/70"
                 >
-                  <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-[var(--brufin-accent-ink)] shadow-xs dark:bg-[#22252A]">
+                  <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-[var(--brufin-accent-ink)] shadow-xs dark:bg-[var(--brufin-surface)]">
                     <Icon className="h-4 w-4" />
                     <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-[var(--brufin-accent-bg)] text-xs font-black text-white">
                       {index + 1}
@@ -105,8 +105,8 @@ export const InstallGuide: React.FC<Props> = ({ isOpen, iosMode, onClose }) => {
           </ol>
         ) : (
           <ul className="mt-4 space-y-2.5 text-xs">
-            <li className="flex items-start gap-3 rounded-2xl border border-[#E8E1DB] bg-[#F7F6F3]/70 p-3 dark:border-[#363B44] dark:bg-[#1B1E22]/70">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-[var(--brufin-accent-ink)] dark:bg-[#22252A]">
+            <li className="flex items-start gap-3 rounded-2xl border border-[var(--brufin-line)] bg-[var(--brufin-canvas)]/70 p-3 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface-alt)]/70">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-[var(--brufin-accent-ink)] dark:bg-[var(--brufin-surface)]">
                 <MoreVertical className="h-4 w-4" />
               </span>
               <div>
@@ -116,8 +116,8 @@ export const InstallGuide: React.FC<Props> = ({ isOpen, iosMode, onClose }) => {
                 </p>
               </div>
             </li>
-            <li className="flex items-start gap-3 rounded-2xl border border-[#E8E1DB] bg-[#F7F6F3]/70 p-3 dark:border-[#363B44] dark:bg-[#1B1E22]/70">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-[var(--brufin-accent-ink)] dark:bg-[#22252A]">
+            <li className="flex items-start gap-3 rounded-2xl border border-[var(--brufin-line)] bg-[var(--brufin-canvas)]/70 p-3 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface-alt)]/70">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-[var(--brufin-accent-ink)] dark:bg-[var(--brufin-surface)]">
                 <Monitor className="h-4 w-4" />
               </span>
               <div>

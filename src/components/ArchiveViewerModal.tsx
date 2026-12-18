@@ -69,8 +69,8 @@ export const ArchiveViewerModal: React.FC<Props> = ({ transactions, existingTran
 
   return createPortal(
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4" role="dialog" aria-modal="true" aria-labelledby="archive-viewer-title">
-      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[#E8E1DB] bg-white shadow-2xl dark:border-[#363B44] dark:bg-[#22252A]">
-        <header className="flex items-center justify-between border-b border-[#E8E1DB] p-4 dark:border-[#363B44]">
+      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[var(--brufin-line)] bg-white shadow-2xl dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)]">
+        <header className="flex items-center justify-between border-b border-[var(--brufin-line)] p-4 dark:border-[var(--brufin-line)]">
           <div className="flex items-center gap-2">
             <Archive className="h-5 w-5 text-[var(--brufin-accent-ink)]" />
             <div>
@@ -78,23 +78,23 @@ export const ArchiveViewerModal: React.FC<Props> = ({ transactions, existingTran
               <p className="text-xs text-slate-500 dark:text-slate-400">{transactions.length} records · {dateRange}</p>
             </div>
           </div>
-          <button onClick={onClose} className="rounded-xl p-2 hover:bg-slate-100 dark:hover:bg-[#363C3A]" aria-label="Close archive preview"><X className="h-4 w-4" /></button>
+          <button onClick={onClose} className="rounded-xl p-2 hover:bg-slate-100 dark:hover:bg-[var(--brufin-hover-dark)]" aria-label="Close archive preview"><X className="h-4 w-4" /></button>
         </header>
 
         <div className="grid grid-cols-2 gap-3 p-4 text-sm sm:grid-cols-3">
-          <div className="rounded-xl bg-slate-50 p-3 dark:bg-[#1B1E22]">Income <strong className="mt-1 block">{formatINR(totalIncome)}</strong></div>
-          <div className="rounded-xl bg-slate-50 p-3 dark:bg-[#1B1E22]">Expenses <strong className="mt-1 block">{formatINR(totalExpense)}</strong></div>
-          <div className="rounded-xl bg-slate-50 p-3 dark:bg-[#1B1E22]">Already in BruFin <strong className="mt-1 block">{duplicateCount}</strong></div>
+          <div className="rounded-xl bg-slate-50 p-3 dark:bg-[var(--brufin-surface-alt)]">Income <strong className="mt-1 block">{formatINR(totalIncome)}</strong></div>
+          <div className="rounded-xl bg-slate-50 p-3 dark:bg-[var(--brufin-surface-alt)]">Expenses <strong className="mt-1 block">{formatINR(totalExpense)}</strong></div>
+          <div className="rounded-xl bg-slate-50 p-3 dark:bg-[var(--brufin-surface-alt)]">Already in BruFin <strong className="mt-1 block">{duplicateCount}</strong></div>
         </div>
 
         <div className="min-h-0 flex-1 overflow-auto px-4 pb-4">
           <table className="w-full min-w-[540px] text-left text-xs">
-            <thead className="sticky top-0 bg-white text-slate-500 dark:bg-[#22252A] dark:text-slate-400">
+            <thead className="sticky top-0 bg-white text-slate-500 dark:bg-[var(--brufin-surface)] dark:text-slate-400">
               <tr><th className="p-2">Date</th><th className="p-2">Type</th><th className="p-2">Description</th><th className="p-2">Category</th><th className="p-2 text-right">Amount</th></tr>
             </thead>
             <tbody>
               {transactions.slice(0, 200).map((item, index) => (
-                <tr key={`${item.id}-${index}`} className="border-t border-slate-100 dark:border-[#363B44]">
+                <tr key={`${item.id}-${index}`} className="border-t border-slate-100 dark:border-[var(--brufin-line)]">
                   <td className="whitespace-nowrap p-2">{formatDateLabel(item.date)}</td>
                   <td className="p-2">{item.type}</td>
                   <td className="max-w-56 truncate p-2">{item.description || '—'}</td>
@@ -107,10 +107,10 @@ export const ArchiveViewerModal: React.FC<Props> = ({ transactions, existingTran
           {transactions.length > 200 && <p className="mt-2 text-center text-xs text-slate-500">Showing the first 200 records. Restoring will include all {transactions.length}.</p>}
         </div>
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E8E1DB] p-4 dark:border-[#363B44]">
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--brufin-line)] p-4 dark:border-[var(--brufin-line)]">
           <p className="text-xs text-slate-500 dark:text-slate-400">Duplicate rows are skipped when you restore this archive.</p>
           <div className="flex gap-2">
-            <button onClick={onClose} className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold dark:border-[#363B44]">Close</button>
+            <button onClick={onClose} className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold dark:border-[var(--brufin-line)]">Close</button>
             <button onClick={() => void handleRestore()} disabled={isRestoring || newTransactions.length === 0} className="flex items-center gap-1.5 rounded-xl bg-[var(--brufin-accent-deep-bg)] px-3 py-2 text-xs font-bold text-white disabled:opacity-50">
               {isRestoring ? <RotateCcw className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
               Restore {newTransactions.length} new

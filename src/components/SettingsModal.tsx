@@ -343,27 +343,27 @@ export const SettingsModal: React.FC<Props> = ({
         aria-modal="true"
         aria-labelledby="settings-dialog-title"
         tabIndex={-1}
-        className="w-full max-w-lg max-h-[88vh] my-auto bg-[#F7F6F3] dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] rounded-3xl shadow-2xl flex flex-col overflow-hidden text-slate-800 dark:text-[#F2F3F5] outline-none"
+        className="w-full max-w-lg max-h-[88vh] my-auto bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-3xl shadow-2xl flex flex-col overflow-hidden text-slate-800 dark:text-[var(--brufin-on-dark)] outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-[#E8E1DB] dark:border-[#363B44] flex items-center justify-between bg-[#F7F6F3] dark:bg-[#22252A]">
+        <div className="px-5 py-4 border-b border-[var(--brufin-line)] dark:border-[var(--brufin-line)] flex items-center justify-between bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface)]">
           <div className="flex items-center space-x-2">
             <Database className="w-5 h-5 text-[var(--brufin-accent-ink)]" />
-            <h2 id="settings-dialog-title" className="text-base font-bold text-slate-900 dark:text-[#F2F3F5] tracking-tight">Settings & Preferences</h2>
+            <h2 id="settings-dialog-title" className="text-base font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] tracking-tight">Settings & Preferences</h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close settings"
-            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-[#363C3A] text-slate-500 hover:text-slate-800 dark:hover:text-white transition-colors cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-[var(--brufin-hover-dark)] text-slate-500 hover:text-slate-800 dark:hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Section Tabs */}
-        <div className="px-5 pt-3 border-b border-[#E8E1DB] dark:border-[#363B44]" role="tablist" aria-label="Settings sections" onKeyDown={handleTabKeyDown}>
+        <div className="px-5 pt-3 border-b border-[var(--brufin-line)] dark:border-[var(--brufin-line)]" role="tablist" aria-label="Settings sections" onKeyDown={handleTabKeyDown}>
           <div className="grid grid-cols-2 gap-1.5 pb-3 sm:flex sm:gap-1 sm:pb-2 sm:overflow-x-auto scrollbar-none">
             {SECTION_TABS.map((tab) => (
               <button
@@ -378,7 +378,7 @@ export const SettingsModal: React.FC<Props> = ({
                 className={`inline-flex min-h-11 items-center justify-center rounded-xl px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer sm:min-h-9 sm:py-1.5 ${
                   activeSection === tab.id
                     ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[#363B44]'
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[var(--brufin-line)]'
                 }`}
               >
                 {tab.label}
@@ -399,10 +399,10 @@ export const SettingsModal: React.FC<Props> = ({
           {activeSection === 'general' && (
             <>
               {/* Customization shortcuts */}
-              <div id="settings-customize" className="scroll-mt-4 p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
+              <div id="settings-customize" className="scroll-mt-4 p-4 rounded-2xl bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-3 shadow-xs">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-[var(--brufin-accent-ink)]" />
-                  <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">Make BruFin yours</h3>
+                  <h3 className="text-xs font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] uppercase tracking-wider">Make BruFin yours</h3>
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   BruFin starts with sensible defaults. Add the categories, payment channels, and recurring bills you actually use.
@@ -411,7 +411,7 @@ export const SettingsModal: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => goToSection('budget', 'settings-categories')}
-                    className="group flex w-full items-center gap-2.5 rounded-xl border border-[#E8E1DB] bg-[#F7F6F3]/60 p-2.5 text-left transition-colors hover:border-[var(--brufin-accent-border)] hover:bg-[#F7F6F3] dark:border-[#363B44] dark:bg-[#1B1E22]/60 dark:hover:bg-[#1B1E22] cursor-pointer sm:gap-3"
+                    className="group flex w-full items-center gap-2.5 rounded-xl border border-[var(--brufin-line)] bg-[var(--brufin-canvas)]/60 p-2.5 text-left transition-colors hover:border-[var(--brufin-accent-border)] hover:bg-[var(--brufin-canvas)] dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface-alt)]/60 dark:hover:bg-[var(--brufin-surface-alt)] cursor-pointer sm:gap-3"
                   >
                     <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] sm:flex">
                       <Tag className="h-4 w-4" />
@@ -427,7 +427,7 @@ export const SettingsModal: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => goToSection('payment', 'settings-payment-methods')}
-                    className="group flex w-full items-center gap-2.5 rounded-xl border border-[#E8E1DB] bg-[#F7F6F3]/60 p-2.5 text-left transition-colors hover:border-[var(--brufin-accent-border)] hover:bg-[#F7F6F3] dark:border-[#363B44] dark:bg-[#1B1E22]/60 dark:hover:bg-[#1B1E22] cursor-pointer sm:gap-3"
+                    className="group flex w-full items-center gap-2.5 rounded-xl border border-[var(--brufin-line)] bg-[var(--brufin-canvas)]/60 p-2.5 text-left transition-colors hover:border-[var(--brufin-accent-border)] hover:bg-[var(--brufin-canvas)] dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface-alt)]/60 dark:hover:bg-[var(--brufin-surface-alt)] cursor-pointer sm:gap-3"
                   >
                     <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] sm:flex">
                       <CreditCard className="h-4 w-4" />
@@ -443,7 +443,7 @@ export const SettingsModal: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => goToSection('payment', 'settings-recurring')}
-                    className="group flex w-full items-center gap-2.5 rounded-xl border border-[#E8E1DB] bg-[#F7F6F3]/60 p-2.5 text-left transition-colors hover:border-[var(--brufin-accent-border)] hover:bg-[#F7F6F3] dark:border-[#363B44] dark:bg-[#1B1E22]/60 dark:hover:bg-[#1B1E22] cursor-pointer sm:gap-3"
+                    className="group flex w-full items-center gap-2.5 rounded-xl border border-[var(--brufin-line)] bg-[var(--brufin-canvas)]/60 p-2.5 text-left transition-colors hover:border-[var(--brufin-accent-border)] hover:bg-[var(--brufin-canvas)] dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface-alt)]/60 dark:hover:bg-[var(--brufin-surface-alt)] cursor-pointer sm:gap-3"
                   >
                     <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] sm:flex">
                       <Repeat className="h-4 w-4" />
@@ -463,14 +463,14 @@ export const SettingsModal: React.FC<Props> = ({
 
               {/* Guided Tour Replay */}
               {onStartTour && (
-                <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
+                <div className="p-4 rounded-2xl bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-3 shadow-xs">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-2.5">
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-2xl bg-[var(--brufin-accent-bg)] text-white shadow-sm">
                         <Compass className="w-4 h-4" />
                       </span>
                       <div className="space-y-0.5">
-                        <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">Guided tour</h3>
+                        <h3 className="text-xs font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] uppercase tracking-wider">Guided tour</h3>
                         <p className="text-xs text-slate-500 dark:text-slate-400">
                           Walk through the dashboard, quick add, navigation, and settings. Replay it whenever you like.
                         </p>
@@ -485,7 +485,7 @@ export const SettingsModal: React.FC<Props> = ({
                     </button>
                   </div>
                   {onToggleShowTourOnNextLaunch && (
-                    <div className="flex items-center justify-between gap-3 border-t border-[#E8E1DB]/70 pt-3 dark:border-[#363B44]">
+                    <div className="flex items-center justify-between gap-3 border-t border-[var(--brufin-line)]/70 pt-3 dark:border-[var(--brufin-line)]">
                       <div className="space-y-0.5">
                         <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">Show on next launch</p>
                         <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
@@ -501,11 +501,11 @@ export const SettingsModal: React.FC<Props> = ({
                         aria-label="Show guided tour on next launch"
                         onClick={() => onToggleShowTourOnNextLaunch(!showTourOnNextLaunch)}
                         className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none after:absolute after:-inset-x-2 after:-inset-y-2.5 after:content-[''] ${
-                          showTourOnNextLaunch ? 'bg-[var(--brufin-accent-bg)]' : 'bg-slate-300 dark:bg-slate-700'
+                          showTourOnNextLaunch ? 'bg-[var(--brufin-accent-bg)]' : 'bg-slate-300 dark:bg-[var(--brufin-line)]'
                         }`}
                       >
                         <span
-                          className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out dark:bg-[#1B1E22] ${
+                          className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out dark:bg-[var(--brufin-surface-alt)] ${
                             showTourOnNextLaunch ? 'translate-x-5' : 'translate-x-0'
                           }`}
                         />
@@ -516,20 +516,20 @@ export const SettingsModal: React.FC<Props> = ({
               )}
 
               {/* Color Palette */}
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
+              <div className="p-4 rounded-2xl bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-3 shadow-xs">
                 <div className="flex items-center gap-2">
                   <Palette className="w-4 h-4 text-[var(--brufin-accent-ink)]" />
-                  <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">Color palette</h3>
+                  <h3 className="text-xs font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] uppercase tracking-wider">Color palette</h3>
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400">Choose BruFin’s warm accents or a neutral monochrome look. The palette works with either light or dark mode.</p>
-                <div role="group" aria-label="Color palette" className="grid grid-cols-2 gap-1 rounded-xl bg-[#F7F6F3] dark:bg-[#1B1E22] p-1 border border-[#E8E1DB] dark:border-[#363B44]">
+                <div role="group" aria-label="Color palette" className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] p-1 border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
                   {(['standard', 'monochrome'] as const).map((palette) => (
                     <button
                       key={palette}
                       type="button"
                       aria-pressed={colorPalette === palette}
                       onClick={() => onColorPaletteChange(palette)}
-                      className={`inline-flex min-h-11 items-center justify-center rounded-lg py-2 text-xs font-semibold transition-colors ${colorPalette === palette ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[#363B44]'}`}
+                      className={`inline-flex min-h-11 items-center justify-center rounded-lg py-2 text-xs font-semibold transition-colors ${colorPalette === palette ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[var(--brufin-line)]'}`}
                     >
                       {palette === 'standard' ? 'BruFin' : 'Monochrome'}
                     </button>
@@ -538,11 +538,11 @@ export const SettingsModal: React.FC<Props> = ({
               </div>
 
               {/* Display & Text Size Scaling */}
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3.5 shadow-xs">
+              <div className="p-4 rounded-2xl bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-3.5 shadow-xs">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center space-x-2">
                     <Type className="w-4 h-4 text-[var(--brufin-accent-ink)]" />
-                    <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">
+                    <h3 className="text-xs font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] uppercase tracking-wider">
                       Display & Text Size
                     </h3>
                   </div>
@@ -556,7 +556,7 @@ export const SettingsModal: React.FC<Props> = ({
                 </p>
 
                 {/* Discrete size presets: no draggable slider, so scrolling the page cannot change the scale by accident. */}
-                <div role="group" aria-label="Display size" className="grid grid-cols-3 gap-1.5 rounded-xl border border-[#E8E1DB] bg-[#F7F6F3] p-1 dark:border-[#363B44] dark:bg-[#1B1E22] sm:grid-cols-5">
+                <div role="group" aria-label="Display size" className="grid grid-cols-3 gap-1.5 rounded-xl border border-[var(--brufin-line)] bg-[var(--brufin-canvas)] p-1 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface-alt)] sm:grid-cols-5">
                   {APP_SCALE_PRESETS.map((preset, index) => {
                     const isSelected = Math.abs(appScale - preset.value) < 0.02;
                     return (
@@ -569,7 +569,7 @@ export const SettingsModal: React.FC<Props> = ({
                         className={`flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-2 transition-all cursor-pointer ${
                           isSelected
                             ? 'bg-[var(--brufin-accent-bg)] text-white font-bold shadow-sm'
-                            : 'text-slate-600 dark:text-slate-400 hover:bg-white/70 hover:text-slate-900 dark:hover:bg-[#363B44] dark:hover:text-white'
+                            : 'text-slate-600 dark:text-slate-400 hover:bg-white/70 hover:text-slate-900 dark:hover:bg-[var(--brufin-line)] dark:hover:text-white'
                         }`}
                       >
                         <span aria-hidden="true" className="font-black leading-none" style={{ fontSize: `${11 + index * 2}px` }}>A</span>
@@ -581,7 +581,7 @@ export const SettingsModal: React.FC<Props> = ({
                 </div>
 
                 {/* Preview and recovery actions */}
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white dark:bg-[#1B1E22] border border-dashed border-[#E8E1DB] dark:border-[#363B44] p-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white dark:bg-[var(--brufin-surface-alt)] border border-dashed border-[var(--brufin-line)] dark:border-[var(--brufin-line)] p-3">
                   <div className="min-w-0">
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Preview</p>
                     <p className="mt-0.5 truncate text-xs font-semibold text-slate-700 dark:text-slate-200">
@@ -602,7 +602,7 @@ export const SettingsModal: React.FC<Props> = ({
                       type="button"
                       onClick={resetScale}
                       disabled={Math.abs(appScale - 1.0) < 0.02}
-                      className="inline-flex min-h-11 items-center rounded-lg border border-[#E8E1DB] px-3 py-1 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#363B44] dark:text-slate-300 dark:hover:bg-[#363B44] cursor-pointer"
+                      className="inline-flex min-h-11 items-center rounded-lg border border-[var(--brufin-line)] px-3 py-1 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-[var(--brufin-line)] dark:text-slate-300 dark:hover:bg-[var(--brufin-line)] cursor-pointer"
                     >
                       Reset 100%
                     </button>
@@ -611,11 +611,11 @@ export const SettingsModal: React.FC<Props> = ({
               </div>
 
               {/* Monthly Balance Check-in Prompts Toggle */}
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] flex items-center justify-between gap-3 shadow-xs">
+              <div className="p-4 rounded-2xl bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] flex items-center justify-between gap-3 shadow-xs">
                 <div className="space-y-0.5">
                   <div className="flex items-center space-x-2">
                     <Landmark className="w-4 h-4 text-[var(--brufin-accent-ink)]" />
-                    <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">
+                    <h3 className="text-xs font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] uppercase tracking-wider">
                       Monthly Balance Check-in Prompts
                     </h3>
                   </div>
@@ -628,12 +628,12 @@ export const SettingsModal: React.FC<Props> = ({
                     type="button"
                     onClick={() => onToggleBalancePrompts(!balancePromptsEnabled)}
                     className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none after:absolute after:-inset-x-2 after:-inset-y-2.5 after:content-[''] ${
-                      balancePromptsEnabled ? 'bg-[var(--brufin-accent-bg)]' : 'bg-slate-300 dark:bg-slate-700'
+                      balancePromptsEnabled ? 'bg-[var(--brufin-accent-bg)]' : 'bg-slate-300 dark:bg-[var(--brufin-line)]'
                     }`}
                     title="Toggle monthly balance check-in prompts"
                   >
                     <span
-                      className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white dark:bg-[#1B1E22] shadow ring-0 transition duration-200 ease-in-out ${
+                      className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white dark:bg-[var(--brufin-surface-alt)] shadow ring-0 transition duration-200 ease-in-out ${
                         balancePromptsEnabled ? 'translate-x-5' : 'translate-x-0'
                       }`}
                     />
@@ -642,12 +642,12 @@ export const SettingsModal: React.FC<Props> = ({
               </div>
 
               {/* Storage & RAM Live Monitor Toggle */}
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
+              <div className="p-4 rounded-2xl bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-3 shadow-xs">
                 <div className="flex items-center justify-between gap-3">
                   <div className="space-y-0.5">
                     <div className="flex items-center space-x-2">
                       <Cpu className="w-4 h-4 text-[var(--brufin-accent-ink)]" />
-                      <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">
+                      <h3 className="text-xs font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] uppercase tracking-wider">
                         Storage & RAM Monitor
                       </h3>
                     </div>
@@ -660,12 +660,12 @@ export const SettingsModal: React.FC<Props> = ({
                       type="button"
                       onClick={() => onToggleDiagnostics(!diagnosticsEnabled)}
                       className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none after:absolute after:-inset-x-2 after:-inset-y-2.5 after:content-[''] ${
-                        diagnosticsEnabled ? 'bg-[var(--brufin-accent-bg)]' : 'bg-slate-300 dark:bg-slate-700'
+                        diagnosticsEnabled ? 'bg-[var(--brufin-accent-bg)]' : 'bg-slate-300 dark:bg-[var(--brufin-line)]'
                       }`}
                       title="Toggle the storage and RAM diagnostics monitor"
                     >
                       <span
-                        className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white dark:bg-[#1B1E22] shadow ring-0 transition duration-200 ease-in-out ${
+                        className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white dark:bg-[var(--brufin-surface-alt)] shadow ring-0 transition duration-200 ease-in-out ${
                           diagnosticsEnabled ? 'translate-x-5' : 'translate-x-0'
                         }`}
                       />
@@ -680,7 +680,7 @@ export const SettingsModal: React.FC<Props> = ({
                       onClose();
                       onOpenDiagnostics();
                     }}
-                    className="w-full py-2 px-3 rounded-xl bg-[#F7F6F3] dark:bg-[#1B1E22] hover:bg-slate-100 dark:hover:bg-[#363C3A] border border-[#E8E1DB] dark:border-[#363B44] text-slate-700 dark:text-[#F2F3F5] text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
+                    className="w-full py-2 px-3 rounded-xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] hover:bg-slate-100 dark:hover:bg-[var(--brufin-hover-dark)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-slate-700 dark:text-[var(--brufin-on-dark)] text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
                   >
                     <Archive className="w-3.5 h-3.5 text-[var(--brufin-accent-ink)]" />
                     <span>Open Storage & 1-Year Retention Center</span>
@@ -693,8 +693,8 @@ export const SettingsModal: React.FC<Props> = ({
           {activeSection === 'budget' && (
             <>
               {/* Monthly Expense Target */}
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
-                <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">
+              <div className="p-4 rounded-2xl bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-3 shadow-xs">
+                <h3 className="text-xs font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] uppercase tracking-wider">
                   Monthly Budget Target
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -709,7 +709,7 @@ export const SettingsModal: React.FC<Props> = ({
                       type="number"
                       value={targetInput}
                       onChange={(e) => setTargetInput(e.target.value)}
-                      className="w-full bg-[#F7F6F3] dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl pl-7 pr-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none"
+                      className="w-full bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl pl-7 pr-3 py-2 text-sm text-slate-900 dark:text-white focus:outline-none"
                     />
                   </div>
                   <button
@@ -723,11 +723,11 @@ export const SettingsModal: React.FC<Props> = ({
               </div>
 
               {/* Manage transaction categories */}
-              <div id="settings-categories" className="scroll-mt-4 p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
+              <div id="settings-categories" className="scroll-mt-4 p-4 rounded-2xl bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-3 shadow-xs">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <Tag className="w-4 h-4 text-[var(--brufin-accent-ink)]" />
-                    <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">Categories</h3>
+                    <h3 className="text-xs font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] uppercase tracking-wider">Categories</h3>
                   </div>
                   <button
                     type="button"
@@ -742,13 +742,13 @@ export const SettingsModal: React.FC<Props> = ({
                   Add or remove categories for new entries. Removing one keeps its label on existing transactions.
                 </p>
 
-                <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F7F6F3] dark:bg-[#1B1E22] p-1 border border-[#E8E1DB] dark:border-[#363B44]">
+                <div className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] p-1 border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
                   {(['Expense', 'Income'] as const).map((type) => (
                     <button
                       key={type}
                       type="button"
                       onClick={() => { setCategoryType(type); setCategoryError(''); }}
-                      className={`inline-flex min-h-11 items-center justify-center rounded-lg py-1.5 text-xs font-semibold transition-colors ${categoryType === type ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[#363B44]'}`}
+                      className={`inline-flex min-h-11 items-center justify-center rounded-lg py-1.5 text-xs font-semibold transition-colors ${categoryType === type ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[var(--brufin-line)]'}`}
                     >
                       {type} categories
                     </button>
@@ -763,7 +763,7 @@ export const SettingsModal: React.FC<Props> = ({
                     onChange={(event) => { setNewCategoryName(event.target.value); setCategoryError(''); }}
                     placeholder={categoryType === 'Expense' ? 'e.g. Pet care' : 'e.g. Freelance'}
                     aria-label={`New ${categoryType.toLowerCase()} category name`}
-                    className="min-w-0 flex-1 bg-[#F7F6F3] dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[var(--brufin-accent-ink)]/30"
+                    className="min-w-0 flex-1 bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[var(--brufin-accent-ink)]/30"
                   />
                   <button
                     type="submit"
@@ -776,7 +776,7 @@ export const SettingsModal: React.FC<Props> = ({
 
                 <div className="max-h-48 overflow-y-auto space-y-1.5 pr-0.5">
                   {categoryNames.map((name) => (
-                    <div key={name} className="flex items-center justify-between gap-2 rounded-xl border border-[#E8E1DB] dark:border-[#363B44] bg-[#F7F6F3]/70 dark:bg-[#1B1E22] px-2.5 py-2">
+                    <div key={name} className="flex items-center justify-between gap-2 rounded-xl border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] bg-[var(--brufin-canvas)]/70 dark:bg-[var(--brufin-surface-alt)] px-2.5 py-2">
                       <span className="min-w-0 truncate text-xs font-medium text-slate-700 dark:text-slate-200">{name}</span>
                       <button
                         type="button"
@@ -799,10 +799,10 @@ export const SettingsModal: React.FC<Props> = ({
           {activeSection === 'payment' && (
             <>
               {/* Manage Pre-Existing Payment Methods */}
-              <div id="settings-payment-methods" className="scroll-mt-4 p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
+              <div id="settings-payment-methods" className="scroll-mt-4 p-4 rounded-2xl bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-3 shadow-xs">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">
+                    <h3 className="text-xs font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] uppercase tracking-wider">
                       Payment Methods
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -813,7 +813,7 @@ export const SettingsModal: React.FC<Props> = ({
                     onClick={() => setShowAddPaymentMethod(!showAddPaymentMethod)}
                     className={`inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                       showAddPaymentMethod
-                        ? 'border border-[#E8E1DB] bg-white text-slate-600 hover:bg-slate-50 dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-slate-300 dark:hover:bg-[#363C3A]'
+                        ? 'border border-[var(--brufin-line)] bg-white text-slate-600 hover:bg-slate-50 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface-alt)] dark:text-slate-300 dark:hover:bg-[var(--brufin-hover-dark)]'
                         : 'bg-[var(--brufin-accent-bg)] text-white shadow-sm hover:bg-[var(--brufin-accent-bg-hover)]'
                     }`}
                   >
@@ -824,7 +824,7 @@ export const SettingsModal: React.FC<Props> = ({
 
                 {/* Inline Add Method Form */}
                 {showAddPaymentMethod && (
-                  <form onSubmit={handleAddPaymentMethod} className="p-3.5 rounded-xl bg-[#F7F6F3] dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 animate-fadeIn">
+                  <form onSubmit={handleAddPaymentMethod} className="p-3.5 rounded-xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-3 animate-fadeIn">
                     <div>
                       <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
                         Method Name <span className="text-rose-500">*</span>
@@ -834,7 +834,7 @@ export const SettingsModal: React.FC<Props> = ({
                         placeholder="e.g. Sodexo Meal Card, Cheque, Forex Card..."
                         value={newMethodName}
                         onChange={(e) => setNewMethodName(e.target.value)}
-                        className="w-full bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none"
+                        className="w-full bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none"
                         required
                       />
                     </div>
@@ -855,7 +855,7 @@ export const SettingsModal: React.FC<Props> = ({
                             className={`p-2 rounded-xl text-xs font-medium flex items-center gap-1.5 border transition-all cursor-pointer ${
                               newMethodIcon === opt.icon
                                 ? 'bg-[var(--brufin-accent-bg)] text-white border-[var(--brufin-accent-border)] shadow-sm font-bold'
-                                : 'bg-slate-50 dark:bg-[#1B1E22] border-[#E8E1DB] dark:border-[#363B44] text-slate-600 dark:text-slate-400'
+                                : 'bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-slate-600 dark:text-slate-400'
                             }`}
                           >
                             <CategoryIcon name={opt.icon} className="w-3.5 h-3.5 shrink-0" />
@@ -877,17 +877,17 @@ export const SettingsModal: React.FC<Props> = ({
                 {/* List of active payment methods */}
                 <div className="space-y-1.5 pt-1">
                   {paymentMethods.length === 0 && (
-                    <p className="rounded-xl border border-dashed border-[#E8E1DB] p-3 text-center text-xs text-slate-500 dark:border-[#363B44] dark:text-slate-400">
+                    <p className="rounded-xl border border-dashed border-[var(--brufin-line)] p-3 text-center text-xs text-slate-500 dark:border-[var(--brufin-line)] dark:text-slate-400">
                       No payment methods yet. Use <strong>Add method</strong> above to create your first one.
                     </p>
                   )}
                   {paymentMethods.map((pm) => (
                     <div
                       key={pm.id}
-                      className="p-2.5 rounded-xl bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] flex items-center justify-between transition-colors"
+                      className="p-2.5 rounded-xl bg-white dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] flex items-center justify-between transition-colors"
                     >
                       <div className="flex items-center space-x-2.5">
-                        <div className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-[#1B1E22] text-slate-600 dark:text-slate-300 flex items-center justify-center">
+                        <div className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-[var(--brufin-surface-alt)] text-slate-600 dark:text-slate-300 flex items-center justify-center">
                           <CategoryIcon name={pm.icon || 'CreditCard'} className="w-4 h-4" />
                         </div>
                         <div>
@@ -924,10 +924,10 @@ export const SettingsModal: React.FC<Props> = ({
               </div>
 
               {/* Manage Recurring Payments */}
-              <div id="settings-recurring" className="scroll-mt-4 p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
+              <div id="settings-recurring" className="scroll-mt-4 p-4 rounded-2xl bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-3 shadow-xs">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">
+                    <h3 className="text-xs font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] uppercase tracking-wider">
                       Recurring Payments
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400">Track subscriptions and fixed monthly bills so they appear in Expenses each month.</p>
@@ -936,7 +936,7 @@ export const SettingsModal: React.FC<Props> = ({
                     onClick={() => setShowAddRecurring(!showAddRecurring)}
                     className={`inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                       showAddRecurring
-                        ? 'border border-[#E8E1DB] bg-white text-slate-600 hover:bg-slate-50 dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-slate-300 dark:hover:bg-[#363C3A]'
+                        ? 'border border-[var(--brufin-line)] bg-white text-slate-600 hover:bg-slate-50 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface-alt)] dark:text-slate-300 dark:hover:bg-[var(--brufin-hover-dark)]'
                         : 'bg-[var(--brufin-accent-bg)] text-white shadow-sm hover:bg-[var(--brufin-accent-bg-hover)]'
                     }`}
                   >
@@ -946,21 +946,21 @@ export const SettingsModal: React.FC<Props> = ({
                 </div>
 
                 {showAddRecurring && (
-                  <form onSubmit={handleAddRecurring} className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] space-y-2 animate-fadeIn">
+                  <form onSubmit={handleAddRecurring} className="p-3 rounded-xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-2 animate-fadeIn">
                     <div className="grid grid-cols-2 gap-2">
                       <input
                         type="text"
                         placeholder="Name (e.g. Netflix)"
                         value={recName}
                         onChange={(e) => setRecName(e.target.value)}
-                        className="w-full bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                        className="w-full bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                       />
                       <input
                         type="number"
                         placeholder="Amount (₹)"
                         value={recAmount}
                         onChange={(e) => setRecAmount(e.target.value)}
-                        className="w-full bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                        className="w-full bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                       />
                     </div>
                     <input
@@ -968,7 +968,7 @@ export const SettingsModal: React.FC<Props> = ({
                       placeholder="Validity (e.g. Till Dec 2026)"
                       value={recValidity}
                       onChange={(e) => setRecValidity(e.target.value)}
-                      className="w-full bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
+                      className="w-full bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white"
                     />
                     <button
                       type="submit"
@@ -979,9 +979,9 @@ export const SettingsModal: React.FC<Props> = ({
                   </form>
                 )}
 
-                <div className="divide-y divide-slate-200/80 dark:divide-[#363B44]">
+                <div className="divide-y divide-slate-200/80 dark:divide-[var(--brufin-line)]">
                   {recurringPayments.length === 0 && (
-                    <p className="rounded-xl border border-dashed border-[#E8E1DB] p-3 text-center text-xs text-slate-500 dark:border-[#363B44] dark:text-slate-400">
+                    <p className="rounded-xl border border-dashed border-[var(--brufin-line)] p-3 text-center text-xs text-slate-500 dark:border-[var(--brufin-line)] dark:text-slate-400">
                       No recurring bills yet. Use <strong>Add bill</strong> above to track a subscription or fixed payment.
                     </p>
                   )}
@@ -1016,10 +1016,10 @@ export const SettingsModal: React.FC<Props> = ({
               />
 
               {/* Demo Mode & Database State */}
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
+              <div className="p-4 rounded-2xl bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-3 shadow-xs">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">
+                    <h3 className="text-xs font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] uppercase tracking-wider">
                       Database &amp; Demo Data
                     </h3>
                     <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
@@ -1060,7 +1060,7 @@ export const SettingsModal: React.FC<Props> = ({
                           onClose();
                         }
                       }}
-                      className="flex-1 py-2 px-3 rounded-xl bg-[#F7F6F3] dark:bg-[#1B1E22] hover:bg-slate-100 dark:hover:bg-[#363C3A] border border-[#E8E1DB] dark:border-[#363B44] text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
+                      className="flex-1 py-2 px-3 rounded-xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] hover:bg-slate-100 dark:hover:bg-[var(--brufin-hover-dark)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
                     >
                       <Database className="w-3.5 h-3.5 text-[var(--brufin-gold)] dark:text-[var(--brufin-accent-ink)]" />
                       <span>Load Sample Demo Data</span>
@@ -1070,8 +1070,8 @@ export const SettingsModal: React.FC<Props> = ({
               </div>
 
               {/* Backup & Export / Import */}
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3 shadow-xs">
-                <h3 className="text-xs font-bold text-slate-900 dark:text-[#F2F3F5] uppercase tracking-wider">
+              <div className="p-4 rounded-2xl bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-3 shadow-xs">
+                <h3 className="text-xs font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] uppercase tracking-wider">
                   Backup & Data Portability
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -1081,7 +1081,7 @@ export const SettingsModal: React.FC<Props> = ({
                 <div className="grid grid-cols-2 gap-2 pt-1">
                   <button
                     onClick={exportDatabaseJSON}
-                    className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#1B1E22] hover:bg-slate-100 dark:hover:bg-[#363C3A] border border-[#E8E1DB] dark:border-[#363B44] text-left transition-colors flex items-center space-x-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+                    className="p-3 rounded-xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] hover:bg-slate-100 dark:hover:bg-[var(--brufin-hover-dark)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-left transition-colors flex items-center space-x-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
                   >
                     <Download className="w-4 h-4 text-[var(--brufin-accent-ink)] shrink-0" />
                     <span>Export JSON Backup</span>
@@ -1089,7 +1089,7 @@ export const SettingsModal: React.FC<Props> = ({
 
                   <button
                     onClick={exportTransactionsCSV}
-                    className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#1B1E22] hover:bg-slate-100 dark:hover:bg-[#363C3A] border border-[#E8E1DB] dark:border-[#363B44] text-left transition-colors flex items-center space-x-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
+                    className="p-3 rounded-xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] hover:bg-slate-100 dark:hover:bg-[var(--brufin-hover-dark)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-left transition-colors flex items-center space-x-2 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer"
                   >
                     <FileSpreadsheet className="w-4 h-4 text-[var(--brufin-accent-ink)] shrink-0" />
                     <span>Export to Excel / CSV</span>
@@ -1097,7 +1097,7 @@ export const SettingsModal: React.FC<Props> = ({
                 </div>
 
                 <div className="pt-2">
-                  <label className="block p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#1B1E22] hover:bg-slate-100 dark:hover:bg-[#363C3A] border border-dashed border-[#E8E1DB] dark:border-[#363B44] text-center cursor-pointer transition-colors text-xs text-slate-600 dark:text-slate-300 font-semibold">
+                  <label className="block p-3 rounded-xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] hover:bg-slate-100 dark:hover:bg-[var(--brufin-hover-dark)] border border-dashed border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-center cursor-pointer transition-colors text-xs text-slate-600 dark:text-slate-300 font-semibold">
                     <Upload className="w-4 h-4 text-[var(--brufin-accent-ink)] inline mr-2" />
                     <span>Import JSON Backup File</span>
                     <input
@@ -1108,7 +1108,7 @@ export const SettingsModal: React.FC<Props> = ({
                     />
                   </label>
                 </div>
-                <label className="block cursor-pointer rounded-xl border border-dashed border-[#E8E1DB] bg-[#F7F6F3] p-3 text-center text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-slate-300 dark:hover:bg-[#363C3A]">
+                <label className="block cursor-pointer rounded-xl border border-dashed border-[var(--brufin-line)] bg-[var(--brufin-canvas)] p-3 text-center text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface-alt)] dark:text-slate-300 dark:hover:bg-[var(--brufin-hover-dark)]">
                   <Archive className="mr-2 inline h-4 w-4 text-[var(--brufin-accent-ink)]" />
                   <span>View or Restore Historical JSON / CSV</span>
                   <input type="file" accept=".json,.csv,application/json,text/csv" onChange={handleHistoricalFileChange} className="hidden" />

@@ -624,11 +624,11 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F6F3] dark:bg-[#17191C] text-slate-800 dark:text-[#F2F3F5] flex flex-col justify-between selection:bg-[var(--brufin-accent-soft)] selection:text-[#202322] dark:selection:bg-[var(--brufin-accent-bg)]/30 dark:selection:text-[var(--brufin-accent-ink)] font-sans antialiased transition-colors duration-200">
+    <div className="min-h-screen bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-canvas)] text-slate-800 dark:text-[var(--brufin-on-dark)] flex flex-col justify-between selection:bg-[var(--brufin-accent-soft)] selection:text-[#202322] dark:selection:bg-[var(--brufin-accent-bg)]/30 dark:selection:text-[var(--brufin-accent-ink)] font-sans antialiased transition-colors duration-200">
       {/* Toast Notification */}
       {toast && (
         <div
-          className="fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-2xl bg-[var(--brufin-accent-bg)] text-white text-xs font-semibold shadow-xl border border-[#E8E1DB] dark:border-[#363B44] backdrop-blur-md animate-fadeIn flex items-center gap-2"
+          className="fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-2xl bg-[var(--brufin-accent-bg)] text-white text-xs font-semibold shadow-xl border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] backdrop-blur-md animate-fadeIn flex items-center gap-2"
           style={{
             top: 'calc(var(--app-safe-top, 0px) + 4.5rem)',
           }}
@@ -657,7 +657,7 @@ export const App: React.FC = () => {
         onOpenSettings={() => setIsSettingsOpen(true)}
       />}
 
-      <div className="hidden lg:flex fixed right-4 bottom-4 z-40 items-center space-x-2 bg-white/90 dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] rounded-2xl p-1.5 shadow-xl">
+      <div className="hidden lg:flex fixed right-4 bottom-4 z-40 items-center space-x-2 bg-white/90 dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-2xl p-1.5 shadow-xl">
         <button
           onClick={() => setIsPhoneFrame(false)}
           className={`p-2 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-colors ${
@@ -684,7 +684,7 @@ export const App: React.FC = () => {
       <div
         className={`w-full mx-auto transition-all duration-300 flex-1 flex flex-col ${
           isPhoneFrame
-            ? 'max-w-md my-6 rounded-[40px] border-8 border-[#E8E1DB] dark:border-[#363B44] shadow-2xl overflow-hidden bg-[#F7F6F3] dark:bg-[#17191C] relative min-h-[820px]'
+            ? 'max-w-md my-6 rounded-[40px] border-8 border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-2xl overflow-hidden bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-canvas)] relative min-h-[820px]'
           : 'max-w-7xl lg:ml-64 lg:w-[calc(100%-16rem)] lg:max-w-none'
         }`}
       >
@@ -716,7 +716,7 @@ export const App: React.FC = () => {
 
         {/* Demo Mode Notice Banner */}
         {isDemoMode && (
-          <div className="bg-gradient-to-r from-[#FDF4E7] via-[#FFF8F3] to-[#FDF4E7] dark:from-[#272B2A] dark:via-[#202328] dark:to-[#272B2A] border-b border-[#E8E1DB] dark:border-[#363B44] px-4 py-2 flex items-center justify-between gap-2.5 text-xs animate-fadeIn">
+          <div className="bg-gradient-to-r from-[#FDF4E7] via-[#FFF8F3] to-[#FDF4E7] dark:from-[var(--brufin-surface-alt)] dark:via-[#202328] dark:to-[var(--brufin-surface-alt)] border-b border-[var(--brufin-line)] dark:border-[var(--brufin-line)] px-4 py-2 flex items-center justify-between gap-2.5 text-xs animate-fadeIn">
             <div className="flex items-center space-x-2 truncate">
               <span className="text-sm">☕</span>
               <span className="font-bold text-[var(--brufin-accent-ink)]">Demo Mode:</span>

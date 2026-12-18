@@ -54,33 +54,33 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
 
   return (
     <div
-      className={`p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] shadow-sm space-y-5 transition-colors ${className}`}
+      className={`p-5 sm:p-6 rounded-3xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm space-y-5 transition-colors ${className}`}
     >
       {/* Header & Mode Switcher */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E8E1DB] dark:border-[#363B44] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--brufin-line)] dark:border-[var(--brufin-line)] pb-4">
         <div className="flex items-center space-x-2.5">
           <div className="w-8 h-8 rounded-2xl bg-[var(--brufin-accent-bg)] text-white flex items-center justify-center shadow-sm shrink-0">
             <Calculator className="w-4 h-4 stroke-[2.5]" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-[#F2F3F5] tracking-tight">
+            <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-[var(--brufin-on-dark)] tracking-tight">
               Mutual Fund Returns Calculator
             </h2>
-            <p className="text-xs text-slate-500 dark:text-[#A5ACB7]">
+            <p className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
               Compounding wealth accumulator for Lumpsum & monthly SIP
             </p>
           </div>
         </div>
 
         {/* Lumpsum vs SIP Toggle */}
-        <div className="flex bg-[#F7F6F3] dark:bg-[#1B1E22] p-1 rounded-xl border border-[#E8E1DB] dark:border-[#363B44] self-start sm:self-auto">
+        <div className="flex bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] p-1 rounded-xl border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] self-start sm:self-auto">
           <button
             type="button"
             onClick={() => setCalcType('lumpsum')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               calcType === 'lumpsum'
                 ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
-                : 'text-slate-500 dark:text-[#A5ACB7] hover:text-slate-800 dark:hover:text-[#F2F3F5]'
+                : 'text-slate-500 dark:text-[var(--brufin-muted-on-dark)] hover:text-slate-800 dark:hover:text-[var(--brufin-on-dark)]'
             }`}
           >
             Lumpsum
@@ -91,7 +91,7 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
             className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               calcType === 'sip'
                 ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
-                : 'text-slate-500 dark:text-[#A5ACB7] hover:text-slate-800 dark:hover:text-[#F2F3F5]'
+                : 'text-slate-500 dark:text-[var(--brufin-muted-on-dark)] hover:text-slate-800 dark:hover:text-[var(--brufin-on-dark)]'
             }`}
           >
             Monthly SIP
@@ -108,7 +108,7 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
               <span className="font-semibold text-slate-700 dark:text-[var(--brufin-accent-ink)]">
                 {calcType === 'sip' ? 'Monthly investment' : 'Total investment'}
               </span>
-              <div className="flex items-center px-3 py-1 rounded-lg bg-[var(--brufin-accent-soft)]/30 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] font-extrabold text-sm">
+              <div className="flex items-center px-3 py-1 rounded-lg bg-[var(--brufin-accent-soft)]/30 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] font-extrabold text-sm">
                 <span className="mr-1">₹</span>
                 <input
                   type="number"
@@ -135,7 +135,7 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
               <span className="font-semibold text-slate-700 dark:text-[var(--brufin-accent-ink)]">
                 Expected return rate (p.a)
               </span>
-              <div className="flex items-center px-3 py-1 rounded-lg bg-[var(--brufin-accent-soft)]/30 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] font-extrabold text-sm">
+              <div className="flex items-center px-3 py-1 rounded-lg bg-[var(--brufin-accent-soft)]/30 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] font-extrabold text-sm">
                 <input
                   type="number"
                   step="0.5"
@@ -161,7 +161,7 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
           <div className="space-y-2">
             <div className="flex justify-between items-center text-xs">
               <span className="font-semibold text-slate-700 dark:text-[var(--brufin-accent-ink)]">Time period</span>
-              <div className="flex items-center px-3 py-1 rounded-lg bg-[var(--brufin-accent-soft)]/30 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] font-extrabold text-sm">
+              <div className="flex items-center px-3 py-1 rounded-lg bg-[var(--brufin-accent-soft)]/30 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] font-extrabold text-sm">
                 <input
                   type="number"
                   value={timePeriod}
@@ -184,16 +184,16 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
         </div>
 
         {/* Right Column: Visual Donut Chart */}
-        <div className="md:col-span-5 flex flex-col items-center justify-center p-3 rounded-2xl bg-[#F7F6F3]/60 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44]">
+        <div className="md:col-span-5 flex flex-col items-center justify-center p-3 rounded-2xl bg-[var(--brufin-canvas)]/60 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
           {/* Legend */}
           <div className="flex items-center space-x-4 text-xs font-medium mb-3">
             <div className="flex items-center space-x-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[var(--brufin-accent-soft)] dark:bg-[#30353D] border border-[#E8E1DB] dark:border-[#363B44]" />
-              <span className="text-slate-600 dark:text-[#A5ACB7]">Invested amount</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--brufin-accent-soft)] dark:bg-[#30353D] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]" />
+              <span className="text-slate-600 dark:text-[var(--brufin-muted-on-dark)]">Invested amount</span>
             </div>
             <div className="flex items-center space-x-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[var(--brufin-accent-bg)] dark:bg-[var(--brufin-accent-active)]" />
-              <span className="text-slate-600 dark:text-[#A5ACB7]">Est. returns</span>
+              <span className="text-slate-600 dark:text-[var(--brufin-muted-on-dark)]">Est. returns</span>
             </div>
           </div>
 
@@ -206,7 +206,7 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
                 r="38"
                 fill="transparent"
                 stroke="currentColor"
-                className="text-[#FED7B8]/30 dark:text-[#363C3A]"
+                className="text-[#FED7B8]/30 dark:text-[var(--brufin-hover-dark)]"
                 strokeWidth="16"
               />
               {/* Invested segment */}
@@ -216,7 +216,7 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
                 r="38"
                 fill="transparent"
                 stroke="var(--brufin-accent-soft)"
-                className="dark:stroke-[#363C3A]"
+                className="dark:stroke-[var(--brufin-hover-dark)]"
                 strokeWidth="16"
                 strokeDasharray={`${(investedPercent / 100) * 238.76} 238.76`}
                 strokeDashoffset="0"
@@ -235,10 +235,10 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
               />
             </svg>
             <div className="absolute flex flex-col items-center text-center px-2 pointer-events-none">
-              <span className="text-xs text-slate-500 dark:text-[#A5ACB7] uppercase font-bold">
+              <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] uppercase font-bold">
                 Total Value
               </span>
-              <span className="text-xs font-black text-[var(--brufin-accent-deep)] dark:text-[#F2F3F5]">
+              <span className="text-xs font-black text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-on-dark)]">
                 {formatINR(totalValue)}
               </span>
               <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">
@@ -250,23 +250,23 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
       </div>
 
       {/* Results Summary & Action Button */}
-      <div className="pt-4 border-t border-[#E8E1DB] dark:border-[#363B44] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+      <div className="pt-4 border-t border-[var(--brufin-line)] dark:border-[var(--brufin-line)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <div className="grid grid-cols-3 gap-3 text-left">
           <div>
-            <span className="text-xs text-slate-500 dark:text-[#A5ACB7] block font-medium">Invested amount</span>
-            <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-[#F2F3F5]">
+            <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] block font-medium">Invested amount</span>
+            <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-[var(--brufin-on-dark)]">
               {formatINR(investedAmount)}
             </span>
           </div>
           <div>
-            <span className="text-xs text-slate-500 dark:text-[#A5ACB7] block font-medium">Est. returns</span>
+            <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] block font-medium">Est. returns</span>
             <span className="text-xs sm:text-sm font-extrabold text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)]">
               +{formatINR(estReturns)}
             </span>
           </div>
           <div>
-            <span className="text-xs text-slate-500 dark:text-[#A5ACB7] block font-medium">Total wealth</span>
-            <span className="text-xs sm:text-sm font-extrabold text-[var(--brufin-accent-deep)] dark:text-[#F2F3F5]">
+            <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] block font-medium">Total wealth</span>
+            <span className="text-xs sm:text-sm font-extrabold text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-on-dark)]">
               {formatINR(totalValue)}
             </span>
           </div>

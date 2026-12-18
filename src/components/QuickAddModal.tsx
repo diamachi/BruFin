@@ -198,11 +198,11 @@ export const QuickAddModal: React.FC<Props> = ({
         aria-modal="true"
         aria-labelledby="quick-add-title"
         tabIndex={-1}
-        className="w-full max-w-lg max-h-[92vh] sm:max-h-[85vh] bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden text-slate-800 dark:text-slate-100 outline-none"
+        className="w-full max-w-lg max-h-[92vh] sm:max-h-[85vh] bg-white dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden text-slate-800 dark:text-slate-100 outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-5 py-4 border-b border-[#E8E1DB] dark:border-[#363B44] flex items-center justify-between bg-white dark:bg-[#1B1E22] sticky top-0 z-10">
+        <div className="px-5 py-4 border-b border-[var(--brufin-line)] dark:border-[var(--brufin-line)] flex items-center justify-between bg-white dark:bg-[var(--brufin-surface-alt)] sticky top-0 z-10">
           <div className="flex items-center space-x-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[var(--brufin-accent-bg)]" />
             <h2 id="quick-add-title" className="text-base font-bold text-slate-900 dark:text-white tracking-tight">
@@ -213,7 +213,7 @@ export const QuickAddModal: React.FC<Props> = ({
             type="button"
             onClick={onClose}
             aria-label="Close transaction form"
-            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-[#363C3A] text-slate-500 hover:text-slate-800 dark:hover:text-white transition-colors cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-[var(--brufin-hover-dark)] text-slate-500 hover:text-slate-800 dark:hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -232,7 +232,7 @@ export const QuickAddModal: React.FC<Props> = ({
             <span id="quick-add-type-label" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
               Transaction type <span className="text-rose-600 dark:text-rose-400">*</span>
             </span>
-            <div role="group" aria-labelledby="quick-add-type-label" className="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-[#17191C] rounded-2xl border border-[#E8E1DB] dark:border-[#363B44]">
+            <div role="group" aria-labelledby="quick-add-type-label" className="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-[var(--brufin-canvas)] rounded-2xl border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
               <button
                 type="button"
                 aria-pressed={type === 'Expense'}
@@ -283,7 +283,7 @@ export const QuickAddModal: React.FC<Props> = ({
                   setAmount(e.target.value);
                   if (error) setError('');
                 }}
-                className="w-full bg-slate-50 dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] focus:border-[var(--brufin-accent-border)] rounded-2xl pl-9 pr-4 py-3 text-2xl font-black text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none"
+                className="w-full bg-slate-50 dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] focus:border-[var(--brufin-accent-border)] rounded-2xl pl-9 pr-4 py-3 text-2xl font-black text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none"
               />
             </div>
             {/* Quick Amount Chips */}
@@ -293,7 +293,7 @@ export const QuickAddModal: React.FC<Props> = ({
                   key={quickVal}
                   type="button"
                   onClick={() => handleQuickAmount(quickVal)}
-                  className="min-h-11 px-3 py-1 rounded-xl bg-slate-100 dark:bg-[#17191C] hover:bg-slate-200 dark:hover:bg-[#272B2A] text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap border border-[#E8E1DB] dark:border-[#363B44] transition-colors text-xs cursor-pointer"
+                  className="min-h-11 px-3 py-1 rounded-xl bg-slate-100 dark:bg-[var(--brufin-canvas)] hover:bg-slate-200 dark:hover:bg-[var(--brufin-surface-alt)] text-slate-700 dark:text-slate-300 font-medium whitespace-nowrap border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] transition-colors text-xs cursor-pointer"
                 >
                   ₹{quickVal}
                 </button>
@@ -321,7 +321,7 @@ export const QuickAddModal: React.FC<Props> = ({
                     className={`flex min-h-11 items-center gap-2 px-3 py-2 rounded-xl text-left text-xs transition-all border cursor-pointer ${
                       isSelected
                         ? 'bg-[var(--brufin-accent-bg)] text-white border-[var(--brufin-accent-border)] font-bold shadow-sm'
-                        : 'bg-slate-50 dark:bg-[#17191C] border-[#E8E1DB] dark:border-[#363B44] hover:border-slate-300 dark:hover:border-slate-600 text-slate-700 dark:text-slate-300'
+                        : 'bg-slate-50 dark:bg-[var(--brufin-canvas)] border-[var(--brufin-line)] dark:border-[var(--brufin-line)] hover:border-slate-300 dark:hover:border-slate-600 text-slate-700 dark:text-slate-300'
                     }`}
                   >
                     <div
@@ -341,13 +341,13 @@ export const QuickAddModal: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => { setShowNewCategory(true); setCategoryCreateError(''); }}
-                    className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#E8E1DB] px-3 py-2 text-xs font-semibold text-slate-500 transition-colors hover:border-[var(--brufin-accent-border)] hover:text-[var(--brufin-accent-ink)] dark:border-[#363B44] dark:text-slate-400 dark:hover:text-[var(--brufin-accent-ink)] cursor-pointer"
+                    className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--brufin-line)] px-3 py-2 text-xs font-semibold text-slate-500 transition-colors hover:border-[var(--brufin-accent-border)] hover:text-[var(--brufin-accent-ink)] dark:border-[var(--brufin-line)] dark:text-slate-400 dark:hover:text-[var(--brufin-accent-ink)] cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add your own {type.toLowerCase()} category</span>
                   </button>
                 ) : (
-                  <div className="space-y-2 rounded-xl border border-[#E8E1DB] bg-slate-50 p-2 dark:border-[#363B44] dark:bg-[#17191C] animate-fadeIn">
+                  <div className="space-y-2 rounded-xl border border-[var(--brufin-line)] bg-slate-50 p-2 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-canvas)] animate-fadeIn">
                     <div className="flex gap-2">
                       <input
                         autoFocus
@@ -363,7 +363,7 @@ export const QuickAddModal: React.FC<Props> = ({
                           }
                         }}
                         aria-label={`New ${type.toLowerCase()} category name`}
-                        className="min-h-11 min-w-0 flex-1 rounded-lg border border-[#E8E1DB] bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-white"
+                        className="min-h-11 min-w-0 flex-1 rounded-lg border border-[var(--brufin-line)] bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface-alt)] dark:text-white"
                       />
                       <button
                         type="button"
@@ -377,7 +377,7 @@ export const QuickAddModal: React.FC<Props> = ({
                         type="button"
                         onClick={() => { setShowNewCategory(false); setNewCategoryName(''); setCategoryCreateError(''); }}
                         aria-label="Cancel new category"
-                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-[#363C3A] dark:hover:text-white cursor-pointer"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-[var(--brufin-hover-dark)] dark:hover:text-white cursor-pointer"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -394,7 +394,7 @@ export const QuickAddModal: React.FC<Props> = ({
                 placeholder="Specify other category..."
                 value={customCategory}
                 onChange={(e) => setCustomCategory(e.target.value)}
-                className="mt-2 w-full bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] focus:border-[var(--brufin-accent-border)] focus:ring-1 focus:ring-[var(--brufin-accent-ink)] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-[#F2F3F5] placeholder-slate-400 focus:outline-none"
+                className="mt-2 w-full bg-white dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] focus:border-[var(--brufin-accent-border)] focus:ring-1 focus:ring-[var(--brufin-accent-ink)] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-[var(--brufin-on-dark)] placeholder-slate-400 focus:outline-none"
               />
             )}
           </div>
@@ -411,7 +411,7 @@ export const QuickAddModal: React.FC<Props> = ({
                 placeholder="e.g. Chai, Groceries, Rent, Salary..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                className="min-h-11 w-full bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] focus:border-[var(--brufin-accent-border)] focus:ring-1 focus:ring-[var(--brufin-accent-ink)] rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-[#F2F3F5] placeholder-slate-400 focus:outline-none transition-colors"
+                className="min-h-11 w-full bg-white dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] focus:border-[var(--brufin-accent-border)] focus:ring-1 focus:ring-[var(--brufin-accent-ink)] rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-[var(--brufin-on-dark)] placeholder-slate-400 focus:outline-none transition-colors"
               />
             </div>
             {/* Suggestions */}
@@ -422,7 +422,7 @@ export const QuickAddModal: React.FC<Props> = ({
                     key={i}
                     type="button"
                     onClick={() => setDescription(desc)}
-                    className="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[#1B1E22] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border border-[#E8E1DB] dark:border-[#363B44] hover:border-[var(--brufin-accent-border)] cursor-pointer"
+                    className="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-[var(--brufin-surface-alt)] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] hover:border-[var(--brufin-accent-border)] cursor-pointer"
                   >
                     {desc}
                   </button>
@@ -451,7 +451,7 @@ export const QuickAddModal: React.FC<Props> = ({
                     className={`min-h-11 px-3 py-1.5 rounded-xl text-xs transition-all border flex items-center gap-1.5 cursor-pointer ${
                       isSelected
                         ? 'bg-[var(--brufin-accent-bg)] text-white font-bold border-[var(--brufin-accent-border)] shadow-sm'
-                        : 'bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] text-slate-700 dark:text-slate-300 hover:border-[var(--brufin-accent-border)]/50'
+                        : 'bg-white dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-slate-700 dark:text-slate-300 hover:border-[var(--brufin-accent-border)]/50'
                     }`}
                   >
                     <CategoryIcon name={pm.icon} className="w-3.5 h-3.5" />
@@ -466,13 +466,13 @@ export const QuickAddModal: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => { setShowNewPaymentMethod(true); setPaymentCreateError(''); }}
-                    className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#E8E1DB] px-3 py-2 text-xs font-semibold text-slate-500 transition-colors hover:border-[var(--brufin-accent-border)] hover:text-[var(--brufin-accent-ink)] dark:border-[#363B44] dark:text-slate-400 dark:hover:text-[var(--brufin-accent-ink)] cursor-pointer"
+                    className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--brufin-line)] px-3 py-2 text-xs font-semibold text-slate-500 transition-colors hover:border-[var(--brufin-accent-border)] hover:text-[var(--brufin-accent-ink)] dark:border-[var(--brufin-line)] dark:text-slate-400 dark:hover:text-[var(--brufin-accent-ink)] cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add your own payment method</span>
                   </button>
                 ) : (
-                  <div className="space-y-2 rounded-xl border border-[#E8E1DB] bg-slate-50 p-2 dark:border-[#363B44] dark:bg-[#17191C] animate-fadeIn">
+                  <div className="space-y-2 rounded-xl border border-[var(--brufin-line)] bg-slate-50 p-2 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-canvas)] animate-fadeIn">
                     <div className="flex gap-2">
                       <input
                         autoFocus
@@ -488,7 +488,7 @@ export const QuickAddModal: React.FC<Props> = ({
                           }
                         }}
                         aria-label="New payment method name"
-                        className="min-h-11 min-w-0 flex-1 rounded-lg border border-[#E8E1DB] bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none dark:border-[#363B44] dark:bg-[#1B1E22] dark:text-white"
+                        className="min-h-11 min-w-0 flex-1 rounded-lg border border-[var(--brufin-line)] bg-white px-2.5 py-1.5 text-xs text-slate-900 focus:outline-none dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface-alt)] dark:text-white"
                       />
                       <button
                         type="button"
@@ -502,7 +502,7 @@ export const QuickAddModal: React.FC<Props> = ({
                         type="button"
                         onClick={() => { setShowNewPaymentMethod(false); setNewPaymentMethodName(''); setPaymentCreateError(''); }}
                         aria-label="Cancel new payment method"
-                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-[#363C3A] dark:hover:text-white cursor-pointer"
+                        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-[var(--brufin-hover-dark)] dark:hover:text-white cursor-pointer"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -519,7 +519,7 @@ export const QuickAddModal: React.FC<Props> = ({
                 placeholder="Specify other payment mode..."
                 value={customPaymentMode}
                 onChange={(e) => setCustomPaymentMode(e.target.value)}
-                className="mt-2 w-full bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] focus:border-[var(--brufin-accent-border)] focus:ring-1 focus:ring-[var(--brufin-accent-ink)] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-[#F2F3F5] placeholder-slate-400 focus:outline-none"
+                className="mt-2 w-full bg-white dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] focus:border-[var(--brufin-accent-border)] focus:ring-1 focus:ring-[var(--brufin-accent-ink)] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-[var(--brufin-on-dark)] placeholder-slate-400 focus:outline-none"
               />
             )}
           </div>
@@ -534,7 +534,7 @@ export const QuickAddModal: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={() => setDate(getTodayDateString())}
-                  className="min-h-9 text-xs px-3 py-1 rounded-lg bg-slate-100 dark:bg-[#1B1E22] text-slate-600 dark:text-slate-300 hover:bg-slate-200 cursor-pointer"
+                  className="min-h-9 text-xs px-3 py-1 rounded-lg bg-slate-100 dark:bg-[var(--brufin-surface-alt)] text-slate-600 dark:text-slate-300 hover:bg-slate-200 cursor-pointer"
                 >
                   Today
                 </button>
@@ -545,7 +545,7 @@ export const QuickAddModal: React.FC<Props> = ({
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="min-h-11 w-full bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] focus:border-[var(--brufin-accent-border)] focus:ring-1 focus:ring-[var(--brufin-accent-ink)] rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-[#F2F3F5] focus:outline-none accent-[var(--brufin-accent-bg)] [color-scheme:light] dark:[color-scheme:dark]"
+              className="min-h-11 w-full bg-white dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] focus:border-[var(--brufin-accent-border)] focus:ring-1 focus:ring-[var(--brufin-accent-ink)] rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-[var(--brufin-on-dark)] focus:outline-none accent-[var(--brufin-accent-bg)] [color-scheme:light] dark:[color-scheme:dark]"
             />
           </div>
 
@@ -560,16 +560,16 @@ export const QuickAddModal: React.FC<Props> = ({
               placeholder="e.g. Coupon worked, Split with roommate, Bill #..."
               value={remarks}
               onChange={(e) => setRemarks(e.target.value)}
-              className="w-full bg-white dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] focus:border-[var(--brufin-accent-border)] focus:ring-1 focus:ring-[var(--brufin-accent-ink)] rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-[#F2F3F5] placeholder-slate-400 focus:outline-none"
+              className="w-full bg-white dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] focus:border-[var(--brufin-accent-border)] focus:ring-1 focus:ring-[var(--brufin-accent-ink)] rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-[var(--brufin-on-dark)] placeholder-slate-400 focus:outline-none"
             />
           </div>
 
           {/* Action Buttons */}
-          <div className="pt-2 flex items-center justify-between gap-3 border-t border-[#E8E1DB] dark:border-[#363B44]">
+          <div className="pt-2 flex items-center justify-between gap-3 border-t border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
             <button
               type="button"
               onClick={handleClear}
-              className="min-h-11 px-4 py-2.5 rounded-xl border border-[#E8E1DB] dark:border-[#363B44] hover:bg-slate-100 dark:hover:bg-[#363C3A] text-slate-600 dark:text-slate-400 text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="min-h-11 px-4 py-2.5 rounded-xl border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] hover:bg-slate-100 dark:hover:bg-[var(--brufin-hover-dark)] text-slate-600 dark:text-slate-400 text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Clear Form</span>

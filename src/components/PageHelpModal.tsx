@@ -140,32 +140,32 @@ export const PageHelpModal: React.FC<Props> = ({ tab, isOpen, onClose }) => {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-[#F7F6F3] dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] rounded-3xl shadow-2xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-md bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-3xl shadow-2xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-[#E8E1DB] dark:border-[#363B44] pb-3">
+        <div className="flex items-start justify-between border-b border-[var(--brufin-line)] dark:border-[var(--brufin-line)] pb-3">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 rounded-2xl bg-[var(--brufin-accent-bg)] text-white flex items-center justify-center shrink-0 shadow-sm">
               <Icon className="w-5 h-5 stroke-[2]" />
             </div>
             <div>
               <div className="flex items-center space-x-1.5">
-                <h3 className="text-base font-extrabold text-slate-900 dark:text-[#F2F3F5] tracking-tight">
+                <h3 className="text-base font-extrabold text-slate-900 dark:text-[var(--brufin-on-dark)] tracking-tight">
                   {info.title}
                 </h3>
                 <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] border border-[var(--brufin-accent-border)]/30">
                   Help & Guide
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-[#A5ACB7] mt-0.5 font-medium">
+              <p className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] mt-0.5 font-medium">
                 {info.tagline}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-[#F2F3F5] transition-colors cursor-pointer"
+            className="p-1 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-[var(--brufin-on-dark)] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -177,7 +177,7 @@ export const PageHelpModal: React.FC<Props> = ({ tab, isOpen, onClose }) => {
             <HelpCircle className="w-3.5 h-3.5" />
             <span>What This Page Does</span>
           </h4>
-          <ul className="space-y-1.5 bg-white/70 dark:bg-[#1B1E22] p-3 rounded-2xl border border-[#E8E1DB] dark:border-[#363B44] text-xs text-slate-700 dark:text-[#E8DDD2]">
+          <ul className="space-y-1.5 bg-white/70 dark:bg-[var(--brufin-surface-alt)] p-3 rounded-2xl border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-xs text-slate-700 dark:text-[#E8DDD2]">
             {info.whatItDoes.map((item, idx) => (
               <li key={idx} className="flex items-start space-x-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--brufin-accent-bg)] shrink-0 mt-1.5" />
@@ -193,7 +193,7 @@ export const PageHelpModal: React.FC<Props> = ({ tab, isOpen, onClose }) => {
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>How to Use It</span>
           </h4>
-          <ol className="space-y-2 bg-white/70 dark:bg-[#1B1E22] p-3 rounded-2xl border border-[#E8E1DB] dark:border-[#363B44] text-xs text-slate-700 dark:text-[#F2F3F5]">
+          <ol className="space-y-2 bg-white/70 dark:bg-[var(--brufin-surface-alt)] p-3 rounded-2xl border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-xs text-slate-700 dark:text-[var(--brufin-on-dark)]">
             {info.howToUse.map((step, idx) => (
               <li key={idx} className="flex items-start space-x-2.5">
                 <span className="w-4 h-4 rounded-full bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
@@ -206,9 +206,9 @@ export const PageHelpModal: React.FC<Props> = ({ tab, isOpen, onClose }) => {
         </div>
 
         {/* Section 3: Pro-tip */}
-        <div className="p-3 rounded-2xl bg-[var(--brufin-accent-soft)]/30 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] flex items-start space-x-2.5 text-xs">
+        <div className="p-3 rounded-2xl bg-[var(--brufin-accent-soft)]/30 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] flex items-start space-x-2.5 text-xs">
           <Lightbulb className="w-4 h-4 text-[var(--brufin-accent-ink)] shrink-0 mt-0.5" />
-          <p className="text-slate-800 dark:text-[#F2F3F5] leading-relaxed">
+          <p className="text-slate-800 dark:text-[var(--brufin-on-dark)] leading-relaxed">
             <strong className="font-bold text-[var(--brufin-accent-ink)]">Pro Tip: </strong>
             {info.proTip}
           </p>

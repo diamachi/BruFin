@@ -86,19 +86,19 @@ export const DashboardView: React.FC<Props> = ({
   return (
     <div className="dashboard-container space-y-4 animate-fadeIn">
       {/* 1. Greeting & EOM Banner (compact info is also available in the dashboard cards on phones) */}
-      <div className="hidden sm:flex p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] shadow-sm items-center justify-between gap-3 transition-colors">
+      <div className="hidden sm:flex p-4 sm:p-5 rounded-3xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm items-center justify-between gap-3 transition-colors">
         <div className="space-y-0.5 min-w-0">
-          <div className="flex items-center space-x-1.5 text-slate-500 dark:text-[#A5ACB7] text-xs font-semibold uppercase tracking-wider">
+          <div className="flex items-center space-x-1.5 text-slate-500 dark:text-[var(--brufin-muted-on-dark)] text-xs font-semibold uppercase tracking-wider">
             <Calendar className="w-3.5 h-3.5 shrink-0" />
             <span className="truncate">Dashboard • {greeting.dateText}</span>
           </div>
-          <p className="text-slate-900 dark:text-[#F2F3F5] text-sm sm:text-base font-bold truncate">
+          <p className="text-slate-900 dark:text-[var(--brufin-on-dark)] text-sm sm:text-base font-bold truncate">
             {greeting.daysLeft === 0 ? "Last day of the month!" : `${greeting.daysLeft} days left this month`}
           </p>
         </div>
         <div className="flex items-center space-x-3 text-right shrink-0">
           <div>
-            <span className="text-xs text-slate-400 dark:text-[#A5ACB7] block uppercase font-bold">Target</span>
+            <span className="text-xs text-slate-400 dark:text-[var(--brufin-muted-on-dark)] block uppercase font-bold">Target</span>
             <span className="text-sm sm:text-base font-black text-slate-700 dark:text-slate-200">{formatINR(monthlyTarget)}</span>
           </div>
         </div>
@@ -109,10 +109,10 @@ export const DashboardView: React.FC<Props> = ({
       <div data-tour="budget-card" className={`p-4 sm:p-5 rounded-3xl border transition-all shadow-sm dark:shadow-xl ${
         isBudgetOvershot
           ? 'bg-rose-50/50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-900/40'
-          : 'bg-white dark:bg-[#22252A] border-[#E8E1DB] dark:border-[#363B44]'
+          : 'bg-white dark:bg-[var(--brufin-surface)] border-[var(--brufin-line)] dark:border-[var(--brufin-line)]'
       }`}>
         <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
-          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#A5ACB7]">
+          <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
             Monthly Target Status
           </span>
           <span className={`px-3 py-1 rounded-full text-xs font-bold border flex items-center gap-1.5 shrink-0 ${
@@ -167,7 +167,7 @@ export const DashboardView: React.FC<Props> = ({
             </button>
             <span>{spentPercent}%</span>
           </div>
-          <div className="w-full h-2 bg-slate-100 dark:bg-[#1B1E22] rounded-full overflow-hidden p-0.5 border border-[#E8E1DB] dark:border-[#363B44]">
+          <div className="w-full h-2 bg-slate-100 dark:bg-[var(--brufin-surface-alt)] rounded-full overflow-hidden p-0.5 border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
             <div
               className={`h-full rounded-full transition-all duration-500 ${
                 spentPercent > 100
@@ -182,10 +182,10 @@ export const DashboardView: React.FC<Props> = ({
         </div>
 
         {/* Quick Navigate Buttons: Expenses & Income */}
-        <div className="hidden sm:grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-[#363B44]">
+        <div className="hidden sm:grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-[var(--brufin-line)]">
           <button
             onClick={onNavigateToTransactions}
-            className="flex items-center justify-between gap-3 rounded-xl p-2 text-left transition-colors hover:bg-slate-50 dark:hover:bg-[#1B1E22] group"
+            className="flex items-center justify-between gap-3 rounded-xl p-2 text-left transition-colors hover:bg-slate-50 dark:hover:bg-[var(--brufin-surface-alt)] group"
           >
             <div>
               <span className="text-xs text-slate-500 dark:text-slate-400 uppercase font-bold flex items-center gap-1">
@@ -198,7 +198,7 @@ export const DashboardView: React.FC<Props> = ({
 
           <button
             onClick={onNavigateToIncome}
-            className="flex items-center justify-between gap-3 rounded-xl p-2 text-left transition-colors hover:bg-slate-50 dark:hover:bg-[#1B1E22] group"
+            className="flex items-center justify-between gap-3 rounded-xl p-2 text-left transition-colors hover:bg-slate-50 dark:hover:bg-[var(--brufin-surface-alt)] group"
           >
             <div>
               <span className="text-xs text-slate-500 dark:text-slate-400 uppercase font-bold flex items-center gap-1">
@@ -222,7 +222,7 @@ export const DashboardView: React.FC<Props> = ({
 
       <div className="dashboard-detail-grid grid grid-cols-1 items-start gap-4">
       {/* 6. Unified Bank & Cash Balances Card */}
-      <div className="p-5 rounded-3xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] shadow-sm space-y-3.5">
+      <div className="p-5 rounded-3xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm space-y-3.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
             <div className="w-8 h-8 rounded-2xl bg-[var(--brufin-accent-bg)] flex items-center justify-center text-white shadow-sm shrink-0">
@@ -258,7 +258,7 @@ export const DashboardView: React.FC<Props> = ({
         </div>
 
         {/* 2-Column Start & End Balance Display */}
-        <div className="grid grid-cols-2 gap-4 border-t border-[#E8E1DB] pt-3 dark:border-[#363B44]">
+        <div className="grid grid-cols-2 gap-4 border-t border-[var(--brufin-line)] pt-3 dark:border-[var(--brufin-line)]">
           <div className="pr-3">
             <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
               Starting (1st of month)
@@ -268,7 +268,7 @@ export const DashboardView: React.FC<Props> = ({
             </span>
           </div>
 
-          <div className="border-l border-[#E8E1DB] pl-4 dark:border-[#363B44]">
+          <div className="border-l border-[var(--brufin-line)] pl-4 dark:border-[var(--brufin-line)]">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
                 Ending / Current
@@ -322,10 +322,10 @@ export const DashboardView: React.FC<Props> = ({
         {/* Credit Card Quick Teaser */}
         <div
           onClick={onNavigateToCards}
-          className="p-4 rounded-2xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] hover:border-slate-300 dark:hover:border-slate-700 cursor-pointer transition-all flex items-center justify-between shadow-sm"
+          className="p-4 rounded-2xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] hover:border-slate-300 dark:hover:border-slate-700 cursor-pointer transition-all flex items-center justify-between shadow-sm"
         >
           <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#1B1E22] text-slate-700 dark:text-slate-300 flex items-center justify-center border border-[#E8E1DB] dark:border-[#363B44]">
+            <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[var(--brufin-surface-alt)] text-slate-700 dark:text-slate-300 flex items-center justify-center border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
               <Wallet className="w-4 h-4" />
             </div>
             <div>
@@ -343,7 +343,7 @@ export const DashboardView: React.FC<Props> = ({
         {onNavigateToLoans && (
           <div
             onClick={onNavigateToLoans}
-            className="p-4 rounded-2xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] hover:border-slate-300 dark:hover:border-slate-700 cursor-pointer transition-all flex items-center justify-between shadow-sm"
+            className="p-4 rounded-2xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] hover:border-slate-300 dark:hover:border-slate-700 cursor-pointer transition-all flex items-center justify-between shadow-sm"
           >
             <div className="flex items-center space-x-3">
               <div className="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 flex items-center justify-center border border-rose-200 dark:border-rose-800/40">

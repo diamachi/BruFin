@@ -39,12 +39,12 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
       {moreOpen && (
         <div className="fixed inset-0 z-40 bg-black/50 animate-fadeIn" onClick={() => setMoreOpen(false)}>
           <div
-            className="absolute inset-x-0 bottom-0 mx-auto max-w-md rounded-t-3xl border border-[#E8E1DB] bg-white p-4 shadow-2xl dark:border-[#363B44] dark:bg-[#22252A]"
+            className="absolute inset-x-0 bottom-0 mx-auto max-w-md rounded-t-3xl border border-[var(--brufin-line)] bg-white p-4 shadow-2xl dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)]"
             style={{ paddingBottom: 'calc(var(--app-safe-bottom, 0px) + 1.5rem)' }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-sm font-bold text-slate-900 dark:text-[#F2F3F5]">More</h2>
+              <h2 className="text-sm font-bold text-slate-900 dark:text-[var(--brufin-on-dark)]">More</h2>
               <button
                 onClick={() => setMoreOpen(false)}
                 aria-label="Close menu"
@@ -61,7 +61,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
                   className={`flex min-h-11 items-center gap-2.5 rounded-2xl border p-3 text-left text-xs font-semibold transition-colors cursor-pointer ${
                     activeTab === id
                       ? 'bg-[var(--brufin-accent-selected)] text-[var(--brufin-accent-ink)] border-[var(--brufin-accent-border)] dark:bg-[var(--brufin-accent-active)]/20'
-                      : 'bg-white text-slate-700 border-[#E8E1DB] hover:border-[var(--brufin-accent-border)]/50 dark:bg-[#1B1E22] dark:text-slate-200 dark:border-[#363B44]'
+                      : 'bg-white text-slate-700 border-[var(--brufin-line)] hover:border-[var(--brufin-accent-border)]/50 dark:bg-[var(--brufin-surface-alt)] dark:text-slate-200 dark:border-[var(--brufin-line)]'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -79,7 +79,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
           paddingBottom: 'calc(var(--app-safe-bottom, 0px) + 0.75rem)',
         }}
       >
-        <nav className="relative bg-white/98 dark:bg-[#22252A]/98 border border-[#E8E1DB] dark:border-[#363B44] rounded-3xl shadow-xl dark:shadow-[0_8px_30px_rgba(0,0,0,0.7)] px-2 py-1.5 grid grid-cols-2 items-center transition-colors">
+        <nav className="relative bg-white/98 dark:bg-[var(--brufin-surface)]/98 border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-3xl shadow-xl dark:shadow-[0_8px_30px_rgba(0,0,0,0.7)] px-2 py-1.5 grid grid-cols-2 items-center transition-colors">
           {/* Left Half: Dashboard & Expenses */}
           <div className="flex items-center justify-around pr-7">
             {/* 1. Dashboard */}
@@ -90,7 +90,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
               className={`flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl py-1 transition-all duration-200 cursor-pointer ${
                 activeTab === 'dashboard'
                   ? 'text-[var(--brufin-accent-ink)] font-bold'
-                  : 'text-slate-500 dark:text-[#A5ACB7] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5]'
+                  : 'text-slate-500 dark:text-[var(--brufin-muted-on-dark)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[var(--brufin-on-dark)]'
               }`}
             >
               <LayoutDashboard className={`w-5 h-5 transition-transform ${activeTab === 'dashboard' ? 'scale-110' : ''}`} />
@@ -105,7 +105,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
               className={`flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl py-1 transition-all duration-200 cursor-pointer ${
                 isExpensesActive
                   ? 'text-[var(--brufin-accent-ink)] font-bold'
-                  : 'text-slate-500 dark:text-[#A5ACB7] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5]'
+                  : 'text-slate-500 dark:text-[var(--brufin-muted-on-dark)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[var(--brufin-on-dark)]'
               }`}
             >
               <ReceiptText className={`w-5 h-5 transition-transform ${isExpensesActive ? 'scale-110' : ''}`} />
@@ -137,7 +137,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
               className={`flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl py-1 transition-all duration-200 cursor-pointer ${
                 activeTab === 'cards'
                   ? 'text-[var(--brufin-accent-ink)] font-bold'
-                  : 'text-slate-500 dark:text-[#A5ACB7] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5]'
+                  : 'text-slate-500 dark:text-[var(--brufin-muted-on-dark)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[var(--brufin-on-dark)]'
               }`}
             >
               <CreditCard className={`w-5 h-5 transition-transform ${activeTab === 'cards' ? 'scale-110' : ''}`} />
@@ -153,7 +153,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
               className={`flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl py-1 transition-all duration-200 cursor-pointer ${
                 isMoreActive
                   ? 'text-[var(--brufin-accent-ink)] font-bold'
-                  : 'text-slate-500 dark:text-[#A5ACB7] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[#F2F3F5]'
+                  : 'text-slate-500 dark:text-[var(--brufin-muted-on-dark)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[var(--brufin-on-dark)]'
               }`}
             >
               <MoreHorizontal className={`w-5 h-5 transition-transform ${isMoreActive ? 'scale-110' : ''}`} />

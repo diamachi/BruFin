@@ -41,7 +41,7 @@ export const DiagnosticsBar: React.FC<Props> = ({ onOpenDetails }) => {
       : memory.status === 'moderate'
       ? 'bg-amber-500'
       : 'bg-emerald-500';
-  const capsuleStyle = 'inline-flex items-center gap-1.5 rounded-full border border-[#E8E1DB] bg-white/80 px-2 py-1.5 text-xs font-semibold leading-none text-slate-600 shadow-sm dark:border-[#363B44] dark:bg-[#25292F]/90 dark:text-slate-200';
+  const capsuleStyle = 'inline-flex items-center gap-1.5 rounded-full border border-[var(--brufin-line)] bg-white/80 px-2 py-1.5 text-xs font-semibold leading-none text-slate-600 shadow-sm dark:border-[var(--brufin-line)] dark:bg-[#25292F]/90 dark:text-slate-200';
 
   return (
     <div className="w-[min(17rem,calc(100vw-1.5rem))] space-y-2" aria-label="Local diagnostics">

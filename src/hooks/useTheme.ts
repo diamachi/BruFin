@@ -26,7 +26,7 @@ export function useTheme() {
     }
     try { localStorage.setItem('brufin_theme', theme); } catch { /* Keep the theme active for this session. */ }
     // Keep the browser/status-bar chrome in sync with the active theme (iOS PWA).
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#17191C' : '#F7F6F3');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? 'var(--brufin-canvas)' : 'var(--brufin-canvas)');
   }, [theme]);
 
   useEffect(() => {

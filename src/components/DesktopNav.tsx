@@ -25,12 +25,12 @@ const items: { id: ViewTab; label: string; icon: React.ComponentType<{ className
 ];
 
 export const DesktopNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuickAdd, onOpenSettings }) => (
-  <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-[#E8E1DB] bg-[#F7F6F3] px-4 py-6 dark:border-[#363B44] dark:bg-[#17191C] lg:flex">
+  <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-[var(--brufin-line)] bg-[var(--brufin-canvas)] px-4 py-6 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-canvas)] lg:flex">
     <div className="mb-8 flex items-center gap-3 px-2">
       <BruFinLogo className="h-10 w-10" />
       <div>
-        <h1 className="text-lg font-black tracking-tight text-slate-900 dark:text-[#F2F3F5]">BruFin</h1>
-        <p className="text-xs font-medium text-slate-500 dark:text-[#A5ACB7]">Brewing calm finances</p>
+        <h1 className="text-lg font-black tracking-tight text-slate-900 dark:text-[var(--brufin-on-dark)]">BruFin</h1>
+        <p className="text-xs font-medium text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">Brewing calm finances</p>
       </div>
     </div>
     <button onClick={onOpenQuickAdd} data-tour="quick-add" className="mb-6 flex h-11 items-center justify-center gap-2 rounded-2xl bg-[var(--brufin-accent-bg)] text-sm font-bold text-white shadow-md shadow-[var(--brufin-accent-bg)]/20 transition hover:bg-[var(--brufin-accent-bg-hover)] active:scale-[0.98]">
@@ -41,14 +41,14 @@ export const DesktopNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuic
       {items.map(({ id, label, icon: Icon }) => {
         const selected = activeTab === id;
         return (
-          <button key={id} onClick={() => onTabChange(id)} aria-current={selected ? 'page' : undefined} data-tour={id === 'expenses' ? 'desktop-expenses-nav' : undefined} className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors ${selected ? 'bg-[var(--brufin-accent-selected)] text-[var(--brufin-accent-ink)] dark:bg-[var(--brufin-accent-active)]/20 dark:text-[var(--brufin-accent-ink)]' : 'text-slate-600 hover:bg-white/80 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-[#22252A] dark:hover:text-white'}`}>
+          <button key={id} onClick={() => onTabChange(id)} aria-current={selected ? 'page' : undefined} data-tour={id === 'expenses' ? 'desktop-expenses-nav' : undefined} className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors ${selected ? 'bg-[var(--brufin-accent-selected)] text-[var(--brufin-accent-ink)] dark:bg-[var(--brufin-accent-active)]/20 dark:text-[var(--brufin-accent-ink)]' : 'text-slate-600 hover:bg-white/80 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-[var(--brufin-surface)] dark:hover:text-white'}`}>
             <Icon className="h-4 w-4 shrink-0" />
             <span>{label}</span>
           </button>
         );
       })}
     </nav>
-    <div className="mt-auto rounded-2xl border border-[#E8E1DB] bg-white/80 p-3 dark:border-[#363B44] dark:bg-[#22252A]">
+    <div className="mt-auto rounded-2xl border border-[var(--brufin-line)] bg-white/80 p-3 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)]">
       <p className="text-xs font-bold text-slate-700 dark:text-slate-200">Private by design</p>
       <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">Your records stay on this device or your BruFin server.</p>
       <button onClick={onOpenSettings} data-tour="settings" className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-xs font-semibold text-slate-500 transition hover:text-[var(--brufin-accent-ink)] dark:text-slate-400">

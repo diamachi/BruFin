@@ -94,7 +94,7 @@ export const BalancesView: React.FC<Props> = ({
   return (
     <div className="space-y-4 animate-fadeIn">
       {/* 1. Header Banner */}
-      <div className="p-4 rounded-3xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] shadow-sm flex items-center justify-between transition-colors">
+      <div className="p-4 rounded-3xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm flex items-center justify-between transition-colors">
         <div>
           <div className="flex items-center space-x-1.5 text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">
             <Landmark className="w-3.5 h-3.5 text-[var(--brufin-accent-ink)]" />
@@ -120,7 +120,7 @@ export const BalancesView: React.FC<Props> = ({
       </div>
 
       {/* 2. Month Overview Card: Starting vs Ending vs Difference */}
-      <div className="p-4 rounded-3xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] shadow-sm space-y-3">
+      <div className="p-4 rounded-3xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm space-y-3">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
             {formatMonthYear(activeMonth)} Cash Flow Snapshot
@@ -135,7 +135,7 @@ export const BalancesView: React.FC<Props> = ({
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB]/60 dark:border-[#363B44]">
+          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)]/60 dark:border-[var(--brufin-line)]">
             <span className="text-xs text-slate-400 uppercase font-bold tracking-wider block">
               Starting (1st of month)
             </span>
@@ -144,7 +144,7 @@ export const BalancesView: React.FC<Props> = ({
             </span>
           </div>
 
-          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB]/60 dark:border-[#363B44]">
+          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)]/60 dark:border-[var(--brufin-line)]">
             <span className="text-xs text-slate-400 uppercase font-bold tracking-wider block">
               Ending (End of month)
             </span>
@@ -185,7 +185,7 @@ export const BalancesView: React.FC<Props> = ({
           {allMonths.map((m) => (
             <div
               key={m.month}
-              className="p-3.5 rounded-2xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] shadow-sm flex items-center justify-between gap-3 transition-colors hover:border-[var(--brufin-accent-deep)]/40"
+              className="p-3.5 rounded-2xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm flex items-center justify-between gap-3 transition-colors hover:border-[var(--brufin-accent-deep)]/40"
             >
               <div className="min-w-0">
                 <div className="flex items-center space-x-2">
@@ -214,7 +214,7 @@ export const BalancesView: React.FC<Props> = ({
 
               <button
                 onClick={() => handleOpenEdit(m.month)}
-                className="p-2 rounded-xl text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#1C1F1E] shrink-0"
+                className="p-2 rounded-xl text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[var(--brufin-surface-alt)] shrink-0"
                 title="Edit this month"
               >
                 <Edit2 className="w-4 h-4" />
@@ -228,10 +228,10 @@ export const BalancesView: React.FC<Props> = ({
       {isEditModalOpen && createPortal(
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 p-4 flex items-center justify-center animate-fadeIn" onClick={() => setIsEditModalOpen(false)}>
           <div
-            className="w-full max-w-md max-h-[88vh] overflow-y-auto my-auto bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] rounded-3xl shadow-2xl p-5 space-y-4"
+            className="w-full max-w-md max-h-[88vh] overflow-y-auto my-auto bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-3xl shadow-2xl p-5 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#E8E1DB] dark:border-[#363B44] pb-3">
+            <div className="flex items-center justify-between border-b border-[var(--brufin-line)] dark:border-[var(--brufin-line)] pb-3">
               <div>
                 <h3 className="text-sm font-bold text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)]">
                   Update Liquid Balance
@@ -260,7 +260,7 @@ export const BalancesView: React.FC<Props> = ({
                     placeholder="e.g. 150000"
                     value={inputStart}
                     onChange={(e) => setInputStart(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl pl-8 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-bold focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl pl-8 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-bold focus:outline-none"
                   />
                 </div>
               </div>
@@ -276,7 +276,7 @@ export const BalancesView: React.FC<Props> = ({
                     placeholder="e.g. 175000"
                     value={inputEnd}
                     onChange={(e) => setInputEnd(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl pl-8 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-bold focus:outline-none"
+                    className="w-full bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl pl-8 pr-3.5 py-2.5 text-xs text-slate-900 dark:text-white font-bold focus:outline-none"
                   />
                 </div>
               </div>
@@ -290,7 +290,7 @@ export const BalancesView: React.FC<Props> = ({
                   placeholder="e.g. Salary credited, bonus, trip expense"
                   value={inputNotes}
                   onChange={(e) => setInputNotes(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl px-3 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl px-3 py-2.5 text-xs text-slate-900 dark:text-white focus:outline-none"
                 />
               </div>
 

@@ -166,15 +166,15 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* 1. Global Debt Overview */}
-      <div className="p-5 rounded-3xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] shadow-sm space-y-4">
+      <div className="p-5 rounded-3xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <div className="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400">
               <Banknote className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-[#F2F3F5] tracking-tight">Loans & Debt Payoff</h2>
-              <p className="text-xs text-slate-500 dark:text-[#A5ACB7]">Track liabilities and early payoff schedule</p>
+              <h2 className="text-sm font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] tracking-tight">Loans & Debt Payoff</h2>
+              <p className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">Track liabilities and early payoff schedule</p>
             </div>
           </div>
           <div className="flex items-center space-x-1.5">
@@ -189,26 +189,26 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44]">
-            <span className="text-xs font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider block">
+          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
+            <span className="text-xs font-bold text-slate-500 dark:text-[var(--brufin-muted-on-dark)] uppercase tracking-wider block">
               Total Outstanding Debt
             </span>
             <span className="text-xl sm:text-2xl font-black text-rose-600 dark:text-rose-400 mt-1 block">
               {formatINR(totalOutstanding)}
             </span>
-            <span className="text-xs text-slate-500 dark:text-[#A5ACB7] mt-0.5 block">
+            <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] mt-0.5 block">
               Across {loans.length} active loan{loans.length !== 1 ? 's' : ''}
             </span>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44]">
-            <span className="text-xs font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider block">
+          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
+            <span className="text-xs font-bold text-slate-500 dark:text-[var(--brufin-muted-on-dark)] uppercase tracking-wider block">
               Monthly EMI Commitment
             </span>
-            <span className="text-xl sm:text-2xl font-black text-slate-800 dark:text-[#F2F3F5] mt-1 block">
+            <span className="text-xl sm:text-2xl font-black text-slate-800 dark:text-[var(--brufin-on-dark)] mt-1 block">
               {formatINR(totalMonthlyEMI)}
             </span>
-            <span className="text-xs text-slate-500 dark:text-[#A5ACB7] mt-0.5 block">
+            <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] mt-0.5 block">
               Due each month
             </span>
           </div>
@@ -217,12 +217,12 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
 
       {/* 2. Select Loan to Predict */}
       {loans.length === 0 ? (
-        <div className="p-8 text-center rounded-3xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] shadow-sm space-y-3">
+        <div className="p-8 text-center rounded-3xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm space-y-3">
           <div className="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-500/10 text-rose-500 flex items-center justify-center mx-auto">
             <TrendingDown className="w-6 h-6" />
           </div>
-          <h3 className="text-sm font-bold text-slate-800 dark:text-[#F2F3F5]">No Loans Tracked</h3>
-          <p className="text-xs text-slate-500 dark:text-[#A5ACB7] max-w-xs mx-auto">
+          <h3 className="text-sm font-bold text-slate-800 dark:text-[var(--brufin-on-dark)]">No Loans Tracked</h3>
+          <p className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] max-w-xs mx-auto">
             Add a loan or mortgage to calculate early payoff dates, interest savings, and simulate extra monthly prepayments.
           </p>
           <button
@@ -242,7 +242,7 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
                 className={`px-3.5 py-2 rounded-2xl text-xs font-bold transition-all border shrink-0 flex items-center gap-2 ${
                   l.id === activeLoan?.id
                     ? 'bg-rose-50 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 border-rose-300 dark:border-rose-500/50 shadow-sm'
-                    : 'bg-white dark:bg-[#1B1E22] border-[#E8E1DB] dark:border-[#363B44] text-slate-600 dark:text-[#A5ACB7] hover:text-slate-900 dark:hover:text-[#F2F3F5]'
+                    : 'bg-white dark:bg-[var(--brufin-surface-alt)] border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-slate-600 dark:text-[var(--brufin-muted-on-dark)] hover:text-slate-900 dark:hover:text-[var(--brufin-on-dark)]'
                 }`}
               >
                 <span>{l.name}</span>
@@ -252,18 +252,18 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
           </div>
 
           {activeLoan && (
-            <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] shadow-sm space-y-6">
+            <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm space-y-6">
               {/* Active Loan Details Header */}
-              <div className="flex items-center justify-between border-b border-[#E8E1DB] dark:border-[#363B44] pb-4">
+              <div className="flex items-center justify-between border-b border-[var(--brufin-line)] dark:border-[var(--brufin-line)] pb-4">
                 <div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-[#F2F3F5] tracking-tight">{activeLoan.name}</h3>
-                  <p className="text-xs text-slate-500 dark:text-[#A5ACB7]">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] tracking-tight">{activeLoan.name}</h3>
+                  <p className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
                     Lender: {activeLoan.lender || 'Bank'} • Interest: {activeLoan.interestRate}% p.a.
                   </p>
                 </div>
                 <button
                   onClick={() => handleOpenEdit(activeLoan)}
-                  className="p-2 rounded-xl bg-slate-100 dark:bg-[#1B1E22] hover:bg-slate-200 dark:hover:bg-[#363C3A] text-slate-600 dark:text-[var(--brufin-accent-ink)] transition-colors"
+                  className="p-2 rounded-xl bg-slate-100 dark:bg-[var(--brufin-surface-alt)] hover:bg-slate-200 dark:hover:bg-[var(--brufin-hover-dark)] text-slate-600 dark:text-[var(--brufin-accent-ink)] transition-colors"
                 >
                   <Edit2 className="w-3.5 h-3.5" />
                 </button>
@@ -273,26 +273,26 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
               {calculation && calculation.isValid ? (
                 <div className="space-y-6">
                   {/* Debt-free Announcement */}
-                  <div className="p-4 rounded-2xl bg-[var(--brufin-positive-soft)] dark:bg-[#1B1E22] border border-[var(--brufin-positive-border)] dark:border-[#363B44] flex items-center justify-between">
+                  <div className="p-4 rounded-2xl bg-[var(--brufin-positive-soft)] dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-positive-border)] dark:border-[var(--brufin-line)] flex items-center justify-between">
                     <div className="space-y-1">
                       <span className="text-xs font-bold text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)] uppercase tracking-wider flex items-center gap-1">
                         <CheckCircle2 className="w-3.5 h-3.5" /> Debt-Free Target Date
                       </span>
-                      <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-[#F2F3F5]">
+                      <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-[var(--brufin-on-dark)]">
                         {calculation.payoffDateStr}
                       </p>
-                      <p className="text-xs text-slate-600 dark:text-[#A5ACB7]">
-                        Total time remaining: <strong className="text-slate-800 dark:text-[#F2F3F5]">{calculation.durationText}</strong>
+                      <p className="text-xs text-slate-600 dark:text-[var(--brufin-muted-on-dark)]">
+                        Total time remaining: <strong className="text-slate-800 dark:text-[var(--brufin-on-dark)]">{calculation.durationText}</strong>
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className="text-xs text-slate-500 dark:text-[#A5ACB7] block uppercase font-bold">Total Interest</span>
+                      <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] block uppercase font-bold">Total Interest</span>
                       <span className="text-base font-bold text-rose-600 dark:text-rose-400">{formatINR(calculation.totalInterest)}</span>
                     </div>
                   </div>
 
                   {/* Simulator Slider: "What if you pay extra?" */}
-                  <div className="p-4 rounded-2xl bg-white dark:bg-[#17191C] border border-[#E8E1DB] dark:border-[#363B44] space-y-3.5 shadow-xs">
+                  <div className="p-4 rounded-2xl bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-3.5 shadow-xs">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center space-x-1.5 text-xs font-bold text-[var(--brufin-accent-ink)]">
                         <Zap className="w-4 h-4 fill-current" />
@@ -313,7 +313,7 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
                         onChange={(e) => setExtraPayment(parseFloat(e.target.value))}
                         className="w-full cursor-pointer"
                       />
-                      <div className="flex items-center justify-between text-xs text-slate-400 dark:text-[#A5ACB7] font-medium px-0.5">
+                      <div className="flex items-center justify-between text-xs text-slate-400 dark:text-[var(--brufin-muted-on-dark)] font-medium px-0.5">
                         <span>+₹0</span>
                         <span>+₹7,500</span>
                         <span>+₹15,000 / mo</span>
@@ -321,7 +321,7 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
                     </div>
 
                     {extraPayment > 0 && calculation.monthsSaved > 0 && (
-                      <div className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] text-xs text-slate-700 dark:text-[#F2F3F5] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 animate-fadeIn">
+                      <div className="p-3 rounded-xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-xs text-slate-700 dark:text-[var(--brufin-on-dark)] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 animate-fadeIn">
                         <span>⚡ You become debt-free <strong className="text-[var(--brufin-accent-ink)]">{calculation.monthsSaved} months sooner</strong></span>
                         <span className="text-[var(--brufin-accent-ink)] font-bold">Save {formatINR(calculation.interestSaved)}</span>
                       </div>
@@ -330,17 +330,17 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
 
                   {/* Metric Breakdown Table */}
                   <div className="grid grid-cols-3 gap-2 text-center pt-2">
-                    <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44]">
-                      <span className="text-xs text-slate-500 dark:text-[#A5ACB7] block uppercase font-medium">Principal</span>
-                      <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-[#F2F3F5]">{formatINR(activeLoan.currentPrincipal)}</span>
+                    <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
+                      <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] block uppercase font-medium">Principal</span>
+                      <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-[var(--brufin-on-dark)]">{formatINR(activeLoan.currentPrincipal)}</span>
                     </div>
-                    <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44]">
-                      <span className="text-xs text-slate-500 dark:text-[#A5ACB7] block uppercase font-medium">Total Interest</span>
+                    <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
+                      <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] block uppercase font-medium">Total Interest</span>
                       <span className="text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400">{formatINR(calculation.totalInterest)}</span>
                     </div>
-                    <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44]">
-                      <span className="text-xs text-slate-500 dark:text-[#A5ACB7] block uppercase font-medium">Total Paid</span>
-                      <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#F2F3F5]">{formatINR(calculation.totalPayment)}</span>
+                    <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
+                      <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] block uppercase font-medium">Total Paid</span>
+                      <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[var(--brufin-on-dark)]">{formatINR(calculation.totalPayment)}</span>
                     </div>
                   </div>
                 </div>
@@ -357,19 +357,19 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
       {/* Modal for adding/editing loan */}
       {isModalOpen && createPortal(
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 p-4 flex items-center justify-center animate-fadeIn">
-          <div className="w-full max-w-md max-h-[88vh] overflow-y-auto my-auto bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] rounded-3xl shadow-2xl p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E8E1DB] dark:border-[#363B44] pb-3">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-[#F2F3F5]">
+          <div className="w-full max-w-md max-h-[88vh] overflow-y-auto my-auto bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-3xl shadow-2xl p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-[var(--brufin-line)] dark:border-[var(--brufin-line)] pb-3">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-[var(--brufin-on-dark)]">
                 {editingLoan ? 'Edit Loan' : 'Add New Loan'}
               </h3>
-              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-[#F2F3F5]">
+              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-[var(--brufin-on-dark)]">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleSaveLoan} className="space-y-3">
               <div>
-                <label className="block text-xs font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-500 dark:text-[var(--brufin-muted-on-dark)] uppercase tracking-wider mb-1">
                   Loan Name <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -377,13 +377,13 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
                   placeholder="e.g. Personal Loan, Car Loan, Tech Loan..."
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-[#F2F3F5]"
+                  className="w-full bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-[var(--brufin-on-dark)]"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-500 dark:text-[var(--brufin-muted-on-dark)] uppercase tracking-wider mb-1">
                   Lender / Bank
                 </label>
                 <input
@@ -391,13 +391,13 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
                   placeholder="e.g. HDFC Bank, SBI, ICICI..."
                   value={formLender}
                   onChange={(e) => setFormLender(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-[#F2F3F5]"
+                  className="w-full bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-[var(--brufin-on-dark)]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-500 dark:text-[var(--brufin-muted-on-dark)] uppercase tracking-wider mb-1">
                     Current Principal (₹) <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -405,13 +405,13 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
                     placeholder="e.g. 150000"
                     value={formPrincipal}
                     onChange={(e) => setFormPrincipal(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-[#F2F3F5] font-bold"
+                    className="w-full bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-[var(--brufin-on-dark)] font-bold"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-500 dark:text-[var(--brufin-muted-on-dark)] uppercase tracking-wider mb-1">
                     Interest Rate (% p.a.) <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -420,14 +420,14 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
                     placeholder="e.g. 10.5"
                     value={formRate}
                     onChange={(e) => setFormRate(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-[#F2F3F5] font-bold"
+                    className="w-full bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-[var(--brufin-on-dark)] font-bold"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-500 dark:text-[#A5ACB7] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-500 dark:text-[var(--brufin-muted-on-dark)] uppercase tracking-wider mb-1">
                   Monthly Payment (EMI) (₹) <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -435,7 +435,7 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
                   placeholder="e.g. 4500"
                   value={formPayment}
                   onChange={(e) => setFormPayment(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-[#F2F3F5] font-bold"
+                  className="w-full bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-[var(--brufin-on-dark)] font-bold"
                   required
                 />
               </div>
@@ -458,7 +458,7 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(false)}
-                    className="px-4 py-2 rounded-xl text-slate-500 dark:text-[#A5ACB7] text-xs"
+                    className="px-4 py-2 rounded-xl text-slate-500 dark:text-[var(--brufin-muted-on-dark)] text-xs"
                   >
                     Cancel
                   </button>

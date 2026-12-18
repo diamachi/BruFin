@@ -174,7 +174,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
 
   return (
     <div
-      className={`expense-distribution-container p-3.5 sm:p-5 rounded-3xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] shadow-sm space-y-3 sm:space-y-4 transition-colors ${className}`}
+      className={`expense-distribution-container p-3.5 sm:p-5 rounded-3xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm space-y-3 sm:space-y-4 transition-colors ${className}`}
     >
       {/* Top Header: Title, Subtitle, and Optional "View All" link */}
       <div className="expense-distribution-header flex items-start justify-between gap-3">
@@ -184,7 +184,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
           </div>
           <div className="min-w-0">
             <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
-              <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-[#F2F3F5] tracking-tight">
+              <h3 className="text-xs sm:text-sm font-black text-slate-900 dark:text-[var(--brufin-on-dark)] tracking-tight">
                 {title}
               </h3>
               {filterMode === 'monthly' && (
@@ -203,7 +203,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
                 </span>
               )}
             </div>
-            <p className="hidden sm:block text-xs text-slate-500 dark:text-[#A5ACB7]">
+            <p className="hidden sm:block text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
               {subtitle ||
                 (filterMode === 'monthly'
                   ? 'Monthly totals & distribution'
@@ -226,7 +226,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
       </div>
 
       {/* Primary Filter Tabs: Monthly vs Day-wise vs Specific Date */}
-      <div className="flex flex-wrap items-center justify-between gap-1.5 border-y border-[#E8E1DB]/40 dark:border-[#363B44] py-2 sm:py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 border-y border-[var(--brufin-line)]/40 dark:border-[var(--brufin-line)] py-2 sm:py-2.5">
         {/* Time Filters */}
         <div className="flex items-center gap-1 text-xs font-bold">
           <button
@@ -235,7 +235,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
             className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 transition-all sm:px-2.5 ${
               filterMode === 'monthly'
                 ? 'bg-[var(--brufin-accent-bg)] text-white dark:bg-[var(--brufin-accent-active)] dark:text-white shadow-sm'
-                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[#A5ACB7] dark:hover:bg-[#1B1E22] dark:hover:text-white'
+                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'
             }`}
           >
             <Calendar className="hidden sm:block w-3 h-3" />
@@ -248,7 +248,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
             className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 transition-all sm:px-2.5 ${
               filterMode === 'day_wise'
                 ? 'bg-[var(--brufin-accent-bg)] text-white dark:bg-[var(--brufin-accent-active)] dark:text-white shadow-sm'
-                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[#A5ACB7] dark:hover:bg-[#1B1E22] dark:hover:text-white'
+                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'
             }`}
           >
             <Zap className="hidden sm:block w-3 h-3" />
@@ -261,7 +261,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
             className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 transition-all sm:px-2.5 ${
               filterMode === 'specific_date'
                 ? 'bg-[var(--brufin-accent-bg)] text-white dark:bg-[var(--brufin-accent-active)] dark:text-white shadow-sm'
-                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[#A5ACB7] dark:hover:bg-[#1B1E22] dark:hover:text-white'
+                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'
             }`}
           >
             <CalendarDays className="hidden sm:block w-3 h-3" />
@@ -278,7 +278,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
             className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 transition-all sm:px-2.5 ${
               chartMode === 'category'
                 ? 'bg-[var(--brufin-accent-bg)] text-white dark:bg-[var(--brufin-accent-active)] dark:text-white shadow-sm'
-                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[#A5ACB7] dark:hover:bg-[#1B1E22] dark:hover:text-white'
+                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'
             }`}
           >
             <Tag className="hidden sm:block w-3 h-3" />
@@ -290,7 +290,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
             className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 transition-all sm:px-2.5 ${
               chartMode === 'method'
                 ? 'bg-[var(--brufin-accent-bg)] text-white dark:bg-[var(--brufin-accent-active)] dark:text-white shadow-sm'
-                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[#A5ACB7] dark:hover:bg-[#1B1E22] dark:hover:text-white'
+                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'
             }`}
           >
             <CreditCard className="hidden sm:block w-3 h-3" />
@@ -301,12 +301,12 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
 
       {/* Specific Date Picker Toolbar (visible when 'specific_date' is active) */}
       {filterMode === 'specific_date' && (
-        <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1B1E22] border border-[#E8E1DB] dark:border-[#363B44] flex flex-wrap items-center justify-between gap-2 text-xs animate-fadeIn">
+        <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] flex flex-wrap items-center justify-between gap-2 text-xs animate-fadeIn">
           <div className="flex items-center space-x-1.5">
             <button
               type="button"
               onClick={() => handleShiftDate(-1)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] hover:bg-slate-100 dark:hover:bg-[#2B3037] text-slate-700 dark:text-white transition-colors"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] hover:bg-slate-100 dark:hover:bg-[var(--brufin-surface-alt)] text-slate-700 dark:text-white transition-colors"
               title="Previous Day"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
@@ -316,13 +316,13 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
               type="date"
               value={specificDate}
               onChange={(e) => setSpecificDate(e.target.value)}
-              className="min-h-11 bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] rounded-xl px-2.5 py-1 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none cursor-pointer"
+              className="min-h-11 bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-xl px-2.5 py-1 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none cursor-pointer"
             />
 
             <button
               type="button"
               onClick={() => handleShiftDate(1)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white dark:bg-[#22252A] border border-[#E8E1DB] dark:border-[#363B44] hover:bg-slate-100 dark:hover:bg-[#2B3037] text-slate-700 dark:text-white transition-colors"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] hover:bg-slate-100 dark:hover:bg-[var(--brufin-surface-alt)] text-slate-700 dark:text-white transition-colors"
               title="Next Day"
             >
               <ChevronRight className="w-3.5 h-3.5" />
@@ -331,7 +331,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
             <button
               type="button"
               onClick={handleSetToday}
-              className="min-h-11 rounded-xl bg-[#F7F6F3] dark:bg-[#22252A] text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] border border-[#E8E1DB] dark:border-[#363B44] px-3 text-xs font-bold hover:bg-[var(--brufin-accent-soft)]/40 transition-colors"
+              className="min-h-11 rounded-xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface)] text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] px-3 text-xs font-bold hover:bg-[var(--brufin-accent-soft)]/40 transition-colors"
             >
               Today
             </button>
@@ -348,7 +348,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
 
       {/* Content Area: Chart & Breakdown or Empty State */}
       {activeExpenses.length === 0 ? (
-        <div className="space-y-1.5 border-t border-[#E8E1DB] px-4 py-8 text-center text-xs text-slate-500 dark:border-[#363B44] dark:text-slate-400">
+        <div className="space-y-1.5 border-t border-[var(--brufin-line)] px-4 py-8 text-center text-xs text-slate-500 dark:border-[var(--brufin-line)] dark:text-slate-400">
           <Sparkles className="mx-auto h-5 w-5 text-[var(--brufin-accent-ink)]" />
           <p className="font-semibold text-slate-600 dark:text-slate-400">
             {filterMode === 'specific_date'
@@ -372,7 +372,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
               </p>
             </div>
             <div className="text-right">
-              <p className="text-xs font-bold text-slate-400 dark:text-[#A5ACB7] uppercase tracking-wider">
+              <p className="text-xs font-bold text-slate-400 dark:text-[var(--brufin-muted-on-dark)] uppercase tracking-wider">
                 {filterMode === 'day_wise' ? 'Daily Average' : 'Total'}
               </p>
               <p className="text-sm font-black text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] tracking-tight">
@@ -387,7 +387,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
                 return (
                   <div
                     key={item.name}
-                    className="space-y-1.5 border-b border-[#E8E1DB]/70 py-2.5 last:border-b-0 dark:border-[#363B44]/70 sm:space-y-2"
+                    className="space-y-1.5 border-b border-[var(--brufin-line)]/70 py-2.5 last:border-b-0 dark:border-[var(--brufin-line)]/70 sm:space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <div className="flex min-w-0 items-center space-x-2 sm:space-x-2.5">
@@ -405,10 +405,10 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
                           />
                         )}
                         <div className="min-w-0 truncate">
-                          <span className="font-bold text-slate-800 dark:text-[#F2F3F5] truncate block">
+                          <span className="font-bold text-slate-800 dark:text-[var(--brufin-on-dark)] truncate block">
                             {item.name}
                           </span>
-                          <span className="hidden sm:block text-xs text-slate-400 dark:text-[#A5ACB7]">
+                          <span className="hidden sm:block text-xs text-slate-400 dark:text-[var(--brufin-muted-on-dark)]">
                             {item.count} {item.count === 1 ? 'transaction' : 'transactions'}
                           </span>
                         </div>
@@ -419,7 +419,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
                           <span className="font-black text-slate-900 dark:text-white">
                             {formatINR(item.amount)}
                           </span>
-                          <span className="text-xs font-bold px-1.5 py-0.2 rounded bg-slate-200 dark:bg-[#22252A] text-slate-700 dark:text-[var(--brufin-accent-ink)]">
+                          <span className="text-xs font-bold px-1.5 py-0.2 rounded bg-slate-200 dark:bg-[var(--brufin-surface)] text-slate-700 dark:text-[var(--brufin-accent-ink)]">
                             {item.percent.toFixed(1)}%
                           </span>
                         </div>
@@ -455,7 +455,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
 
           {/* Specific Date: List of transactions on that date */}
           {filterMode === 'specific_date' && activeExpenses.length > 0 && (
-            <div className="pt-2 border-t border-[#E8E1DB]/40 dark:border-[#363B44] space-y-2">
+            <div className="pt-2 border-t border-[var(--brufin-line)]/40 dark:border-[var(--brufin-line)] space-y-2">
               <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
                 Transactions on {formatDateLabel(specificDate)} ({activeExpenses.length})
               </span>
@@ -476,8 +476,8 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
                           onEditTransaction(t);
                         }
                       }}
-                      className={`flex items-center justify-between gap-2 border-b border-[#E8E1DB]/60 py-2.5 last:border-b-0 dark:border-[#363B44] ${
-                        onEditTransaction ? 'cursor-pointer rounded-lg px-1 transition-colors hover:bg-[#F7F6F3] dark:hover:bg-[#1B1E22]' : ''
+                      className={`flex items-center justify-between gap-2 border-b border-[var(--brufin-line)]/60 py-2.5 last:border-b-0 dark:border-[var(--brufin-line)] ${
+                        onEditTransaction ? 'cursor-pointer rounded-lg px-1 transition-colors hover:bg-[var(--brufin-canvas)] dark:hover:bg-[var(--brufin-surface-alt)]' : ''
                       }`}
                     >
                       <div className="flex items-center space-x-2.5 min-w-0">
