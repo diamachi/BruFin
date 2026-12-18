@@ -5,6 +5,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   X,
+  Sun,
+  Moon,
   Save,
   Download,
   Upload,
@@ -67,6 +69,8 @@ interface Props {
   onUpdateAppScale?: (scale: number) => void;
   colorPalette: 'standard' | 'monochrome';
   onColorPaletteChange: (palette: 'standard' | 'monochrome') => void;
+  theme: 'dark' | 'light';
+  onThemeChange: (theme: 'dark' | 'light') => void;
   serverSyncStatus: ServerSyncStatus;
   onConnectServer: (serverUrl: string, token: string, strategy: 'server' | 'device') => Promise<void>;
   onDisconnectServer: () => Promise<void>;
@@ -121,6 +125,8 @@ export const SettingsModal: React.FC<Props> = ({
   onUpdateAppScale,
   colorPalette,
   onColorPaletteChange,
+  theme,
+  onThemeChange,
   serverSyncStatus,
   onConnectServer,
   onDisconnectServer,
@@ -403,6 +409,30 @@ export const SettingsModal: React.FC<Props> = ({
         >
           {activeSection === 'general' && (
             <>
+              {/* Appearance */}
+              <div className="p-4 rounded-2xl bg-[var(--brufin-surface)] border border-[var(--brufin-line)] space-y-3 shadow-xs">
+                <div className="flex items-center gap-2">
+                  {theme === 'dark' ? <Moon className="w-4 h-4 text-[var(--brufin-accent-ink)]" /> : <Sun className="w-4 h-4 text-[var(--brufin-accent-ink)]" />}
+                  <h3 className="text-xs font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] uppercase tracking-wider">Appearance</h3>
+                </div>
+                <p className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">Use a warm light theme in daylight or a softer dark theme at night.</p>
+                <div role="radiogroup" aria-label="Theme" className="grid grid-cols-2 gap-1 rounded-xl border border-[var(--brufin-line)] bg-[var(--brufin-surface-alt)] p-1">
+                  {([['light', 'Light', Sun], ['dark', 'Dark', Moon]] as const).map(([value, label, Icon]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      role="radio"
+                      aria-checked={theme === value}
+                      onClick={() => onThemeChange(value)}
+                      className={`brufin-segment inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border py-2 text-xs font-semibold cursor-pointer ${theme === value ? 'brufin-selected font-bold' : 'border-transparent text-slate-600 hover:bg-[var(--brufin-surface)] dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-hover-dark)]'}`}
+                    >
+                      <Icon className="h-3.5 w-3.5" />
+                      <span>{label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
               {/* Customization shortcuts */}
               <div id="settings-customize" className="scroll-mt-4 p-4 rounded-2xl bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-3 shadow-xs">
                 <div className="flex items-center gap-2">
@@ -578,7 +608,7 @@ export const SettingsModal: React.FC<Props> = ({
                         }`}
                       >
                         <span aria-hidden="true" className="font-black leading-none" style={{ fontSize: `${11 + index * 2}px` }}>A</span>
-                        <span className="w-full truncate text-xs font-bold uppercase tracking-wide">{preset.name}</span>
+                        <span className="w-full break-words text-xs font-bold uppercase tracking-wide">{preset.name}</span>
                         <span className="text-xs opacity-75">{preset.label}</span>
                       </button>
                     );
@@ -589,7 +619,7 @@ export const SettingsModal: React.FC<Props> = ({
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white dark:bg-[var(--brufin-surface-alt)] border border-dashed border-[var(--brufin-line)] dark:border-[var(--brufin-line)] p-3">
                   <div className="min-w-0">
                     <p className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Preview</p>
-                    <p className="mt-0.5 truncate text-xs font-semibold text-slate-700 dark:text-slate-200">
+                    <p className="mt-0.5 break-words text-xs font-semibold text-slate-700 dark:text-slate-200">
                       ₹17,153 free to spend · 29 days left
                     </p>
                   </div>
@@ -864,7 +894,7 @@ export const SettingsModal: React.FC<Props> = ({
                             }`}
                           >
                             <CategoryIcon name={opt.icon} className="w-3.5 h-3.5 shrink-0" />
-                            <span className="truncate">{opt.label}</span>
+                            <span className="break-words">{opt.label}</span>
                           </button>
                         ))}
                       </div>
@@ -999,8 +1029,10 @@ export const SettingsModal: React.FC<Props> = ({
                       <div className="flex items-center space-x-2">
                         <span className="font-bold text-slate-900 dark:text-white">{formatINR(r.amount)}</span>
                         <button
+                          type="button"
                           onClick={() => handleDeleteRecurring(r.id)}
-                          className="text-slate-400 hover:text-rose-500 p-1"
+                          aria-label={`Remove ${r.name} recurring bill`}
+                          className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-400 hover:bg-rose-50 hover:text-rose-500 dark:hover:bg-rose-950/30 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>

@@ -1,13 +1,14 @@
 /**
  * Selects monthly account balances and edits opening/closing amounts for the chosen month.
  */
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { Landmark, Plus, Edit2, Calendar, X, Check } from 'lucide-react';
 import { MonthlyAccountBalance } from '../types';
 import { formatINR, formatMonthYear, getCurrentMonthKey } from '../utils/dateUtils';
 import { getUnifiedMonthlyBalance, updateUnifiedMonthlyBalance } from '../utils/storage';
 import { ScreenSummaryHeader } from './ScreenHeaders';
+import { useModalDialog } from '../hooks/useModalDialog';
 
 interface Props {
   monthlyBalances: MonthlyAccountBalance[];
@@ -34,14 +35,7 @@ export const BalancesView: React.FC<Props> = ({
   const [inputEnd, setInputEnd] = useState<string>('');
   const [inputNotes, setInputNotes] = useState<string>('');
 
-  useEffect(() => {
-    if (!isEditModalOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsEditModalOpen(false);
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isEditModalOpen]);
+  const dialogRef = useModalDialog<HTMLDivElement>(isEditModalOpen, () => setIsEditModalOpen(false));
 
   // Active month balance
   const activeBal = useMemo(() => {
@@ -210,6 +204,7 @@ export const BalancesView: React.FC<Props> = ({
                 onClick={() => handleOpenEdit(m.month)}
                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white"
                 title="Edit this month"
+                aria-label={`Edit ${formatMonthYear(m.month)}`}
               >
                 <Edit2 className="w-4 h-4" />
               </button>
@@ -222,12 +217,17 @@ export const BalancesView: React.FC<Props> = ({
       {isEditModalOpen && createPortal(
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 p-4 flex items-center justify-center animate-fadeIn" onClick={() => setIsEditModalOpen(false)}>
           <div
-            className="w-full max-w-md max-h-[88vh] overflow-y-auto my-auto bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-3xl shadow-2xl p-5 space-y-4"
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="balance-dialog-title"
+            tabIndex={-1}
+            className="animate-sheetUp w-full max-w-md max-h-[88vh] overflow-y-auto my-auto bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-3xl shadow-2xl p-5 space-y-4 outline-none"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-[var(--brufin-line)] dark:border-[var(--brufin-line)] pb-3">
               <div>
-                <h3 className="text-sm font-bold text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)]">
+                <h3 id="balance-dialog-title" className="text-sm font-bold text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)]">
                   Update Liquid Balance
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -235,8 +235,10 @@ export const BalancesView: React.FC<Props> = ({
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => setIsEditModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-white"
+                aria-label="Close balance editor"
+                className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 hover:text-slate-800 dark:text-[var(--brufin-muted-on-dark)] dark:hover:text-[var(--brufin-on-dark)] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -292,13 +294,13 @@ export const BalancesView: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={() => setIsEditModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-slate-500 hover:text-slate-800 text-xs font-semibold"
+                  className="min-h-11 px-4 py-2 rounded-xl text-slate-500 hover:text-slate-800 dark:text-[var(--brufin-muted-on-dark)] dark:hover:text-[var(--brufin-on-dark)] text-xs font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white text-xs font-black shadow-md flex items-center gap-1.5 transition-all active:scale-95"
+                  className="min-h-11 px-5 py-2.5 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white text-xs font-black shadow-md flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
                 >
                   <Check className="w-4 h-4 stroke-[3]" />
                   <span>Save Balance</span>

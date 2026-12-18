@@ -16,6 +16,7 @@ import {
   HelpCircle,
 } from 'lucide-react';
 import { ViewTab } from '../types';
+import { useModalDialog } from '../hooks/useModalDialog';
 
 interface PageHelpInfo {
   title: string;
@@ -129,6 +130,7 @@ interface Props {
 }
 
 export const PageHelpModal: React.FC<Props> = ({ tab, isOpen, onClose }) => {
+  const dialogRef = useModalDialog<HTMLDivElement>(isOpen, onClose);
   if (!isOpen) return null;
 
   const info = HELP_DATA[tab] || HELP_DATA.dashboard;
@@ -140,7 +142,12 @@ export const PageHelpModal: React.FC<Props> = ({ tab, isOpen, onClose }) => {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-3xl shadow-2xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="page-help-title"
+        tabIndex={-1}
+        className="animate-sheetUp w-full max-w-md bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-3xl shadow-2xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -151,7 +158,7 @@ export const PageHelpModal: React.FC<Props> = ({ tab, isOpen, onClose }) => {
             </div>
             <div>
               <div className="flex items-center space-x-1.5">
-                <h3 className="text-base font-extrabold text-slate-900 dark:text-[var(--brufin-on-dark)] tracking-tight">
+                <h3 id="page-help-title" className="text-base font-extrabold text-slate-900 dark:text-[var(--brufin-on-dark)] tracking-tight">
                   {info.title}
                 </h3>
                 <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] border border-[var(--brufin-accent-border)]/30">
@@ -164,8 +171,10 @@ export const PageHelpModal: React.FC<Props> = ({ tab, isOpen, onClose }) => {
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-[var(--brufin-on-dark)] transition-colors cursor-pointer"
+            aria-label="Close help"
+            className="-mr-2 -mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-[var(--brufin-hover-dark)]/0 hover:text-slate-800 dark:text-[var(--brufin-muted-on-dark)] dark:hover:text-[var(--brufin-on-dark)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -217,8 +226,9 @@ export const PageHelpModal: React.FC<Props> = ({ tab, isOpen, onClose }) => {
         {/* Footer Close Button */}
         <div className="pt-2">
           <button
+            type="button"
             onClick={onClose}
-            className="w-full py-2.5 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
+            className="min-h-11 w-full rounded-xl bg-[var(--brufin-accent-bg)] px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[var(--brufin-accent-bg-hover)] cursor-pointer"
           >
             Got It
           </button>

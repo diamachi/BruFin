@@ -409,11 +409,11 @@ export const AddRecurringModal: React.FC<Props> = ({
 
           {/* Live Preview Card */}
           <div className="p-3 rounded-2xl bg-amber-50/60 dark:bg-[var(--brufin-surface-alt)]/60 border border-amber-200/60 dark:border-[var(--brufin-line)] flex items-center justify-between">
-            <div className="truncate pr-2">
+            <div className="break-words pr-2">
               <span className="text-xs text-amber-800 dark:text-[var(--brufin-accent-ink)] font-bold uppercase block tracking-wider">
                 Monthly Card Preview
               </span>
-              <p className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">
+              <p className="text-xs font-bold text-slate-800 dark:text-slate-200 break-words">
                 {name || 'Bill Name'} • Due on {dueDay || '5'}th
               </p>
               <span className="text-xs text-slate-500 dark:text-slate-400">

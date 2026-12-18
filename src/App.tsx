@@ -66,7 +66,7 @@ const BalancesView = React.lazy(() => import('./components/BalancesView').then((
 const CreditCardsView = React.lazy(() => import('./components/CreditCardsView').then((module) => ({ default: module.CreditCardsView })));
 const InvestmentsView = React.lazy(() => import('./components/InvestmentsView').then((module) => ({ default: module.InvestmentsView })));
 const SettingsModal = React.lazy(() => import('./components/SettingsModal').then((module) => ({ default: module.SettingsModal })));
-const PageHelpModal = React.lazy(() => import('./components/PageHelpModal').then((module) => ({ default: module.PageHelpModal })));
+import { PageHelpModal } from './components/PageHelpModal';
 const OnboardingModal = React.lazy(() => import('./components/OnboardingModal').then((module) => ({ default: module.OnboardingModal })));
 const GuidedTour = React.lazy(() => import('./components/GuidedTour').then((module) => ({ default: module.GuidedTour })));
 import { InstallGuide } from './components/InstallGuide';
@@ -82,7 +82,7 @@ const VIEW_TITLES: Record<ViewTab, string> = {
 };
 
 export const App: React.FC = () => {
-  const { theme, toggleTheme, colorPalette, setColorPalette, appScale, updateAppScale } = useTheme();
+  const { theme, setTheme, colorPalette, setColorPalette, appScale, updateAppScale } = useTheme();
   const { toast, showToast, dismiss } = useToast();
 
   const [isStandalone] = useState<boolean>(() => isStandalonePwa());
@@ -706,8 +706,6 @@ export const App: React.FC = () => {
           onSelectMonth={setSelectedMonth}
           onOpenSettings={() => setIsSettingsOpen(true)}
           onOpenHelp={() => setIsHelpOpen(true)}
-          theme={theme}
-          onToggleTheme={toggleTheme}
           onTapCoffee={handleTapCoffee}
           diagnosticsExpanded={isDiagnosticsExpanded}
           syncState={serverSyncStatus.state}
@@ -932,6 +930,8 @@ export const App: React.FC = () => {
         onUpdateAppScale={updateAppScale}
         colorPalette={colorPalette}
         onColorPaletteChange={setColorPalette}
+        theme={theme}
+        onThemeChange={setTheme}
         serverSyncStatus={serverSyncStatus}
         onConnectServer={handleConnectServer}
         onDisconnectServer={handleDisconnectServer}
@@ -970,11 +970,11 @@ export const App: React.FC = () => {
         onDisablePrompts={() => handleToggleBalancePrompts(false)}
       />
 
-      {isHelpOpen && <React.Suspense fallback={null}><PageHelpModal
+      {isHelpOpen && <PageHelpModal
         tab={activeTab}
         isOpen={isHelpOpen}
         onClose={() => setIsHelpOpen(false)}
-      /></React.Suspense>}
+      />}
 
       {/* First-time Welcome & Onboarding Modal */}
       {!hasOnboarded && !browserDemoOnly && <React.Suspense fallback={null}><OnboardingModal

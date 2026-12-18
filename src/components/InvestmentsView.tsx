@@ -145,7 +145,7 @@ export const InvestmentsView: React.FC<Props> = ({
           }`}
         >
           <TrendingUp className="w-4 h-4 shrink-0" />
-          <span className="max-w-full truncate leading-tight">Investments</span>
+          <span className="max-w-full break-words leading-tight">Investments</span>
         </button>
 
         <button
@@ -160,7 +160,7 @@ export const InvestmentsView: React.FC<Props> = ({
           }`}
         >
           <Banknote className="w-4 h-4 shrink-0" />
-          <span className="max-w-full truncate leading-tight">Loans / EMI</span>
+          <span className="max-w-full break-words leading-tight">Loans / EMI</span>
         </button>
 
         <button
@@ -176,7 +176,7 @@ export const InvestmentsView: React.FC<Props> = ({
           }`}
         >
           <Calculator className="w-4 h-4 shrink-0" />
-          <span className="max-w-full truncate leading-tight">Returns</span>
+          <span className="max-w-full break-words leading-tight">Returns</span>
         </button>
       </div>
 

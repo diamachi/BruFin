@@ -36,7 +36,6 @@ export function useTheme() {
 
   useEffect(() => {
     try {
-      (document.documentElement.style as any).zoom = appScale;
       document.documentElement.style.fontSize = `${appScale * 100}%`;
       document.documentElement.style.setProperty('--app-scale', appScale.toString());
     } catch (error) {
@@ -54,5 +53,5 @@ export function useTheme() {
     saveAppScale(clamped);
   };
 
-  return { theme, toggleTheme, colorPalette, setColorPalette, appScale, updateAppScale };
+  return { theme, setTheme, toggleTheme, colorPalette, setColorPalette, appScale, updateAppScale };
 }

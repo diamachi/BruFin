@@ -309,8 +309,8 @@ export const CreditCardsView: React.FC<Props> = ({
                       <CardIcon className="w-4 h-4" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-xs font-bold text-slate-800 dark:text-[var(--brufin-on-dark)] truncate">{activeCard.shortName}</span>
-                      <span className="block text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] truncate">{activeCard.bank} ···· {activeCard.last4}</span>
+                      <span className="block text-xs font-bold text-slate-800 dark:text-[var(--brufin-on-dark)] break-words">{activeCard.shortName}</span>
+                      <span className="block text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] break-words">{activeCard.bank} ···· {activeCard.last4}</span>
                     </span>
                   </span>
                   <ChevronDown className={`w-4 h-4 text-slate-500 dark:text-[var(--brufin-muted-on-dark)] shrink-0 transition-transform duration-200 ${isCardPickerOpen ? 'rotate-180' : ''}`} />
@@ -341,10 +341,10 @@ export const CreditCardsView: React.FC<Props> = ({
                           }`}
                         >
                           <span className="min-w-0">
-                            <span className={`block text-xs font-bold truncate ${isSelected ? 'text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-warm-ink)]' : 'text-slate-800 dark:text-[var(--brufin-on-dark)]'}`}>
+                            <span className={`block text-xs font-bold break-words ${isSelected ? 'text-[var(--brufin-warm-ink)] dark:text-[var(--brufin-warm-ink)]' : 'text-slate-800 dark:text-[var(--brufin-on-dark)]'}`}>
                               {card.shortName}
                             </span>
-                            <span className="block text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] truncate">{card.bank} ···· {card.last4}</span>
+                            <span className="block text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] break-words">{card.bank} ···· {card.last4}</span>
                           </span>
                           {isSelected && <span className="w-2 h-2 rounded-full bg-[var(--brufin-accent-bg)] shrink-0" aria-hidden="true" />}
                         </button>

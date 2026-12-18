@@ -90,9 +90,9 @@ export const DashboardView: React.FC<Props> = ({
         <div className="space-y-0.5 min-w-0">
           <div className="flex items-center space-x-1.5 text-slate-500 dark:text-[var(--brufin-muted-on-dark)] text-xs font-semibold uppercase tracking-wider">
             <Calendar className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">Dashboard • {greeting.dateText}</span>
+            <span className="break-words">Dashboard • {greeting.dateText}</span>
           </div>
-          <p className="text-slate-900 dark:text-[var(--brufin-on-dark)] text-sm sm:text-base font-bold truncate">
+          <p className="text-slate-900 dark:text-[var(--brufin-on-dark)] text-sm sm:text-base font-bold break-words">
             {greeting.daysLeft === 0 ? "Last day of the month!" : `${greeting.daysLeft} days left this month`}
           </p>
         </div>

@@ -39,7 +39,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
         ? 'brufin-selected font-semibold'
         : 'border-transparent text-slate-600 hover:text-[var(--brufin-accent-ink)] dark:text-[var(--brufin-muted-on-dark)] dark:hover:text-[var(--brufin-on-dark)]'
     }`;
-  const labelClass = 'whitespace-nowrap text-[11px] font-semibold leading-none tracking-tight min-[360px]:text-xs min-[360px]:tracking-normal';
+  const labelClass = 'whitespace-nowrap text-[10px] font-semibold leading-none tracking-tight min-[360px]:text-[11px] min-[360px]:tracking-normal min-[400px]:text-xs';
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-30 pointer-events-auto lg:hidden">
@@ -82,13 +82,13 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
       )}
 
       <div
-        className="mx-auto max-w-md px-3 pt-3 sm:px-4"
+        className="mx-auto max-w-md px-2 pt-3 sm:px-4"
         style={{
           paddingBottom: 'calc(var(--app-safe-bottom, 0px) + 0.75rem)',
         }}
       >
         <div className="relative">
-          <nav className="grid grid-cols-[repeat(2,minmax(0,1fr))_3rem_repeat(2,minmax(0,1fr))] items-stretch gap-0.5 rounded-3xl border border-[var(--brufin-line)] bg-[var(--brufin-surface)] p-1 shadow-lg shadow-black/10 min-[360px]:grid-cols-[repeat(2,minmax(0,1fr))_3.5rem_repeat(2,minmax(0,1fr))] min-[360px]:gap-1 min-[360px]:p-1.5 dark:shadow-black/35">
+          <nav className="grid grid-cols-[repeat(2,minmax(0,1fr))_3rem_repeat(2,minmax(0,1fr))] items-stretch gap-0 rounded-[1.75rem] border border-[var(--brufin-line)] bg-[var(--brufin-surface)] p-1 shadow-lg shadow-black/10 min-[360px]:grid-cols-[repeat(2,minmax(0,1fr))_3.5rem_repeat(2,minmax(0,1fr))] min-[360px]:gap-1 min-[360px]:p-2 dark:shadow-black/35">
             <button
               type="button"
               aria-current={activeTab === 'dashboard' ? 'page' : undefined}

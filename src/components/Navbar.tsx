@@ -2,7 +2,7 @@
  * Top navigation: selects the month, opens settings, changes theme, and toggles diagnostics through parent actions.
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { Settings, Calendar, Sun, Moon, ChevronDown, HelpCircle, Check } from 'lucide-react';
+import { Settings, Calendar, ChevronDown, HelpCircle, Check } from 'lucide-react';
 import { formatMonthYear, formatMonthYearShort } from '../utils/dateUtils';
 
 interface Props {
@@ -11,8 +11,6 @@ interface Props {
   onSelectMonth: (month: string) => void;
   onOpenSettings: () => void;
   onOpenHelp?: () => void;
-  theme: 'dark' | 'light';
-  onToggleTheme: () => void;
   onTapCoffee?: () => void;
   diagnosticsExpanded?: boolean;
   syncLabel?: string;
@@ -45,8 +43,6 @@ export const Navbar: React.FC<Props> = ({
   onSelectMonth,
   onOpenSettings,
   onOpenHelp,
-  theme,
-  onToggleTheme,
   onTapCoffee,
   diagnosticsExpanded = false,
   syncLabel = 'Local',
@@ -104,7 +100,7 @@ export const Navbar: React.FC<Props> = ({
         {/* Brand (tablet/phone) / current section (desktop sidebar layout) */}
         <div className="relative flex min-w-0 items-center">
           {pageTitle && (
-            <h1 className="hidden min-w-0 truncate text-base font-black tracking-tight text-slate-900 dark:text-[var(--brufin-on-dark)] lg:block">
+            <h1 className="hidden min-w-0 break-words text-base font-black tracking-tight text-slate-900 dark:text-[var(--brufin-on-dark)] lg:block">
               {pageTitle}
             </h1>
           )}
@@ -175,7 +171,7 @@ export const Navbar: React.FC<Props> = ({
               className="flex h-9 w-[108px] items-center gap-1 rounded-xl border border-[var(--brufin-line)] bg-white/95 px-1.5 text-left text-xs font-semibold text-slate-800 shadow-sm transition-colors hover:border-[#D8C8BC] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)] dark:text-[var(--brufin-on-dark)] dark:hover:border-[var(--brufin-line)] dark:hover:bg-[var(--brufin-surface-alt)] min-[380px]:w-[112px] min-[380px]:h-10 min-[380px]:w-[118px] min-[380px]:gap-1.5 min-[380px]:px-2 sm:h-11 sm:w-[152px] sm:gap-2 sm:px-2.5"
             >
               <Calendar className="h-3.5 w-3.5 shrink-0 text-[var(--brufin-accent-ink)]" />
-              <span className="min-w-0 flex-1 truncate">{formatMonthYearShort(selectedMonth)}</span>
+              <span className="min-w-0 flex-1 break-words">{formatMonthYearShort(selectedMonth)}</span>
               <ChevronDown className={`h-3 w-3 shrink-0 text-[var(--brufin-accent-ink)] transition-transform duration-200 ${isMonthMenuOpen ? 'rotate-180' : ''}`} />
             </button>
 
@@ -262,7 +258,7 @@ export const Navbar: React.FC<Props> = ({
 
         </div>
 
-        {/* Right Controls: Page Guide, Light/Dark Toggle & Settings */}
+        {/* Right Controls: Page Guide & Settings */}
         <div className="flex items-center justify-self-end gap-0.5 sm:gap-1.5 shrink-0">
           {/* Page Help / Guide Button */}
           {onOpenHelp && (
@@ -276,21 +272,6 @@ export const Navbar: React.FC<Props> = ({
               <HelpCircle className="h-4 w-4" />
             </button>
           )}
-
-          {/* Theme Switcher Button */}
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/95 min-[380px]:h-10 min-[380px]:w-10 sm:h-11 sm:w-11 dark:bg-[var(--brufin-surface)] text-slate-600 dark:text-[var(--brufin-accent-ink)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[var(--brufin-on-dark)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] hover:border-[var(--brufin-accent-border)] transition-all active:scale-95 shadow-sm shrink-0 cursor-pointer"
-          >
-            {theme === 'dark' ? (
-              <Sun className="h-4 w-4 text-[var(--brufin-accent-ink)] hover:rotate-45 transition-transform duration-300" />
-            ) : (
-              <Moon className="h-4 w-4 text-slate-700 hover:-rotate-12 transition-transform duration-300" />
-            )}
-          </button>
 
           {/* Settings / Data Hub */}
           <button

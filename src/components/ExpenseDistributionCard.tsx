@@ -404,8 +404,8 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
                             style={{ backgroundColor: color }}
                           />
                         )}
-                        <div className="min-w-0 truncate">
-                          <span className="font-bold text-slate-800 dark:text-[var(--brufin-on-dark)] truncate block">
+                        <div className="min-w-0 break-words">
+                          <span className="font-bold text-slate-800 dark:text-[var(--brufin-on-dark)] break-words block">
                             {item.name}
                           </span>
                           <span className="hidden sm:block text-xs text-slate-400 dark:text-[var(--brufin-muted-on-dark)]">
@@ -487,8 +487,8 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
                         >
                           <CategoryIcon name={meta.icon} className="w-3 h-3" />
                         </div>
-                        <div className="truncate">
-                          <span className="text-xs font-bold text-slate-800 dark:text-white truncate block">
+                        <div className="break-words">
+                          <span className="text-xs font-bold text-slate-800 dark:text-white break-words block">
                             {t.description || t.category}
                           </span>
                           <span className="text-xs text-slate-400">

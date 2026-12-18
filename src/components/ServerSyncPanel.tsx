@@ -326,8 +326,8 @@ export const ServerSyncPanel: React.FC<Props> = ({ status, onConnect, onDisconne
             <div key={conflict.id} className="rounded-lg bg-white/80 p-2.5 dark:bg-[var(--brufin-surface-alt)]">
               <p className="mb-2 line-clamp-2 break-words text-xs font-semibold leading-snug text-slate-700 dark:text-slate-200">{conflict.description}</p>
               <div className="flex gap-2">
-                <button type="button" disabled={busy} onClick={() => void resolveServerSyncConflict(conflict.id, 'local')} className="flex-1 rounded-lg bg-[var(--brufin-accent-bg)] px-2 py-1.5 text-left text-xs font-bold text-white disabled:opacity-50">This device<span className="mt-0.5 block truncate font-medium opacity-85">{previewValue(conflict.localValue)}</span></button>
-                <button type="button" disabled={busy} onClick={() => void resolveServerSyncConflict(conflict.id, 'server')} className="flex-1 rounded-lg border border-[var(--brufin-line)] px-2 py-1.5 text-left text-xs font-bold text-slate-700 dark:border-[var(--brufin-line)] dark:text-slate-200 disabled:opacity-50">Server<span className="mt-0.5 block truncate font-medium opacity-75">{previewValue(conflict.serverValue)}</span></button>
+                <button type="button" disabled={busy} onClick={() => void resolveServerSyncConflict(conflict.id, 'local')} className="flex-1 rounded-lg bg-[var(--brufin-accent-bg)] px-2 py-1.5 text-left text-xs font-bold text-white disabled:opacity-50">This device<span className="mt-0.5 block break-words font-medium opacity-85">{previewValue(conflict.localValue)}</span></button>
+                <button type="button" disabled={busy} onClick={() => void resolveServerSyncConflict(conflict.id, 'server')} className="flex-1 rounded-lg border border-[var(--brufin-line)] px-2 py-1.5 text-left text-xs font-bold text-slate-700 dark:border-[var(--brufin-line)] dark:text-slate-200 disabled:opacity-50">Server<span className="mt-0.5 block break-words font-medium opacity-75">{previewValue(conflict.serverValue)}</span></button>
               </div>
             </div>
           ))}

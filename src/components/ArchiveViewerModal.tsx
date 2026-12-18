@@ -97,7 +97,7 @@ export const ArchiveViewerModal: React.FC<Props> = ({ transactions, existingTran
                 <tr key={`${item.id}-${index}`} className="border-t border-slate-100 dark:border-[var(--brufin-line)]">
                   <td className="whitespace-nowrap p-2">{formatDateLabel(item.date)}</td>
                   <td className="p-2">{item.type}</td>
-                  <td className="max-w-56 truncate p-2">{item.description || '—'}</td>
+                  <td className="max-w-56 break-words p-2">{item.description || '—'}</td>
                   <td className="p-2">{item.category}</td>
                   <td className="whitespace-nowrap p-2 text-right">{formatINR(item.amount)}</td>
                 </tr>

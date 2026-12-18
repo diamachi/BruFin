@@ -207,14 +207,14 @@ export const ExpensesView: React.FC<Props> = ({
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] leading-tight truncate">
+                  <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] leading-tight break-words">
                     Recurring Bills Due
                   </h3>
                   <span className="px-1.5 py-0.5 rounded-full text-xs font-bold bg-[var(--brufin-accent-bg)]/15 text-[var(--brufin-accent-ink)] shrink-0">
                     {pendingRecurringBills.length}
                   </span>
                 </div>
-                <p className="text-xs sm:text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] mt-0.5 truncate">
+                <p className="text-xs sm:text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] mt-0.5 break-words">
                   Total due: <strong className="text-slate-800 dark:text-[var(--brufin-on-dark)] font-bold">{formatINR(totalPendingAmount)}</strong>
                 </p>
               </div>
@@ -347,7 +347,7 @@ export const ExpensesView: React.FC<Props> = ({
                 key={r.id}
                 className="p-2.5 rounded-xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)]/50 dark:border-[var(--brufin-line)] flex items-center justify-between text-xs"
               >
-                <div className="truncate pr-2">
+                <div className="break-words pr-2">
                   <div className="flex items-center space-x-1.5">
                     <span className="font-bold text-slate-800 dark:text-slate-200">{r.name}</span>
                     {!isActive ? (
