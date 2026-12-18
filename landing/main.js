@@ -18,7 +18,7 @@
       themeToggle.setAttribute('title', dark ? 'Switch to light mode' : 'Switch to dark mode');
       themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
     }
-    if (themeMeta) themeMeta.setAttribute('content', dark ? '#17191C' : '#F7F6F3');
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#121416' : '#F7F6F3');
     document.querySelectorAll('img[data-dark-src]').forEach((img) => {
       const nextSrc = dark ? img.getAttribute('data-dark-src') : img.getAttribute('data-light-src');
       if (nextSrc) img.setAttribute('src', nextSrc);
@@ -40,6 +40,39 @@
 
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = String(new Date().getFullYear());
+
+  // Mobile navigation drawer
+  const navToggle = document.getElementById('nav-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  const setNavOpen = (open) => {
+    if (!navToggle || !mobileNav) return;
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    mobileNav.hidden = !open;
+    mobileNav.dataset.open = open ? 'true' : 'false';
+  };
+  navToggle?.addEventListener('click', () => {
+    setNavOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  mobileNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setNavOpen(false));
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navToggle?.getAttribute('aria-expanded') === 'true') {
+      setNavOpen(false);
+      navToggle.focus();
+    }
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (navToggle?.getAttribute('aria-expanded') !== 'true') return;
+    const target = event.target;
+    if (target instanceof Node && !mobileNav?.contains(target) && !navToggle.contains(target)) {
+      setNavOpen(false);
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 960) setNavOpen(false);
+  });
 
   // Screenshot gallery tabs
   const image = document.getElementById('showcase-image');

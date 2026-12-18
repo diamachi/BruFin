@@ -57,7 +57,6 @@ jobs:
           mkdir -p _site/app
           cp -R landing/. _site/
           cp -R dist/. _site/app/
-          cp -R screenshots _site/screenshots
           touch _site/.nojekyll
           ls -la _site _site/app
 

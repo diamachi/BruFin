@@ -24,7 +24,7 @@
     </script>
     <link rel="icon" type="image/svg+xml" href="./app/icon.svg" />
     <link rel="apple-touch-icon" href="./app/apple-touch-icon.png" />
-    <link rel="stylesheet" href="./styles.css?v=20261217-2" />
+    <link rel="stylesheet" href="./styles.css?v=20261218-1" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -56,6 +56,28 @@
           <a class="btn btn-ghost btn-sm" href="./app/">Try demo</a>
           <a class="btn btn-primary btn-sm" href="#download">Download</a>
         </div>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+          <a href="#philosophy">Philosophy</a>
+          <a href="#demo">Demo</a>
+          <a href="#features">Features</a>
+          <a href="#platforms">Android vs iOS</a>
+          <a href="#self-hosting">Self-hosting</a>
+          <div class="mobile-nav-actions">
+            <a class="btn btn-ghost btn-sm" href="./app/">Try demo</a>
+            <a class="btn btn-primary btn-sm" href="#download">Download</a>
+          </div>
+        </nav>
       </div>
     </header>
 
@@ -66,7 +88,6 @@
         <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow"><span class="dot"></span> Private by design · Local-first</p>
             <h1>Brewing <span class="highlight">calm</span> finances.</h1>
             <p class="lede">
               A beautiful, private personal finance tracker for Android, iPhone, and the web.
@@ -102,12 +123,11 @@
             <div class="app-window reveal">
               <div class="window-bar" aria-hidden="true">
                 <span></span><span></span><span></span>
-                <div class="window-address">BruFin — Dashboard</div>
               </div>
               <img
-                src="./screenshots/desktop-dashboard-light.png"
-                data-light-src="./screenshots/desktop-dashboard-light.png"
-                data-dark-src="./screenshots/desktop-dashboard-dark.png"
+                src="./shots/desktop-dashboard-light.webp"
+                data-light-src="./shots/desktop-dashboard-light.webp"
+                data-dark-src="./shots/desktop-dashboard-dark.webp"
                 alt="BruFin dashboard showing monthly budget, spending, balances, and cards"
                 width="1200"
                 height="1005"
@@ -138,7 +158,6 @@
       <section class="philosophy-section" id="philosophy">
         <div class="container philosophy-layout">
           <div class="philosophy-copy reveal">
-            <p class="section-kicker">Why I made BruFin</p>
             <h2>The philosophy of manual tracking</h2>
             <p class="philosophy-lead">Every spend should feel like it matters — the way cash used to.</p>
             <p class="philosophy-text">
@@ -208,7 +227,6 @@
       <section class="section demo-section" id="demo">
         <div class="container demo-card reveal">
           <div class="demo-copy">
-            <p class="section-kicker">Try before you install</p>
             <h2>A full demo, right in your browser.</h2>
             <p>
               Explore a complete dashboard filled with sample transactions, cards, balances,
@@ -229,13 +247,13 @@
           </div>
           <div class="demo-preview" aria-hidden="true">
             <img
-              src="./screenshots/desktop-dashboard-dark.png"
-              data-light-src="./screenshots/desktop-dashboard-dark.png"
-              data-dark-src="./screenshots/desktop-dashboard-light.png"
+              src="./shots/desktop-dashboard-dark.webp"
+              data-light-src="./shots/desktop-dashboard-dark.webp"
+              data-dark-src="./shots/desktop-dashboard-light.webp"
               alt=""
               width="1200"
               height="1005"
-              loading="lazy"
+              loading="lazy" decoding="async"
             />
           </div>
         </div>
@@ -245,7 +263,6 @@
       <section class="section" id="screenshots">
         <div class="container">
           <div class="section-head reveal">
-            <p class="section-kicker">Designed to feel calm</p>
             <h2>Everything you need, without the clutter.</h2>
             <p>
               Light and dark themes, a responsive phone layout, and thoughtful details that make
@@ -255,21 +272,21 @@
 
           <div class="showcase reveal">
             <div class="showcase-tabs" role="tablist" aria-label="Screenshot gallery">
-              <button class="showcase-tab is-active" role="tab" aria-selected="true" data-src="./screenshots/desktop-dashboard-light.png" data-alt="BruFin dashboard in light theme">Dashboard</button>
-              <button class="showcase-tab" role="tab" aria-selected="false" data-src="./screenshots/desktop-expenses.png" data-alt="Expense list with recurring bills">Expenses</button>
-              <button class="showcase-tab" role="tab" aria-selected="false" data-src="./screenshots/desktop-cards.png" data-alt="Credit cards and limits">Cards</button>
-              <button class="showcase-tab" role="tab" aria-selected="false" data-src="./screenshots/desktop-investments.png" data-alt="Investments and loan payoff planning">Investments &amp; loans</button>
-              <button class="showcase-tab" role="tab" aria-selected="false" data-src="./screenshots/desktop-balances.png" data-alt="Monthly balance history">Balances</button>
-              <button class="showcase-tab" role="tab" aria-selected="false" data-src="./screenshots/desktop-settings.png" data-alt="Settings and customization">Settings</button>
+              <button class="showcase-tab is-active" role="tab" aria-selected="true" data-src="./shots/desktop-dashboard-light.webp" data-alt="BruFin dashboard in light theme">Dashboard</button>
+              <button class="showcase-tab" role="tab" aria-selected="false" data-src="./shots/desktop-expenses.webp" data-alt="Expense list with recurring bills">Expenses</button>
+              <button class="showcase-tab" role="tab" aria-selected="false" data-src="./shots/desktop-cards.webp" data-alt="Credit cards and limits">Cards</button>
+              <button class="showcase-tab" role="tab" aria-selected="false" data-src="./shots/desktop-investments.webp" data-alt="Investments and loan payoff planning">Investments &amp; loans</button>
+              <button class="showcase-tab" role="tab" aria-selected="false" data-src="./shots/desktop-balances.webp" data-alt="Monthly balance history">Balances</button>
+              <button class="showcase-tab" role="tab" aria-selected="false" data-src="./shots/desktop-settings.webp" data-alt="Settings and customization">Settings</button>
             </div>
             <figure class="showcase-frame">
               <img
                 id="showcase-image"
-                src="./screenshots/desktop-dashboard-light.png"
+                src="./shots/desktop-dashboard-light.webp"
                 alt="BruFin dashboard in light theme"
                 width="1200"
                 height="1005"
-                loading="lazy"
+                loading="lazy" decoding="async"
               />
             </figure>
           </div>
@@ -277,19 +294,19 @@
           <div class="phone-strip">
             <div class="phone-card reveal">
               <div class="phone-frame">
-                <img src="./screenshots/dashboard-light.png" alt="BruFin on a phone in light theme" width="960" height="1350" loading="lazy" />
+                <img src="./shots/dashboard-light.webp" alt="BruFin on a phone in light theme" width="720" height="1013" loading="lazy" decoding="async" />
               </div>
               <p>Phone-ready layout with quick add and bottom navigation.</p>
             </div>
             <div class="phone-card reveal">
               <div class="phone-frame">
-                <img src="./screenshots/dashboard-dark.png" alt="BruFin on a phone in dark theme" width="960" height="1350" loading="lazy" />
+                <img src="./shots/dashboard-dark.webp" alt="BruFin on a phone in dark theme" width="720" height="1013" loading="lazy" decoding="async" />
               </div>
               <p>Light and dark themes, plus warm or monochrome palettes.</p>
             </div>
             <div class="phone-card reveal">
               <div class="phone-frame">
-                <img src="./screenshots/desktop-add-transaction.png" alt="Adding a transaction in BruFin" width="1200" height="1005" loading="lazy" />
+                <img src="./shots/desktop-add-transaction.webp" alt="Adding a transaction in BruFin" width="1200" height="1005" loading="lazy" decoding="async" />
               </div>
               <p>Log expenses in seconds with quick chips and custom categories.</p>
             </div>
@@ -301,38 +318,31 @@
       <section class="section section-alt" id="features">
         <div class="container">
           <div class="section-head reveal">
-            <p class="section-kicker">Made for real life</p>
             <h2>Your whole financial picture in one place.</h2>
             <p>Simple enough for daily spending, deep enough for the bigger picture.</p>
           </div>
           <div class="features-grid">
             <article class="feature-card reveal">
-              <span class="feature-icon">📊</span>
               <h3>Dashboard &amp; budget</h3>
               <p>See monthly income, spending, what's left to spend, category breakdowns, and balances at a glance.</p>
             </article>
             <article class="feature-card reveal">
-              <span class="feature-icon">🧾</span>
               <h3>Transactions &amp; recurring bills</h3>
               <p>Track income and expenses with categories, payment methods, notes, search, and monthly bill schedules.</p>
             </article>
             <article class="feature-card reveal">
-              <span class="feature-icon">💳</span>
               <h3>Cards &amp; balances</h3>
               <p>Manage credit limits and statement dates, and keep monthly opening and closing liquid balances.</p>
             </article>
             <article class="feature-card reveal">
-              <span class="feature-icon">📈</span>
               <h3>Investments &amp; loans</h3>
               <p>Keep a manual investment list, estimate returns, and explore how extra repayments affect your loans.</p>
             </article>
             <article class="feature-card reveal">
-              <span class="feature-icon">🎨</span>
               <h3>Personalize it</h3>
               <p>Add custom categories and payment methods, pick a discrete text size, and choose light, dark, warm, or monochrome looks.</p>
             </article>
             <article class="feature-card reveal">
-              <span class="feature-icon">🔐</span>
               <h3>Private by default</h3>
               <p>No account, no cloud lock-in. Export JSON or CSV backups whenever you want, and optionally self-host sync.</p>
             </article>
@@ -344,7 +354,6 @@
       <section class="section" id="platforms">
         <div class="container">
           <div class="section-head reveal">
-            <p class="section-kicker">Android vs iOS</p>
             <h2>Same BruFin, tailored to your device.</h2>
             <p>Both versions are local-first and keep your records on your device. The install path is what differs.</p>
           </div>
@@ -398,7 +407,6 @@
       <section class="section section-dark" id="self-hosting">
         <div class="container selfhost-grid">
           <div class="selfhost-copy reveal">
-            <p class="section-kicker section-kicker-light">Optional sync</p>
             <h2>Host your own server.</h2>
             <p>
               BruFin is local-first, but you can run your own small sync server in Docker so your
@@ -478,6 +486,6 @@ volumes:
       </div>
     </footer>
 
-    <script src="./main.js?v=20261217-2" defer></script>
+    <script src="./main.js?v=20261218-1" defer></script>
   </body>
 </html>
