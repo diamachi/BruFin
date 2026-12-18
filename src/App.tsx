@@ -623,6 +623,29 @@ export const App: React.FC = () => {
     }
   };
 
+  if (isPhoneFrame) {
+    const previewSrc = typeof window !== 'undefined' ? `${window.location.pathname}${window.location.search}` : './';
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[var(--brufin-canvas)] p-4 dark:bg-[var(--brufin-canvas)]">
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="fixed left-4 top-4 z-40 inline-flex min-h-11 items-center gap-2 rounded-xl border border-[var(--brufin-line)] bg-white/95 px-3.5 text-xs font-bold text-slate-700 shadow-sm transition-colors hover:border-[var(--brufin-accent-border)] hover:text-[var(--brufin-accent-ink)] dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)] dark:text-[var(--brufin-on-dark)] cursor-pointer"
+        >
+          <span>Exit phone preview</span>
+        </button>
+        <div className="h-[860px] max-h-[calc(100vh-2rem)] w-[406px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[44px] border-8 border-[var(--brufin-line)] bg-[var(--brufin-canvas)] shadow-2xl">
+          <iframe
+            key="phone-preview"
+            src={previewSrc}
+            title="BruFin phone preview"
+            className="h-full w-full border-0 bg-[var(--brufin-canvas)]"
+          />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-canvas)] text-slate-800 dark:text-[var(--brufin-on-dark)] flex flex-col justify-between selection:bg-[var(--brufin-accent-soft)] selection:text-[#202322] dark:selection:bg-[var(--brufin-accent-bg)]/30 dark:selection:text-[var(--brufin-accent-ink)] font-sans antialiased transition-colors duration-200">
       {/* Toast Notification */}
