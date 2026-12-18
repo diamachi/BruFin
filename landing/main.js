@@ -18,7 +18,7 @@
       themeToggle.setAttribute('title', dark ? 'Switch to light mode' : 'Switch to dark mode');
       themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
     }
-    if (themeMeta) themeMeta.setAttribute('content', dark ? '#121416' : '#F7F6F3');
+    if (themeMeta) themeMeta.setAttribute('content', dark ? '#191512' : '#F1E6D9');
     document.querySelectorAll('img[data-dark-src]').forEach((img) => {
       const nextSrc = dark ? img.getAttribute('data-dark-src') : img.getAttribute('data-light-src');
       if (nextSrc) img.setAttribute('src', nextSrc);
