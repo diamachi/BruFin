@@ -119,34 +119,49 @@
 /* Dark-mode token overrides. Kept unlayered (outside @layer) so they outrank the :root values above. */
 .dark {
   color-scheme: dark;
-  --color-slate-400: #B8ADA3;
-  --color-slate-500: #A99E94;
-  --color-emerald-600: #34D399;
-  --color-rose-600: #FDA4AF;
+  --color-white: #F3EAE1;
+  --color-slate-200: #DCD2C8;
+  --color-slate-300: #C9BEB4;
+  --color-slate-400: #B0A59B;
+  --color-slate-500: #A0958B;
+  --color-emerald-300: #8FCDB2;
+  --color-emerald-400: #82C4A9;
+  --color-emerald-500: #72B094;
+  --color-emerald-600: #79BFA4;
+  --color-emerald-950: #15241E;
+  --color-amber-200: #D9C294;
+  --color-amber-300: #D8BC87;
+  --color-amber-400: #C9A873;
+  --color-amber-500: #B38F5C;
+  --color-amber-900: #E1C594;
+  --color-amber-950: #282016;
+  --color-rose-400: #E09B9B;
+  --color-rose-500: #D58484;
+  --color-rose-600: #E09B9B;
   --brufin-canvas: #191512;
   --brufin-surface: #241E19;
-  --brufin-surface-alt: #1D1814;
-  --brufin-line: #3C322B;
-  --brufin-on-dark: #F4ECE4;
+  --brufin-surface-alt: #1E1915;
+  --brufin-line: #483B32;
+  --brufin-on-dark: #EFE5DC;
   --brufin-muted-on-dark: #B8ADA3;
   --brufin-hover-dark: #332A24;
-  --brufin-accent-bg: #B54932;
-  --brufin-accent-bg-hover: #9F3E28;
-  --brufin-accent-ink: #F2A089;
-  --brufin-accent-border: var(--brufin-accent-bg);
-  --brufin-accent-soft: rgba(224, 112, 83, 0.22);
-  --brufin-accent-active: #9F3E28;
-  --brufin-accent-deep: #F2A089;
-  --brufin-accent-deep-bg: #9F3E28;
-  --brufin-accent-selected: #382621;
-  --brufin-accent-on: #FCF5ED;
-  --brufin-positive-ink: #6EE7B7;
-  --brufin-positive-soft: #12271F;
-  --brufin-positive-border: #245A45;
-  --brufin-warm-soft: #2B241E;
+  --brufin-accent-bg: #9A5340;
+  --brufin-accent-bg-hover: #8D4A37;
+  --brufin-accent-ink: #E7A48D;
+  --brufin-accent-border: #B46A53;
+  --brufin-accent-soft: rgba(196, 112, 88, 0.20);
+  --brufin-accent-active: #7E4A3A;
+  --brufin-accent-deep: #E7A48D;
+  --brufin-accent-deep-bg: #7E4A3A;
+  --brufin-accent-selected: #3A2822;
+  --brufin-accent-on: #F7EEE6;
+  --brufin-positive-ink: #8FCDB2;
+  --brufin-positive-soft: #172921;
+  --brufin-positive-border: #2F5847;
+  --brufin-warm-soft: #2C251F;
   --brufin-warm-cream: #332B24;
   --brufin-warm-border: #5B4A3C;
-  --brufin-warm-ink: #E0BE83;
+  --brufin-warm-ink: #D8BC87;
   --chart-ring-track: #3D332C;
   --chart-color-1: #E9A08C;
   --chart-color-2: #9BB9D5;
@@ -161,6 +176,25 @@
   --chart-color-11: #90C4AB;
   --chart-color-12: #B9C5D1;
   --chart-color-13: #D9A586;
+}
+
+/* Calm selected state shared by tabs, segmented toggles, and filter pills. */
+.brufin-selected {
+  background-color: var(--brufin-accent-selected);
+  color: var(--brufin-accent-ink);
+  border-color: color-mix(in srgb, var(--brufin-accent-border) 38%, transparent);
+  box-shadow: none;
+}
+.dark .brufin-selected {
+  background-color: color-mix(in srgb, var(--brufin-accent-border) 20%, var(--brufin-surface));
+  color: var(--brufin-accent-ink);
+  border-color: color-mix(in srgb, var(--brufin-accent-border) 48%, transparent);
+}
+.brufin-selected-positive {
+  background-color: var(--brufin-positive-soft);
+  color: var(--brufin-positive-ink);
+  border-color: var(--brufin-positive-border);
+  box-shadow: none;
 }
 
 /* Category icon chips: color comes from a per-category CSS variable; lightened in dark mode for readability. */

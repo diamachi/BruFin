@@ -26,7 +26,7 @@ interface Props {
  */
 export const BruFinLogo: React.FC<{ className?: string }> = ({ className = 'w-9 h-9' }) => (
   <div
-    className={`relative ${className} rounded-2xl bg-[var(--brufin-accent-bg)] dark:bg-[#292D34] p-1.5 flex items-center justify-center shadow-sm border border-white/25 dark:border-[#434852] text-white dark:text-[var(--brufin-accent-ink)] shrink-0 select-none transition-transform hover:scale-105`}
+    className={`relative ${className} rounded-2xl bg-[var(--brufin-accent-bg)] dark:bg-[var(--brufin-accent-soft)] p-1.5 flex items-center justify-center shadow-sm border border-white/20 dark:border-[var(--brufin-accent-border)]/35 text-white dark:text-[var(--brufin-accent-ink)] shrink-0 select-none transition-transform hover:scale-105`}
   >
     <svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full" aria-hidden="true">
       <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
@@ -109,7 +109,7 @@ export const Navbar: React.FC<Props> = ({
             </h1>
           )}
           {/* Brand & Coffee Logo (tap coffee to toggle RAM/Storage diagnostics monitor) */}
-          <div className="relative flex min-w-0 shrink items-center space-x-1.5 sm:space-x-2.5 lg:hidden">
+          <div className="relative flex min-w-0 shrink items-center gap-2 sm:gap-2.5 lg:hidden">
             <button
               type="button"
               onClick={onTapCoffee}
@@ -117,7 +117,7 @@ export const Navbar: React.FC<Props> = ({
               aria-label={diagnosticsExpanded ? 'Collapse diagnostics monitor' : 'Expand diagnostics monitor'}
               aria-expanded={diagnosticsExpanded}
               aria-controls="diagnostics-dropdown"
-              className="relative -m-1.5 flex h-11 w-11 cursor-pointer items-center justify-center rounded-2xl transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 active:scale-90"
+              className="relative -ml-1.5 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-2xl pr-1 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brufin-accent-ink)]/50 active:scale-95"
             >
               <BruFinLogo className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
             </button>

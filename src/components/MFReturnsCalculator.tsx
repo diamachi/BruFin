@@ -73,14 +73,14 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
         </div>
 
         {/* Lumpsum vs SIP Toggle */}
-        <div className="flex bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] p-1 rounded-xl border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] self-start sm:self-auto">
+        <div className="flex self-start rounded-xl border border-[var(--brufin-line)] bg-[var(--brufin-surface-alt)] p-1 sm:self-auto">
           <button
             type="button"
             onClick={() => setCalcType('lumpsum')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors cursor-pointer ${
               calcType === 'lumpsum'
-                ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
-                : 'text-slate-500 dark:text-[var(--brufin-muted-on-dark)] hover:text-slate-800 dark:hover:text-[var(--brufin-on-dark)]'
+                ? 'brufin-selected'
+                : 'border-transparent text-slate-500 dark:text-[var(--brufin-muted-on-dark)] hover:text-slate-800 dark:hover:text-[var(--brufin-on-dark)]'
             }`}
           >
             Lumpsum
@@ -88,10 +88,10 @@ export const MFReturnsCalculator: React.FC<Props> = ({ onInvestNow, className = 
           <button
             type="button"
             onClick={() => setCalcType('sip')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors cursor-pointer ${
               calcType === 'sip'
-                ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
-                : 'text-slate-500 dark:text-[var(--brufin-muted-on-dark)] hover:text-slate-800 dark:hover:text-[var(--brufin-on-dark)]'
+                ? 'brufin-selected'
+                : 'border-transparent text-slate-500 dark:text-[var(--brufin-muted-on-dark)] hover:text-slate-800 dark:hover:text-[var(--brufin-on-dark)]'
             }`}
           >
             Monthly SIP

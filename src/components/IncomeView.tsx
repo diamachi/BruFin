@@ -172,7 +172,7 @@ export const IncomeView: React.FC<Props> = ({
             onClick={() => setShowFilters(!showFilters)}
             className={`p-2.5 rounded-2xl border transition-colors flex items-center justify-center cursor-pointer ${
               showFilters || categoryFilter !== 'All' || paymentModeFilter !== 'All'
-                ? 'bg-[var(--brufin-accent-bg)] text-white border-[var(--brufin-accent-border)]'
+                ? 'brufin-selected'
                 : 'bg-white dark:bg-[var(--brufin-surface)] border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
             }`}
             title="Filter Income"

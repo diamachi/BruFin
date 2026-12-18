@@ -179,7 +179,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
       {/* Top Header: Title, Subtitle, and Optional "View All" link */}
       <div className="expense-distribution-header flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center space-x-2.5">
-          <div className="w-8 h-8 rounded-2xl bg-[var(--brufin-accent-bg)] dark:bg-[var(--brufin-accent-active)] text-white flex items-center justify-center shadow-sm shrink-0">
+          <div className="w-8 h-8 rounded-2xl bg-[var(--brufin-accent-bg)] dark:bg-[var(--brufin-accent-soft)] dark:text-[var(--brufin-accent-ink)] text-[var(--brufin-accent-on)] flex items-center justify-center shadow-sm shrink-0">
             <BarChart3 className="w-4 h-4 stroke-[2.5]" />
           </div>
           <div className="min-w-0">
@@ -234,7 +234,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
             onClick={() => setFilterMode('monthly')}
             className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 transition-all sm:px-2.5 ${
               filterMode === 'monthly'
-                ? 'bg-[var(--brufin-accent-bg)] text-white dark:bg-[var(--brufin-accent-active)] dark:text-white shadow-sm'
+                ? 'brufin-selected'
                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'
             }`}
           >
@@ -247,7 +247,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
             onClick={() => setFilterMode('day_wise')}
             className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 transition-all sm:px-2.5 ${
               filterMode === 'day_wise'
-                ? 'bg-[var(--brufin-accent-bg)] text-white dark:bg-[var(--brufin-accent-active)] dark:text-white shadow-sm'
+                ? 'brufin-selected'
                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'
             }`}
           >
@@ -260,7 +260,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
             onClick={() => setFilterMode('specific_date')}
             className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 transition-all sm:px-2.5 ${
               filterMode === 'specific_date'
-                ? 'bg-[var(--brufin-accent-bg)] text-white dark:bg-[var(--brufin-accent-active)] dark:text-white shadow-sm'
+                ? 'brufin-selected'
                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'
             }`}
           >
@@ -277,7 +277,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
             onClick={() => setChartMode('category')}
             className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 transition-all sm:px-2.5 ${
               chartMode === 'category'
-                ? 'bg-[var(--brufin-accent-bg)] text-white dark:bg-[var(--brufin-accent-active)] dark:text-white shadow-sm'
+                ? 'brufin-selected'
                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'
             }`}
           >
@@ -289,7 +289,7 @@ export const ExpenseDistributionCard: React.FC<Props> = ({
             onClick={() => setChartMode('method')}
             className={`flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-lg px-1.5 py-1 transition-all sm:px-2.5 ${
               chartMode === 'method'
-                ? 'bg-[var(--brufin-accent-bg)] text-white dark:bg-[var(--brufin-accent-active)] dark:text-white shadow-sm'
+                ? 'brufin-selected'
                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'
             }`}
           >

@@ -42,7 +42,7 @@ export const DesktopNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuic
       {items.map(({ id, label, icon: Icon }) => {
         const selected = activeTab === id;
         return (
-          <button key={id} onClick={() => onTabChange(id)} aria-current={selected ? 'page' : undefined} data-tour={id === 'expenses' ? 'desktop-expenses-nav' : undefined} className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors ${selected ? 'bg-[var(--brufin-accent-bg)] font-bold text-[var(--brufin-accent-on)] shadow-sm' : 'text-slate-700 hover:bg-white hover:text-slate-900 dark:text-[var(--brufin-on-dark)] dark:hover:bg-[var(--brufin-surface)] dark:hover:text-white'}`}>
+          <button key={id} onClick={() => onTabChange(id)} aria-current={selected ? 'page' : undefined} data-tour={id === 'expenses' ? 'desktop-expenses-nav' : undefined} className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-colors ${selected ? 'brufin-selected border font-bold' : 'border border-transparent text-slate-700 hover:bg-[var(--brufin-warm-soft)] hover:text-slate-900 dark:text-[var(--brufin-on-dark)] dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white'}`}>
             <Icon className="h-4 w-4 shrink-0" />
             <span>{label}</span>
           </button>

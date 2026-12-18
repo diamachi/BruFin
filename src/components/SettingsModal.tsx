@@ -363,8 +363,13 @@ export const SettingsModal: React.FC<Props> = ({
         </div>
 
         {/* Section Tabs */}
-        <div className="px-5 pt-3 border-b border-[var(--brufin-line)] dark:border-[var(--brufin-line)]" role="tablist" aria-label="Settings sections" onKeyDown={handleTabKeyDown}>
-          <div className="grid grid-cols-2 gap-1.5 pb-3 sm:flex sm:gap-1 sm:pb-2 sm:overflow-x-auto scrollbar-none">
+        <div className="px-5 pt-3 pb-3 border-b border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
+          <div
+            role="tablist"
+            aria-label="Settings sections"
+            onKeyDown={handleTabKeyDown}
+            className="grid grid-cols-2 gap-1.5 rounded-2xl border border-[var(--brufin-line)] bg-[var(--brufin-surface-alt)] p-1.5 sm:flex sm:gap-1 sm:overflow-x-auto scrollbar-none"
+          >
             {SECTION_TABS.map((tab) => (
               <button
                 key={tab.id}
@@ -375,10 +380,10 @@ export const SettingsModal: React.FC<Props> = ({
                 aria-controls={`settings-panel-${tab.id}`}
                 tabIndex={activeSection === tab.id ? 0 : -1}
                 onClick={() => goToSection(tab.id)}
-                className={`inline-flex min-h-11 items-center justify-center rounded-xl px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer sm:min-h-9 sm:py-1.5 ${
+                className={`inline-flex min-h-11 items-center justify-center rounded-xl border px-3 py-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer sm:min-h-10 sm:py-1.5 ${
                   activeSection === tab.id
-                    ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[var(--brufin-line)]'
+                    ? 'brufin-selected font-bold'
+                    : 'border-transparent text-slate-600 hover:bg-white/60 dark:text-slate-300 dark:hover:bg-[var(--brufin-hover-dark)]'
                 }`}
               >
                 {tab.label}
@@ -522,14 +527,14 @@ export const SettingsModal: React.FC<Props> = ({
                   <h3 className="text-xs font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] uppercase tracking-wider">Color palette</h3>
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400">Choose BruFin’s warm accents or a neutral monochrome look. The palette works with either light or dark mode.</p>
-                <div role="group" aria-label="Color palette" className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] p-1 border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
+                <div role="group" aria-label="Color palette" className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--brufin-surface-alt)] p-1 border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
                   {(['standard', 'monochrome'] as const).map((palette) => (
                     <button
                       key={palette}
                       type="button"
                       aria-pressed={colorPalette === palette}
                       onClick={() => onColorPaletteChange(palette)}
-                      className={`inline-flex min-h-11 items-center justify-center rounded-lg py-2 text-xs font-semibold transition-colors ${colorPalette === palette ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[var(--brufin-line)]'}`}
+                      className={`inline-flex min-h-11 items-center justify-center rounded-lg border py-2 text-xs font-semibold transition-colors ${colorPalette === palette ? 'brufin-selected font-bold' : 'border-transparent text-slate-600 hover:bg-white/60 dark:text-slate-300 dark:hover:bg-[var(--brufin-hover-dark)]'}`}
                     >
                       {palette === 'standard' ? 'BruFin' : 'Monochrome'}
                     </button>
@@ -556,7 +561,7 @@ export const SettingsModal: React.FC<Props> = ({
                 </p>
 
                 {/* Discrete size presets: no draggable slider, so scrolling the page cannot change the scale by accident. */}
-                <div role="group" aria-label="Display size" className="grid grid-cols-3 gap-1.5 rounded-xl border border-[var(--brufin-line)] bg-[var(--brufin-canvas)] p-1 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface-alt)] sm:grid-cols-5">
+                <div role="group" aria-label="Display size" className="grid grid-cols-3 gap-1.5 rounded-xl border border-[var(--brufin-line)] bg-[var(--brufin-surface-alt)] p-1 dark:border-[var(--brufin-line)] sm:grid-cols-5">
                   {APP_SCALE_PRESETS.map((preset, index) => {
                     const isSelected = Math.abs(appScale - preset.value) < 0.02;
                     return (
@@ -566,10 +571,10 @@ export const SettingsModal: React.FC<Props> = ({
                         aria-pressed={isSelected}
                         aria-label={`${preset.name} size (${preset.label})`}
                         onClick={() => applyScale(preset.value)}
-                        className={`flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg px-1 py-2 transition-all cursor-pointer ${
+                        className={`flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-lg border px-1 py-2 transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-[var(--brufin-accent-bg)] text-white font-bold shadow-sm'
-                            : 'text-slate-600 dark:text-slate-400 hover:bg-white/70 hover:text-slate-900 dark:hover:bg-[var(--brufin-line)] dark:hover:text-white'
+                            ? 'brufin-selected font-bold'
+                            : 'border-transparent text-slate-600 hover:bg-white/60 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-[var(--brufin-hover-dark)] dark:hover:text-white'
                         }`}
                       >
                         <span aria-hidden="true" className="font-black leading-none" style={{ fontSize: `${11 + index * 2}px` }}>A</span>
@@ -742,13 +747,13 @@ export const SettingsModal: React.FC<Props> = ({
                   Add or remove categories for new entries. Removing one keeps its label on existing transactions.
                 </p>
 
-                <div className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] p-1 border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
+                <div className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--brufin-surface-alt)] p-1 border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
                   {(['Expense', 'Income'] as const).map((type) => (
                     <button
                       key={type}
                       type="button"
                       onClick={() => { setCategoryType(type); setCategoryError(''); }}
-                      className={`inline-flex min-h-11 items-center justify-center rounded-lg py-1.5 text-xs font-semibold transition-colors ${categoryType === type ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-[var(--brufin-line)]'}`}
+                      className={`inline-flex min-h-11 items-center justify-center rounded-lg border py-1.5 text-xs font-semibold transition-colors ${categoryType === type ? 'brufin-selected font-bold' : 'border-transparent text-slate-600 hover:bg-white/60 dark:text-slate-300 dark:hover:bg-[var(--brufin-hover-dark)]'}`}
                     >
                       {type} categories
                     </button>
@@ -854,8 +859,8 @@ export const SettingsModal: React.FC<Props> = ({
                             }}
                             className={`p-2 rounded-xl text-xs font-medium flex items-center gap-1.5 border transition-all cursor-pointer ${
                               newMethodIcon === opt.icon
-                                ? 'bg-[var(--brufin-accent-bg)] text-white border-[var(--brufin-accent-border)] shadow-sm font-bold'
-                                : 'bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-slate-600 dark:text-slate-400'
+                                ? 'brufin-selected font-bold'
+                                : 'border-[var(--brufin-line)] bg-[var(--brufin-surface-alt)] text-slate-600 dark:text-slate-400'
                             }`}
                           >
                             <CategoryIcon name={opt.icon} className="w-3.5 h-3.5 shrink-0" />

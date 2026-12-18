@@ -33,13 +33,20 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
     }
   };
 
+  const itemClass = (selected: boolean) =>
+    `flex min-h-12 shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-1.5 transition-colors cursor-pointer ${
+      selected
+        ? 'brufin-selected font-semibold'
+        : 'border-transparent text-slate-500 hover:text-[var(--brufin-accent-ink)] dark:text-[var(--brufin-muted-on-dark)] dark:hover:text-[var(--brufin-on-dark)]'
+    }`;
+
   return (
     <div className="fixed bottom-0 left-0 right-0 z-30 pointer-events-auto lg:hidden">
       {/* More destinations sheet */}
       {moreOpen && (
         <div className="fixed inset-0 z-40 bg-black/50 animate-fadeIn" onClick={() => setMoreOpen(false)}>
           <div
-            className="absolute inset-x-0 bottom-0 mx-auto max-w-md rounded-t-3xl border border-[var(--brufin-line)] bg-white p-4 shadow-2xl dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)]"
+            className="absolute inset-x-0 bottom-0 mx-auto max-w-md rounded-t-3xl border border-[var(--brufin-line)] bg-[var(--brufin-surface)] p-4 shadow-2xl dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)]"
             style={{ paddingBottom: 'calc(var(--app-safe-bottom, 0px) + 1.5rem)' }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -60,8 +67,8 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
                   onClick={() => handleSelect(id)}
                   className={`flex min-h-11 items-center gap-2.5 rounded-2xl border p-3 text-left text-xs font-semibold transition-colors cursor-pointer ${
                     activeTab === id
-                      ? 'bg-[var(--brufin-accent-selected)] text-[var(--brufin-accent-ink)] border-[var(--brufin-accent-border)] dark:bg-[var(--brufin-accent-active)]/20'
-                      : 'bg-white text-slate-700 border-[var(--brufin-line)] hover:border-[var(--brufin-accent-border)]/50 dark:bg-[var(--brufin-surface-alt)] dark:text-slate-200 dark:border-[var(--brufin-line)]'
+                      ? 'brufin-selected'
+                      : 'border-[var(--brufin-line)] bg-[var(--brufin-surface-alt)] text-slate-700 hover:border-[var(--brufin-accent-border)]/50 dark:text-slate-200'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -74,93 +81,72 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuick
       )}
 
       <div
-        className="max-w-md mx-auto px-4 pt-1"
+        className="mx-auto max-w-md px-3 pt-3 sm:px-4"
         style={{
           paddingBottom: 'calc(var(--app-safe-bottom, 0px) + 0.75rem)',
         }}
       >
-        <nav className="relative bg-white/98 dark:bg-[var(--brufin-surface)]/98 border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-3xl shadow-xl dark:shadow-[0_8px_30px_rgba(0,0,0,0.7)] px-2 py-1.5 grid grid-cols-2 items-center transition-colors">
-          {/* Left Half: Dashboard & Expenses */}
-          <div className="flex items-center justify-around pr-7">
-            {/* 1. Dashboard */}
+        <div className="relative">
+          <nav className="flex items-center justify-between gap-1 rounded-3xl border border-[var(--brufin-line)] bg-[var(--brufin-surface)]/98 px-1.5 py-1.5 shadow-lg shadow-black/10 backdrop-blur dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)]/98 dark:shadow-black/35">
             <button
               type="button"
               aria-current={activeTab === 'dashboard' ? 'page' : undefined}
               onClick={() => onTabChange('dashboard')}
-              className={`flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl py-1 transition-all duration-200 cursor-pointer ${
-                activeTab === 'dashboard'
-                  ? 'bg-[var(--brufin-warm-soft)] text-[var(--brufin-accent-ink)] font-bold dark:bg-[var(--brufin-accent-soft)]'
-                  : 'text-slate-600 dark:text-[var(--brufin-muted-on-dark)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[var(--brufin-on-dark)]'
-              }`}
+              className={itemClass(activeTab === 'dashboard')}
             >
-              <LayoutDashboard className={`w-5 h-5 transition-transform ${activeTab === 'dashboard' ? 'scale-110' : ''}`} />
-              <span className="text-xs mt-1 font-semibold">Dashboard</span>
+              <LayoutDashboard className="h-5 w-5" />
+              <span className="whitespace-nowrap text-xs font-semibold leading-none">Dashboard</span>
             </button>
 
-            {/* 2. Expenses */}
             <button
               type="button"
-              aria-current={activeTab === 'expenses' ? 'page' : undefined}
+              aria-current={isExpensesActive ? 'page' : undefined}
               onClick={() => onTabChange('expenses')}
-              className={`flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl py-1 transition-all duration-200 cursor-pointer ${
-                isExpensesActive
-                  ? 'bg-[var(--brufin-warm-soft)] text-[var(--brufin-accent-ink)] font-bold dark:bg-[var(--brufin-accent-soft)]'
-                  : 'text-slate-600 dark:text-[var(--brufin-muted-on-dark)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[var(--brufin-on-dark)]'
-              }`}
+              className={itemClass(isExpensesActive)}
             >
-              <ReceiptText className={`w-5 h-5 transition-transform ${isExpensesActive ? 'scale-110' : ''}`} />
-              <span className="text-xs mt-1 font-semibold">Expenses</span>
+              <ReceiptText className="h-5 w-5" />
+              <span className="whitespace-nowrap text-xs font-semibold leading-none">Expenses</span>
             </button>
-          </div>
 
-          {/* Absolute Center FAB */}
-          <div className="absolute left-1/2 -translate-x-1/2 -top-5 z-20 pointer-events-auto">
+            <div className="h-12 w-11 shrink-0" aria-hidden="true" />
+
+            <button
+              type="button"
+              aria-current={activeTab === 'cards' ? 'page' : undefined}
+              onClick={() => onTabChange('cards')}
+              className={itemClass(activeTab === 'cards')}
+            >
+              <CreditCard className="h-5 w-5" />
+              <span className="whitespace-nowrap text-xs font-semibold leading-none">Cards</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMoreOpen(true)}
+              data-tour="mobile-more"
+              aria-label="More options"
+              aria-expanded={moreOpen}
+              className={itemClass(isMoreActive)}
+            >
+              <MoreHorizontal className="h-5 w-5" />
+              <span className="whitespace-nowrap text-xs font-semibold leading-none">More</span>
+            </button>
+          </nav>
+
+          {/* Center quick-add FAB */}
+          <div className="pointer-events-auto absolute left-1/2 -top-4 z-20 -translate-x-1/2">
             <button
               type="button"
               onClick={onOpenQuickAdd}
               data-tour="quick-add"
               aria-label="Add transaction"
-              className="w-14 h-14 rounded-full bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white shadow-xl shadow-[var(--brufin-accent-bg)]/35 hover:scale-105 active:scale-95 transition-all flex items-center justify-center border-4 border-white dark:border-[#202322] cursor-pointer"
+              className="flex h-14 w-14 items-center justify-center rounded-full border-4 border-[var(--brufin-canvas)] bg-[var(--brufin-accent-bg)] text-[var(--brufin-accent-on)] shadow-lg shadow-black/20 transition-transform hover:scale-105 active:scale-95 dark:border-[var(--brufin-canvas)] dark:shadow-black/40 cursor-pointer"
               title="Add Expense or Income"
             >
-              <Plus className="w-7 h-7 stroke-[3.5] text-white" />
+              <Plus className="h-7 w-7 stroke-[3] text-[var(--brufin-accent-on)]" />
             </button>
           </div>
-
-          {/* Right Half: Cards & More */}
-          <div className="flex items-center justify-around pl-7">
-            {/* 3. Cards */}
-            <button
-              type="button"
-              aria-current={activeTab === 'cards' ? 'page' : undefined}
-              onClick={() => onTabChange('cards')}
-              className={`flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl py-1 transition-all duration-200 cursor-pointer ${
-                activeTab === 'cards'
-                  ? 'bg-[var(--brufin-warm-soft)] text-[var(--brufin-accent-ink)] font-bold dark:bg-[var(--brufin-accent-soft)]'
-                  : 'text-slate-600 dark:text-[var(--brufin-muted-on-dark)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[var(--brufin-on-dark)]'
-              }`}
-            >
-              <CreditCard className={`w-5 h-5 transition-transform ${activeTab === 'cards' ? 'scale-110' : ''}`} />
-              <span className="text-xs mt-1 font-semibold">Cards</span>
-            </button>
-
-            {/* 4. More */}
-            <button
-              onClick={() => setMoreOpen(true)}
-              data-tour="mobile-more"
-              aria-label="More options"
-              aria-expanded={moreOpen}
-              className={`flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl py-1 transition-all duration-200 cursor-pointer ${
-                isMoreActive
-                  ? 'bg-[var(--brufin-warm-soft)] text-[var(--brufin-accent-ink)] font-bold dark:bg-[var(--brufin-accent-soft)]'
-                  : 'text-slate-600 dark:text-[var(--brufin-muted-on-dark)] hover:text-[var(--brufin-accent-ink)] dark:hover:text-[var(--brufin-on-dark)]'
-              }`}
-            >
-              <MoreHorizontal className={`w-5 h-5 transition-transform ${isMoreActive ? 'scale-110' : ''}`} />
-              <span className="text-xs mt-1 font-semibold">More</span>
-            </button>
-          </div>
-        </nav>
+        </div>
       </div>
     </div>
   );

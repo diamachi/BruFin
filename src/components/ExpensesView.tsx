@@ -401,7 +401,7 @@ export const ExpensesView: React.FC<Props> = ({
             onClick={() => setShowFilters(!showFilters)}
             className={`p-2 rounded-2xl border transition-all cursor-pointer ${
               showFilters || categoryFilter !== 'All' || paymentModeFilter !== 'All'
-                ? 'bg-[var(--brufin-accent-bg)] text-white border-[var(--brufin-accent-border)]'
+                ? 'brufin-selected'
                 : 'bg-white dark:bg-[var(--brufin-surface)] text-slate-600 dark:text-slate-400 border-[var(--brufin-line)] dark:border-[var(--brufin-line)]'
             }`}
             title="Filter options"

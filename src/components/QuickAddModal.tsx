@@ -232,15 +232,15 @@ export const QuickAddModal: React.FC<Props> = ({
             <span id="quick-add-type-label" className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
               Transaction type <span className="text-rose-600 dark:text-rose-400">*</span>
             </span>
-            <div role="group" aria-labelledby="quick-add-type-label" className="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-[var(--brufin-canvas)] rounded-2xl border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
+            <div role="group" aria-labelledby="quick-add-type-label" className="grid grid-cols-2 gap-2 p-1 bg-[var(--brufin-surface-alt)] rounded-2xl border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
               <button
                 type="button"
                 aria-pressed={type === 'Expense'}
                 onClick={() => handleTypeChange('Expense')}
-                className={`min-h-11 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`min-h-11 py-2 px-2 rounded-xl border text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   type === 'Expense'
-                    ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                    ? 'brufin-selected font-bold'
+                    : 'border border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 <span>Expense</span>
@@ -249,10 +249,10 @@ export const QuickAddModal: React.FC<Props> = ({
                 type="button"
                 aria-pressed={type === 'Income'}
                 onClick={() => handleTypeChange('Income')}
-                className={`min-h-11 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`min-h-11 py-2 px-2 rounded-xl border text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   type === 'Income'
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                    ? 'brufin-selected-positive font-bold'
+                    : 'border border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                 }`}
               >
                 <span>Income</span>
@@ -283,7 +283,7 @@ export const QuickAddModal: React.FC<Props> = ({
                   setAmount(e.target.value);
                   if (error) setError('');
                 }}
-                className="w-full bg-slate-50 dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] focus:border-[var(--brufin-accent-border)] rounded-2xl pl-9 pr-4 py-3 text-2xl font-black text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none"
+                className="w-full bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] focus:border-[var(--brufin-accent-border)] rounded-2xl pl-9 pr-4 py-3 text-2xl font-black text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none"
               />
             </div>
             {/* Quick Amount Chips */}
@@ -320,8 +320,8 @@ export const QuickAddModal: React.FC<Props> = ({
                     onClick={() => setCategory(c.name)}
                     className={`flex min-h-11 items-center gap-2 px-3 py-2 rounded-xl text-left text-xs transition-all border cursor-pointer ${
                       isSelected
-                        ? 'bg-[var(--brufin-accent-bg)] text-white border-[var(--brufin-accent-border)] font-bold shadow-sm'
-                        : 'bg-slate-50 dark:bg-[var(--brufin-canvas)] border-[var(--brufin-line)] dark:border-[var(--brufin-line)] hover:border-slate-300 dark:hover:border-slate-600 text-slate-700 dark:text-slate-300'
+                        ? 'brufin-selected font-bold'
+                        : 'border-[var(--brufin-line)] bg-[var(--brufin-surface-alt)] hover:border-[var(--brufin-accent-border)]/50 text-slate-700 dark:text-slate-300'
                     }`}
                   >
                     <div
@@ -450,8 +450,8 @@ export const QuickAddModal: React.FC<Props> = ({
                     onClick={() => setPaymentMode(pm.name)}
                     className={`min-h-11 px-3 py-1.5 rounded-xl text-xs transition-all border flex items-center gap-1.5 cursor-pointer ${
                       isSelected
-                        ? 'bg-[var(--brufin-accent-bg)] text-white font-bold border-[var(--brufin-accent-border)] shadow-sm'
-                        : 'bg-white dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-slate-700 dark:text-slate-300 hover:border-[var(--brufin-accent-border)]/50'
+                        ? 'brufin-selected font-bold'
+                        : 'border-[var(--brufin-line)] bg-[var(--brufin-surface-alt)] text-slate-700 dark:text-slate-300 hover:border-[var(--brufin-accent-border)]/50'
                     }`}
                   >
                     <CategoryIcon name={pm.icon} className="w-3.5 h-3.5" />

@@ -140,7 +140,7 @@ export const InvestmentsView: React.FC<Props> = ({
           onClick={() => setActiveSubTab('investments')}
           className={`flex-1 min-w-0 py-2 px-1.5 sm:px-3 rounded-xl text-xs sm:text-xs font-bold flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
             activeSubTab === 'investments'
-              ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
+              ? 'brufin-selected'
               : 'text-slate-500 dark:text-[var(--brufin-muted-on-dark)] hover:text-slate-900 dark:hover:text-[var(--brufin-on-dark)]'
           }`}
         >
@@ -155,7 +155,7 @@ export const InvestmentsView: React.FC<Props> = ({
           onClick={() => setActiveSubTab('loans')}
           className={`flex-1 min-w-0 py-2 px-1.5 sm:px-3 rounded-xl text-xs sm:text-xs font-bold flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
             activeSubTab === 'loans'
-              ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
+              ? 'brufin-selected'
               : 'text-slate-500 dark:text-[var(--brufin-muted-on-dark)] hover:text-slate-900 dark:hover:text-[var(--brufin-on-dark)]'
           }`}
         >
@@ -171,7 +171,7 @@ export const InvestmentsView: React.FC<Props> = ({
           onClick={() => setActiveSubTab('calculator')}
           className={`flex-1 min-w-0 py-2 px-1.5 sm:px-3 rounded-xl text-xs sm:text-xs font-bold flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
             activeSubTab === 'calculator'
-              ? 'bg-[var(--brufin-accent-bg)] text-white shadow-sm'
+              ? 'brufin-selected'
               : 'text-slate-500 dark:text-[var(--brufin-muted-on-dark)] hover:text-slate-900 dark:hover:text-[var(--brufin-on-dark)]'
           }`}
         >

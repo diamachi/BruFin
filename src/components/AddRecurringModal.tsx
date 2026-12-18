@@ -363,10 +363,10 @@ export const AddRecurringModal: React.FC<Props> = ({
                     key={d}
                     type="button"
                     onClick={() => setDueDay(d.toString())}
-                    className={`text-xs px-1.5 py-0.5 rounded font-bold transition-colors cursor-pointer ${
+                    className={`rounded border px-2 py-1 text-xs font-bold transition-colors cursor-pointer ${
                       dueDay === d.toString()
-                        ? 'bg-[var(--brufin-accent-bg)] text-white shadow-xs'
-                        : 'bg-slate-100 dark:bg-[var(--brufin-surface-alt)] text-slate-500 hover:text-slate-800'
+                        ? 'brufin-selected'
+                        : 'border-transparent bg-[var(--brufin-surface-alt)] text-slate-500 hover:text-slate-800'
                     }`}
                   >
                     {d}th
