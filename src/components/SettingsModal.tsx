@@ -777,7 +777,7 @@ export const SettingsModal: React.FC<Props> = ({
                 <div className="max-h-48 overflow-y-auto space-y-1.5 pr-0.5">
                   {categoryNames.map((name) => (
                     <div key={name} className="flex items-center justify-between gap-2 rounded-xl border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] bg-[var(--brufin-canvas)]/70 dark:bg-[var(--brufin-surface-alt)] px-2.5 py-2">
-                      <span className="min-w-0 truncate text-xs font-medium text-slate-700 dark:text-slate-200">{name}</span>
+                      <span className="line-clamp-2 min-w-0 break-words text-xs font-medium leading-snug text-slate-700 dark:text-slate-200">{name}</span>
                       <button
                         type="button"
                         onClick={() => removeCategory(name)}

@@ -7,6 +7,7 @@ import { Landmark, Plus, Edit2, Calendar, X, Check } from 'lucide-react';
 import { MonthlyAccountBalance } from '../types';
 import { formatINR, formatMonthYear, getCurrentMonthKey } from '../utils/dateUtils';
 import { getUnifiedMonthlyBalance, updateUnifiedMonthlyBalance } from '../utils/storage';
+import { ScreenSummaryHeader } from './ScreenHeaders';
 
 interface Props {
   monthlyBalances: MonthlyAccountBalance[];
@@ -94,38 +95,31 @@ export const BalancesView: React.FC<Props> = ({
   return (
     <div className="space-y-4 animate-fadeIn">
       {/* 1. Header Banner */}
-      <div className="p-4 rounded-3xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm flex items-center justify-between transition-colors">
-        <div>
-          <div className="flex items-center space-x-1.5 text-slate-500 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">
-            <Landmark className="w-3.5 h-3.5 text-[var(--brufin-accent-ink)]" />
-            <span>Bank & Cash Balance • {formatMonthYear(activeMonth)}</span>
-          </div>
-          <p className="text-xl font-black text-[var(--brufin-accent-ink)] mt-0.5">
-            {formatINR(activeBal.endBalance || activeBal.startBalance)}
-          </p>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
-            Total liquid reserve across banks & cash
-          </span>
-        </div>
-
-        <div className="flex items-center gap-1.5">
+      <ScreenSummaryHeader
+        icon={Landmark}
+        eyebrow={`Bank & Cash Balance · ${formatMonthYear(activeMonth)}`}
+        value={formatINR(activeBal.endBalance || activeBal.startBalance)}
+        tone="accent"
+        description="Total liquid reserve across banks & cash"
+        action={
           <button
+            type="button"
             onClick={() => handleOpenEdit(activeMonth)}
-            className="px-3.5 py-2 rounded-2xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white font-bold text-xs shadow-md flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-2xl bg-[var(--brufin-accent-bg)] px-4 py-2.5 text-xs font-bold text-white shadow-md transition-all hover:bg-[var(--brufin-accent-bg-hover)] active:scale-95 cursor-pointer"
           >
-            <Edit2 className="w-3.5 h-3.5 stroke-[2.5]" />
-            <span>Update Balance</span>
+            <Edit2 className="h-3.5 w-3.5 stroke-[2.5]" />
+            <span className="whitespace-nowrap">Update Balance</span>
           </button>
-        </div>
-      </div>
+        }
+      />
 
       {/* 2. Month Overview Card: Starting vs Ending vs Difference */}
-      <div className="p-4 rounded-3xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm space-y-3">
-        <div className="flex items-center justify-between">
+      <div className="space-y-3 rounded-3xl border border-[var(--brufin-line)] bg-white p-4 shadow-sm dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)]">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
             {formatMonthYear(activeMonth)} Cash Flow Snapshot
           </span>
-          <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${
+          <span className={`self-start whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold sm:self-auto ${
             activeDiff >= 0
               ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400'
               : 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-400'
@@ -134,28 +128,28 @@ export const BalancesView: React.FC<Props> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)]/60 dark:border-[var(--brufin-line)]">
-            <span className="text-xs text-slate-400 uppercase font-bold tracking-wider block">
+        <div className="grid grid-cols-2 gap-4 border-t border-[var(--brufin-line)] pt-3">
+          <div>
+            <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
               Starting (1st of month)
             </span>
-            <span className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 block">
+            <span className="mt-1 block break-words text-sm font-bold text-slate-900 dark:text-white">
               {activeBal.startBalance > 0 ? formatINR(activeBal.startBalance) : 'Not recorded'}
             </span>
           </div>
 
-          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)]/60 dark:border-[var(--brufin-line)]">
-            <span className="text-xs text-slate-400 uppercase font-bold tracking-wider block">
+          <div className="border-l border-[var(--brufin-line)] pl-4">
+            <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
               Ending (End of month)
             </span>
-            <span className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 block">
+            <span className="mt-1 block break-words text-sm font-bold text-slate-900 dark:text-white">
               {activeBal.endBalance > 0 ? formatINR(activeBal.endBalance) : (activeBal.startBalance > 0 ? formatINR(activeBal.startBalance) : 'Not recorded')}
             </span>
           </div>
         </div>
 
         {activeBal.notes && (
-          <p className="text-xs text-slate-500 dark:text-slate-400 italic px-1">
+          <p className="break-words px-0.5 text-xs italic leading-relaxed text-slate-500 dark:text-slate-400">
             "{activeBal.notes}"
           </p>
         )}
@@ -163,7 +157,7 @@ export const BalancesView: React.FC<Props> = ({
 
       {/* 3. Monthly Balance History Table/Cards */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between px-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <div className="flex items-center space-x-1.5 text-xs font-bold text-slate-600 dark:text-slate-400">
             <Calendar className="w-3.5 h-3.5 text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)]" />
             <span>Monthly Balance History</span>
@@ -174,7 +168,7 @@ export const BalancesView: React.FC<Props> = ({
               const previousMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1);
               handleOpenEdit(getCurrentMonthKey(previousMonth));
             }}
-            className="text-xs font-bold text-[var(--brufin-accent-deep)] dark:text-[var(--brufin-accent-ink)] hover:underline flex items-center gap-1"
+            className="inline-flex min-h-11 items-center gap-1 rounded-lg px-1 text-xs font-bold text-[var(--brufin-accent-deep)] hover:underline dark:text-[var(--brufin-accent-ink)]"
           >
             <Plus className="w-3 h-3" />
             <span>Add Month Record</span>
@@ -206,7 +200,7 @@ export const BalancesView: React.FC<Props> = ({
                   <span>End: {m.endBalance > 0 ? formatINR(m.endBalance) : '—'}</span>
                 </div>
                 {m.notes && (
-                  <p className="text-xs text-slate-400 italic truncate mt-0.5">
+                  <p className="mt-0.5 line-clamp-2 break-words text-xs italic text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
                     {m.notes}
                   </p>
                 )}
@@ -214,7 +208,7 @@ export const BalancesView: React.FC<Props> = ({
 
               <button
                 onClick={() => handleOpenEdit(m.month)}
-                className="p-2 rounded-xl text-slate-400 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[var(--brufin-surface-alt)] shrink-0"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-[var(--brufin-surface-alt)] dark:hover:text-white"
                 title="Edit this month"
               >
                 <Edit2 className="w-4 h-4" />

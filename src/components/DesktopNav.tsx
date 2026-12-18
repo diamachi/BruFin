@@ -3,7 +3,7 @@
  */
 import React from 'react';
 import {
-  Banknote, CreditCard, LayoutDashboard, Plus, ReceiptText, Settings, TrendingUp, Wallet,
+  Banknote, CreditCard, LayoutDashboard, Plus, ReceiptText, Settings, Smartphone, TrendingUp, Wallet,
 } from 'lucide-react';
 import { ViewTab } from '../types';
 import { BruFinLogo } from './Navbar';
@@ -13,6 +13,7 @@ interface Props {
   onTabChange: (tab: ViewTab) => void;
   onOpenQuickAdd: () => void;
   onOpenSettings: () => void;
+  onOpenPhonePreview: () => void;
 }
 
 const items: { id: ViewTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
@@ -24,7 +25,7 @@ const items: { id: ViewTab; label: string; icon: React.ComponentType<{ className
   { id: 'investments', label: 'Investments & loans', icon: Banknote },
 ];
 
-export const DesktopNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuickAdd, onOpenSettings }) => (
+export const DesktopNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuickAdd, onOpenSettings, onOpenPhonePreview }) => (
   <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-[var(--brufin-line)] bg-[var(--brufin-canvas)] px-4 py-6 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-canvas)] lg:flex">
     <div className="mb-8 flex items-center gap-3 px-2">
       <BruFinLogo className="h-10 w-10" />
@@ -51,9 +52,14 @@ export const DesktopNav: React.FC<Props> = ({ activeTab, onTabChange, onOpenQuic
     <div className="mt-auto rounded-2xl border border-[var(--brufin-line)] bg-white/80 p-3 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)]">
       <p className="text-xs font-bold text-slate-700 dark:text-slate-200">Private by design</p>
       <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">Your records stay on this device or your BruFin server.</p>
-      <button onClick={onOpenSettings} data-tour="settings" className="mt-1 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-xs font-semibold text-slate-500 transition hover:text-[var(--brufin-accent-ink)] dark:text-slate-400">
-        <Settings className="h-3.5 w-3.5" /> Settings
-      </button>
+      <div className="mt-2 flex flex-col border-t border-[var(--brufin-line)] pt-1.5">
+        <button onClick={onOpenSettings} data-tour="settings" className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-xs font-semibold text-slate-500 transition hover:bg-[var(--brufin-warm-soft)] hover:text-[var(--brufin-accent-ink)] dark:text-slate-400">
+          <Settings className="h-3.5 w-3.5" /> Settings
+        </button>
+        <button type="button" onClick={onOpenPhonePreview} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-xs font-semibold text-slate-500 transition hover:bg-[var(--brufin-warm-soft)] hover:text-[var(--brufin-accent-ink)] dark:text-slate-400">
+          <Smartphone className="h-3.5 w-3.5" /> Phone preview
+        </button>
+      </div>
     </div>
   </aside>
 );

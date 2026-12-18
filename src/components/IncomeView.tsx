@@ -11,11 +11,13 @@ import {
   Plus,
   Coins,
   ArrowLeft,
+  TrendingUp,
 } from 'lucide-react';
 import { Transaction, CreditCard, PaymentMethodItem } from '../types';
-import { formatINR, formatDateLabel } from '../utils/dateUtils';
+import { formatINR, formatDateLabel, formatMonthYear } from '../utils/dateUtils';
 import { getCategoryMeta, getCategoryOptions, getPaymentModes, getThemedCategoryColor } from '../utils/categories';
 import { CategoryIcon } from './CategoryIcon';
+import { ScreenSummaryHeader } from './ScreenHeaders';
 
 interface Props {
   transactions: Transaction[];
@@ -109,39 +111,37 @@ export const IncomeView: React.FC<Props> = ({
   return (
     <div className="space-y-4 animate-fadeIn">
       {/* 1. Header Overview Bar */}
-      <div className="p-5 rounded-3xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <button
-              onClick={onBackToMonitor}
-              className="flex items-center space-x-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>Back to Dashboard</span>
-            </button>
-          </div>
-          <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[var(--brufin-positive-soft)] dark:bg-[var(--brufin-accent-active)]/15 text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)] border border-[var(--brufin-positive-border)] dark:border-[var(--brufin-accent-border)]/30">
-            {selectedMonth === 'All' ? 'All Time' : selectedMonth}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={onBackToMonitor}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 text-xs font-semibold text-slate-500 transition-colors hover:text-slate-900 dark:text-[var(--brufin-muted-on-dark)] dark:hover:text-white cursor-pointer"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to Dashboard</span>
+          </button>
+          <span className="rounded-full border border-[var(--brufin-positive-border)] bg-[var(--brufin-positive-soft)] px-2.5 py-1 text-xs font-bold text-[var(--brufin-positive-ink)] dark:border-[var(--brufin-accent-border)]/30 dark:bg-[var(--brufin-accent-active)]/15 dark:text-[var(--brufin-positive-ink)]">
+            {selectedMonth === 'All' ? 'All Time' : formatMonthYear(selectedMonth)}
           </span>
         </div>
-
-        <div className="flex items-center justify-between pt-1">
-          <div>
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
-              Total Inflows Received
-            </span>
-            <span className="text-2xl sm:text-3xl font-black text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)] tracking-tight">
-              +{formatINR(totalIncome)}
-            </span>
-          </div>
-          <button
-            onClick={onOpenQuickAdd}
-            className="px-3.5 py-2 rounded-2xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white text-xs font-bold shadow-md flex items-center gap-1.5 transition-all cursor-pointer"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>Add Income</span>
-          </button>
-        </div>
+        <ScreenSummaryHeader
+          icon={TrendingUp}
+          eyebrow="Income · Total Inflows Received"
+          value={`+${formatINR(totalIncome)}`}
+          tone="positive"
+          description={`${incomeTransactions.length} ${incomeTransactions.length === 1 ? 'entry' : 'entries'} recorded this ${selectedMonth === 'All' ? 'period' : 'month'}`}
+          action={
+            <button
+              type="button"
+              onClick={onOpenQuickAdd}
+              className="inline-flex items-center gap-1.5 rounded-2xl bg-[var(--brufin-accent-bg)] px-4 py-2.5 text-xs font-bold text-white shadow-md transition-all hover:bg-[var(--brufin-accent-bg-hover)] cursor-pointer"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              <span className="whitespace-nowrap">Add Income</span>
+            </button>
+          }
+        />
       </div>
 
       {/* 2. Search & Filter Bar */}
@@ -268,59 +268,59 @@ export const IncomeView: React.FC<Props> = ({
                     return (
                       <div
                         key={t.id}
-                        className="p-3.5 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-[var(--brufin-hover-dark)]/40 transition-colors group"
+                        className="group flex items-start justify-between gap-3 p-3.5 transition-colors hover:bg-slate-50 dark:hover:bg-[var(--brufin-hover-dark)]/40 sm:items-center"
                       >
                         {/* Left: Icon & Details */}
-                        <div className="flex items-center space-x-3 truncate mr-3">
+                        <div className="flex min-w-0 flex-1 items-start gap-3">
                           <div
                             className="category-chip w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-sm"
                             style={{ '--cat-color': getThemedCategoryColor(meta.name, meta.color) } as React.CSSProperties}
                           >
                             <CategoryIcon name={meta.icon} className="w-5 h-5" />
                           </div>
-                          <div className="truncate">
-                            <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
+                          <div className="min-w-0 flex-1">
+                            <h4 className="line-clamp-2 break-words text-xs font-bold leading-snug text-slate-900 dark:text-white sm:text-sm">
                               {t.description || t.category}
                             </h4>
-                            <div className="flex items-center gap-1.5 mt-0.5 text-xs text-slate-500 dark:text-slate-400 flex-wrap">
-                              <span className="font-medium text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]">{t.category}</span>
-                              <span>•</span>
-                              <span className="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-[var(--brufin-surface-alt)] text-slate-700 dark:text-slate-300">
+                            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                              <span className="font-semibold text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]">{t.category}</span>
+                              <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-slate-700 dark:bg-[var(--brufin-surface-alt)] dark:text-slate-300">
                                 {t.paymentMode}
                               </span>
                               {t.remarks && (
-                                <>
-                                  <span>•</span>
-                                  <span className="text-slate-500 dark:text-slate-400 italic truncate max-w-[140px]">
-                                    "{t.remarks}"
-                                  </span>
-                                </>
+                                <span className="break-words italic text-slate-500 dark:text-slate-400">
+                                  "{t.remarks}"
+                                </span>
                               )}
                             </div>
                           </div>
                         </div>
 
                         {/* Right: Amount & Actions */}
-                        <div className="flex items-center space-x-3 shrink-0">
-                          <span className="text-sm sm:text-base font-black text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]">
+                        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+                          <span className="whitespace-nowrap text-sm font-black text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)] sm:text-base">
                             +{formatINR(t.amount)}
                           </span>
 
                           {/* Quick Action Buttons */}
-                          <div className="flex items-center space-x-1 opacity-80 group-hover:opacity-100 transition-opacity">
+                          <div className="flex items-center gap-0.5 opacity-100 transition-opacity sm:opacity-80 sm:group-hover:opacity-100">
                             <button
+                              type="button"
                               onClick={() => onEditTransaction(t)}
                               title="Edit"
-                              className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[var(--brufin-hover-dark)] text-slate-400 hover:text-slate-700 dark:hover:text-white transition-colors"
+                              aria-label="Edit income entry"
+                              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-[var(--brufin-hover-dark)] dark:hover:text-white"
                             >
-                              <Edit2 className="w-3.5 h-3.5" />
+                              <Edit2 className="h-3.5 w-3.5" />
                             </button>
                             <button
+                              type="button"
                               onClick={() => onDeleteTransaction(t.id)}
                               title="Delete"
-                              className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-[var(--brufin-hover-dark)] text-slate-400 hover:text-rose-500 transition-colors"
+                              aria-label="Delete income entry"
+                              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-rose-600 dark:text-slate-400 dark:hover:bg-[var(--brufin-hover-dark)]"
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+                              <Trash2 className="h-3.5 w-3.5" />
                             </button>
                           </div>
                         </div>

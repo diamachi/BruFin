@@ -303,13 +303,13 @@ export const QuickAddModal: React.FC<Props> = ({
 
           {/* Category Picker */}
           <div>
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <span id="quick-add-category-label" className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <div className="mb-2 flex items-start justify-between gap-2">
+              <span id="quick-add-category-label" className="shrink-0 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 {type} Category <span className="text-rose-600 dark:text-rose-400">*</span>
               </span>
-              <span aria-live="polite" className="text-xs text-slate-500 truncate max-w-[180px]">{category}</span>
+              <span aria-live="polite" className="max-w-[55%] break-words text-right text-xs font-medium text-slate-600 dark:text-[var(--brufin-muted-on-dark)]">{category}</span>
             </div>
-            <div role="group" aria-labelledby="quick-add-category-label" className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-52 overflow-y-auto pr-1">
+            <div role="group" aria-labelledby="quick-add-category-label" className="grid max-h-60 grid-cols-1 gap-2 overflow-y-auto pr-1 min-[520px]:grid-cols-2 sm:grid-cols-3">
               {categoryOptions.map((c) => {
                 const isSelected = category === c.name;
                 return (
@@ -330,7 +330,7 @@ export const QuickAddModal: React.FC<Props> = ({
                     >
                       <CategoryIcon name={c.icon} className="w-3.5 h-3.5" />
                     </div>
-                    <span className="truncate">{c.name}</span>
+                    <span className="break-words text-left leading-snug">{c.name}</span>
                   </button>
                 );
               })}
@@ -433,11 +433,11 @@ export const QuickAddModal: React.FC<Props> = ({
 
           {/* Payment Mode (Dynamically includes added cards, removes deleted cards) */}
           <div>
-            <div className="flex items-center justify-between gap-2 mb-2">
-              <span id="quick-add-payment-label" className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <div className="mb-2 flex items-start justify-between gap-2">
+              <span id="quick-add-payment-label" className="shrink-0 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Payment Mode <span className="text-rose-600 dark:text-rose-400">*</span>
               </span>
-              <span aria-live="polite" className="text-xs text-slate-500 truncate max-w-[200px]">{paymentMode}</span>
+              <span aria-live="polite" className="max-w-[55%] break-words text-right text-xs font-medium text-slate-600 dark:text-[var(--brufin-muted-on-dark)]">{paymentMode}</span>
             </div>
             <div role="group" aria-labelledby="quick-add-payment-label" className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto pr-1">
               {paymentModes.map((pm) => {

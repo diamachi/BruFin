@@ -21,6 +21,7 @@ import { formatINR, formatDateLabel, formatMonthYear, getTodayDateString, getCur
 import { getCategoryMeta, getCategoryOptions, getPaymentModes, getThemedCategoryColor } from '../utils/categories';
 import { getRecurringPaymentStatuses } from '../utils/storage';
 import { CategoryIcon } from './CategoryIcon';
+import { ScreenSummaryHeader } from './ScreenHeaders';
 
 interface Props {
   transactions: Transaction[];
@@ -181,31 +182,19 @@ export const ExpensesView: React.FC<Props> = ({
 
   return (
     <div className="space-y-4 animate-fadeIn">
-      {/* 1. Page Header & Stats Banner (Zero clutter, no redundant add/help buttons) */}
-      <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm transition-colors">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <div className="flex items-center space-x-1.5 text-slate-500 dark:text-[var(--brufin-muted-on-dark)] text-xs font-semibold uppercase tracking-wider">
-              <Receipt className="w-3.5 h-3.5 text-[var(--brufin-accent-ink)] shrink-0" />
-              <span className="truncate">Expenses • {selectedMonth === 'All' ? 'All Time' : formatMonthYear(selectedMonth)}</span>
-            </div>
-            <p className="text-2xl font-black text-[var(--brufin-accent-ink)] mt-1 tracking-tight">
-              {formatINR(totalExpenseAmount)}
-            </p>
-          </div>
-        </div>
-
-        {/* Sub-bar with clean stats */}
-        <div className="flex items-center gap-2 mt-2 pt-2 border-t border-[var(--brufin-line)]/40 dark:border-[var(--brufin-line)]/60 text-xs">
-          <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
+      {/* 1. Page Header & Stats Banner */}
+      <ScreenSummaryHeader
+        icon={Receipt}
+        eyebrow={`Expenses · ${selectedMonth === 'All' ? 'All Time' : formatMonthYear(selectedMonth)}`}
+        value={formatINR(totalExpenseAmount)}
+        tone="accent"
+        description={
+          <>
             {expenseTransactions.length} {expenseTransactions.length === 1 ? 'transaction' : 'transactions'}
-          </span>
-          <span className="text-slate-300 dark:text-[#4A5250]">•</span>
-          <span className="text-xs font-bold text-slate-700 dark:text-[var(--brufin-on-dark)]">
-            Avg: <strong className="text-[var(--brufin-accent-ink)]">~{formatINR(avgDailyTotal)}</strong>/day
-          </span>
-        </div>
-      </div>
+            {' · '}Avg: <strong className="text-[var(--brufin-accent-ink)] font-bold">~{formatINR(avgDailyTotal)}/day</strong>
+          </>
+        }
+      />
 
       {/* 2. RECURRING BILLS CARD: Shows unposted bills at the start of month, disappears when added */}
       {pendingRecurringBills.length > 0 ? (
@@ -242,28 +231,28 @@ export const ExpensesView: React.FC<Props> = ({
           </div>
 
           {/* Pending Bills List: Tap "+ Add" and it disappears from this list! */}
-          <div className="space-y-2">
+          <div className="divide-y divide-[var(--brufin-line)] border-t border-[var(--brufin-line)]">
             {pendingRecurringBills.map(({ recurring: r }) => (
               <div
                 key={r.id}
-                className="p-3 rounded-2xl bg-white dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm flex items-center justify-between gap-2 transition-all hover:border-[var(--brufin-accent-border)]/50"
+                className="flex items-center justify-between gap-2 py-3"
               >
-                <div className="min-w-0 flex items-center space-x-2.5">
+                <div className="min-w-0 flex flex-1 items-start gap-2.5">
                   <div className="w-8 h-8 rounded-xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface)] flex items-center justify-center text-slate-700 dark:text-slate-300 shrink-0 border border-[var(--brufin-line)]/60 dark:border-[var(--brufin-line)]">
                     <CategoryIcon name={getCategoryMeta(r.category).icon} className="w-4 h-4" />
                   </div>
-                  <div className="truncate">
-                    <div className="flex items-center space-x-1.5">
-                      <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <h4 className="break-words text-xs font-bold leading-snug text-slate-900 dark:text-white">
                         {r.name}
                       </h4>
                       {r.dueDay && (
-                        <span className="text-xs px-1.5 py-0.2 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 font-semibold shrink-0">
+                        <span className="text-xs px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 font-semibold shrink-0">
                           Due {r.dueDay}th
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                    <p className="mt-0.5 break-words text-xs leading-snug text-slate-500 dark:text-slate-400">
                       {r.paymentMode.replace('Credit Card - ', 'CC: ')} • {r.validTill || 'Recurring'}
                     </p>
                   </div>
@@ -287,14 +276,15 @@ export const ExpensesView: React.FC<Props> = ({
             ))}
           </div>
 
-          <div className="flex items-center justify-between pt-1 text-xs text-slate-500 dark:text-slate-400">
-            <span className="text-xs">Bills disappear from here as soon as you add them.</span>
+          <div className="flex flex-col gap-2 pt-1 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+            <span className="text-xs leading-relaxed">Bills disappear from here as soon as you add them.</span>
             <button
+              type="button"
               onClick={onOpenAddRecurring}
-              className="text-[var(--brufin-accent-ink)] font-bold hover:underline flex items-center gap-1 cursor-pointer"
+              className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-1 rounded-xl border border-[var(--brufin-line)] px-3 font-bold text-[var(--brufin-accent-ink)] hover:bg-[var(--brufin-warm-soft)] dark:border-[var(--brufin-line)] sm:w-auto sm:border-transparent sm:px-1"
             >
-              <Plus className="w-3 h-3" />
-              <span>Add New Rule</span>
+              <Plus className="w-3.5 h-3.5" />
+              <span className="whitespace-nowrap">Add New Rule</span>
             </button>
           </div>
         </div>
@@ -510,7 +500,7 @@ export const ExpensesView: React.FC<Props> = ({
                     <div
                       key={t.id}
                       onClick={() => onEditTransaction(t)}
-                      className="p-3 rounded-2xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)]/70 dark:border-[var(--brufin-line)] shadow-xs flex items-center justify-between gap-3 transition-all hover:border-[var(--brufin-accent-border)]/50 cursor-pointer active:scale-[0.99]"
+                      className="flex items-start justify-between gap-3 rounded-2xl border border-[var(--brufin-line)]/70 bg-white p-3 shadow-xs transition-all hover:border-[var(--brufin-accent-border)]/50 active:scale-[0.99] cursor-pointer dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)] sm:items-center"
                     >
                       {/* Left: Category Icon with subtle color tint + Clean Title & Meta */}
                       <div className="flex items-center space-x-3 min-w-0 flex-1">
@@ -521,10 +511,10 @@ export const ExpensesView: React.FC<Props> = ({
                           <CategoryIcon name={meta.icon} className="w-4 h-4" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] truncate leading-tight">
+                          <h4 className="line-clamp-2 break-words text-xs font-bold leading-snug text-slate-900 dark:text-[var(--brufin-on-dark)] sm:text-sm">
                             {t.description || t.category}
                           </h4>
-                          <p className="text-xs sm:text-xs text-slate-400 dark:text-[var(--brufin-muted-on-dark)] mt-0.5 truncate">
+                          <p className="mt-0.5 break-words text-xs leading-snug text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
                             {t.category} • {t.paymentMode.replace('Credit Card - ', 'CC: ')}
                           </p>
                         </div>

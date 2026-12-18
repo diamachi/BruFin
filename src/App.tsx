@@ -41,8 +41,8 @@ import { DesktopNav } from './components/DesktopNav';
 import { QuickAddModal } from './components/QuickAddModal';
 import { AddRecurringModal } from './components/AddRecurringModal';
 import { MonthlyBalancePromptModal, BalancePromptMode } from './components/MonthlyBalancePromptModal';
-import { Smartphone, Monitor } from 'lucide-react';
 import { getCurrentMonthKey } from './utils/dateUtils';
+import { Smartphone } from 'lucide-react';
 import { parseHistoricalDataFile } from './utils/archiveImport';
 import type { InvestSubTab } from './components/InvestmentsView';
 import {
@@ -649,36 +649,24 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      {/* Phone Frame Toggle on Desktop */}
+      {/* Desktop navigation + phone-frame preview entry */}
       {!isPhoneFrame && <DesktopNav
         activeTab={activeTab}
         onTabChange={setActiveTab}
         onOpenQuickAdd={() => { setEditingTransaction(null); setIsQuickAddOpen(true); }}
         onOpenSettings={() => setIsSettingsOpen(true)}
+        onOpenPhonePreview={() => setIsPhoneFrame(true)}
       />}
 
-      <div className="hidden lg:flex fixed right-4 bottom-4 z-40 items-center space-x-2 bg-white/90 dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] rounded-2xl p-1.5 shadow-xl">
+      {isPhoneFrame && (
         <button
+          type="button"
           onClick={() => setIsPhoneFrame(false)}
-          className={`p-2 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-colors ${
-            !isPhoneFrame ? 'bg-[var(--brufin-accent-bg)] text-white' : 'text-slate-500 hover:text-[var(--brufin-accent-ink)]'
-          }`}
-          title="Responsive View"
+          className="fixed left-4 top-4 z-40 hidden min-h-11 items-center gap-2 rounded-xl border border-[var(--brufin-line)] bg-white/90 px-3.5 text-xs font-bold text-slate-700 shadow-sm transition-colors hover:border-[var(--brufin-accent-border)] hover:text-[var(--brufin-accent-ink)] dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface)] dark:text-[var(--brufin-on-dark)] lg:inline-flex cursor-pointer"
         >
-          <Monitor className="w-3.5 h-3.5" />
-          <span>Full Width</span>
+          <span>Exit phone preview</span>
         </button>
-        <button
-          onClick={() => setIsPhoneFrame(true)}
-          className={`p-2 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-colors ${
-            isPhoneFrame ? 'bg-[var(--brufin-accent-bg)] text-white' : 'text-slate-500 hover:text-[var(--brufin-accent-ink)]'
-          }`}
-          title="Mobile Device Mockup"
-        >
-          <Smartphone className="w-3.5 h-3.5" />
-          <span>Phone Frame</span>
-        </button>
-      </div>
+      )}
 
       {/* Main Container */}
       <div

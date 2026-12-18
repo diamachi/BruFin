@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { LoanItem } from '../types';
 import { formatINR, getTodayDateString } from '../utils/dateUtils';
+import { ScreenSummaryHeader } from './ScreenHeaders';
 
 interface Props {
   loans: LoanItem[];
@@ -166,54 +167,33 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* 1. Global Debt Overview */}
-      <div className="p-5 rounded-3xl bg-white dark:bg-[var(--brufin-surface)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] shadow-sm space-y-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <div className="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400">
-              <Banknote className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-sm font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] tracking-tight">Loans & Debt Payoff</h2>
-              <p className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">Track liabilities and early payoff schedule</p>
-            </div>
-          </div>
-          <div className="flex items-center space-x-1.5">
-            <button
-              onClick={handleOpenAdd}
-              className="text-xs text-rose-600 dark:text-rose-400 hover:opacity-80 font-semibold flex items-center gap-1 bg-rose-50 dark:bg-rose-500/10 px-2.5 py-1 rounded-xl border border-rose-200 dark:border-rose-500/20"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Add Loan</span>
-            </button>
-          </div>
+      <ScreenSummaryHeader
+        icon={Banknote}
+        eyebrow="Loans & Debt Payoff"
+        value={formatINR(totalOutstanding)}
+        tone="rose"
+        description={`Total outstanding across ${loans.length} active loan${loans.length !== 1 ? 's' : ''} · Track liabilities and early payoff`}
+        action={
+          <button
+            type="button"
+            onClick={handleOpenAdd}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-bold text-rose-700 transition-colors hover:bg-rose-100 dark:border-rose-500/25 dark:bg-rose-500/10 dark:text-rose-300 cursor-pointer"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span className="whitespace-nowrap">Add Loan</span>
+          </button>
+        }
+      >
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
+            Monthly EMI Commitment
+          </span>
+          <span className="text-base font-black text-slate-900 dark:text-[var(--brufin-on-dark)] sm:text-lg">
+            {formatINR(totalMonthlyEMI)}
+            <span className="ml-2 text-xs font-medium text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">Due each month</span>
+          </span>
         </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
-            <span className="text-xs font-bold text-slate-500 dark:text-[var(--brufin-muted-on-dark)] uppercase tracking-wider block">
-              Total Outstanding Debt
-            </span>
-            <span className="text-xl sm:text-2xl font-black text-rose-600 dark:text-rose-400 mt-1 block">
-              {formatINR(totalOutstanding)}
-            </span>
-            <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] mt-0.5 block">
-              Across {loans.length} active loan{loans.length !== 1 ? 's' : ''}
-            </span>
-          </div>
-
-          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
-            <span className="text-xs font-bold text-slate-500 dark:text-[var(--brufin-muted-on-dark)] uppercase tracking-wider block">
-              Monthly EMI Commitment
-            </span>
-            <span className="text-xl sm:text-2xl font-black text-slate-800 dark:text-[var(--brufin-on-dark)] mt-1 block">
-              {formatINR(totalMonthlyEMI)}
-            </span>
-            <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] mt-0.5 block">
-              Due each month
-            </span>
-          </div>
-        </div>
-      </div>
+      </ScreenSummaryHeader>
 
       {/* 2. Select Loan to Predict */}
       {loans.length === 0 ? (
@@ -273,27 +253,27 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
               {calculation && calculation.isValid ? (
                 <div className="space-y-6">
                   {/* Debt-free Announcement */}
-                  <div className="p-4 rounded-2xl bg-[var(--brufin-positive-soft)] dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-positive-border)] dark:border-[var(--brufin-line)] flex items-center justify-between">
-                    <div className="space-y-1">
-                      <span className="text-xs font-bold text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)] uppercase tracking-wider flex items-center gap-1">
-                        <CheckCircle2 className="w-3.5 h-3.5" /> Debt-Free Target Date
+                  <div className="-mx-5 flex flex-col gap-3 border-y border-[var(--brufin-line)] bg-[var(--brufin-positive-soft)]/60 px-5 py-4 dark:border-[var(--brufin-line)] dark:bg-[var(--brufin-surface-alt)] sm:-mx-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                    <div className="min-w-0 space-y-1">
+                      <span className="flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[var(--brufin-positive-ink)] dark:text-[var(--brufin-positive-ink)]">
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0" /> Debt-Free Target Date
                       </span>
-                      <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-[var(--brufin-on-dark)]">
+                      <p className="break-words text-xl font-black text-slate-900 dark:text-[var(--brufin-on-dark)] sm:text-2xl">
                         {calculation.payoffDateStr}
                       </p>
-                      <p className="text-xs text-slate-600 dark:text-[var(--brufin-muted-on-dark)]">
+                      <p className="break-words text-xs leading-relaxed text-slate-600 dark:text-[var(--brufin-muted-on-dark)]">
                         Total time remaining: <strong className="text-slate-800 dark:text-[var(--brufin-on-dark)]">{calculation.durationText}</strong>
                       </p>
                     </div>
-                    <div className="text-right">
-                      <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] block uppercase font-bold">Total Interest</span>
+                    <div className="shrink-0 sm:text-right">
+                      <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">Total Interest</span>
                       <span className="text-base font-bold text-rose-600 dark:text-rose-400">{formatINR(calculation.totalInterest)}</span>
                     </div>
                   </div>
 
                   {/* Simulator Slider: "What if you pay extra?" */}
-                  <div className="p-4 rounded-2xl bg-white dark:bg-[var(--brufin-canvas)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] space-y-3.5 shadow-xs">
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="space-y-3.5 border-t border-[var(--brufin-line)] pt-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center space-x-1.5 text-xs font-bold text-[var(--brufin-accent-ink)]">
                         <Zap className="w-4 h-4 fill-current" />
                         <span>Payoff Accelerator Simulator</span>
@@ -321,26 +301,26 @@ export const LoansView: React.FC<Props> = ({ loans, onUpdateLoans }) => {
                     </div>
 
                     {extraPayment > 0 && calculation.monthsSaved > 0 && (
-                      <div className="p-3 rounded-xl bg-[var(--brufin-canvas)] dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-xs text-slate-700 dark:text-[var(--brufin-on-dark)] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 animate-fadeIn">
-                        <span>⚡ You become debt-free <strong className="text-[var(--brufin-accent-ink)]">{calculation.monthsSaved} months sooner</strong></span>
-                        <span className="text-[var(--brufin-accent-ink)] font-bold">Save {formatINR(calculation.interestSaved)}</span>
+                      <div className="flex flex-col justify-between gap-1.5 pt-1 text-xs text-slate-700 dark:text-[var(--brufin-on-dark)] sm:flex-row sm:items-center animate-fadeIn">
+                        <span>You become debt-free <strong className="text-[var(--brufin-accent-ink)]">{calculation.monthsSaved} months sooner</strong></span>
+                        <span className="font-bold text-[var(--brufin-accent-ink)]">Save {formatINR(calculation.interestSaved)}</span>
                       </div>
                     )}
                   </div>
 
                   {/* Metric Breakdown Table */}
-                  <div className="grid grid-cols-3 gap-2 text-center pt-2">
-                    <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
-                      <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] block uppercase font-medium">Principal</span>
-                      <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-[var(--brufin-on-dark)]">{formatINR(activeLoan.currentPrincipal)}</span>
+                  <div className="grid grid-cols-3 border-t border-[var(--brufin-line)] pt-3 text-center">
+                    <div className="min-w-0 px-1.5">
+                      <span className="block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">Principal</span>
+                      <span className="mt-0.5 block break-words text-xs font-bold text-slate-800 dark:text-[var(--brufin-on-dark)] sm:text-sm">{formatINR(activeLoan.currentPrincipal)}</span>
                     </div>
-                    <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
-                      <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] block uppercase font-medium">Total Interest</span>
-                      <span className="text-xs sm:text-sm font-bold text-rose-600 dark:text-rose-400">{formatINR(calculation.totalInterest)}</span>
+                    <div className="min-w-0 border-l border-[var(--brufin-line)] px-1.5">
+                      <span className="block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">Total Interest</span>
+                      <span className="mt-0.5 block break-words text-xs font-bold text-rose-600 dark:text-rose-400 sm:text-sm">{formatINR(calculation.totalInterest)}</span>
                     </div>
-                    <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)]">
-                      <span className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)] block uppercase font-medium">Total Paid</span>
-                      <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[var(--brufin-on-dark)]">{formatINR(calculation.totalPayment)}</span>
+                    <div className="min-w-0 border-l border-[var(--brufin-line)] px-1.5">
+                      <span className="block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">Total Paid</span>
+                      <span className="mt-0.5 block break-words text-xs font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] sm:text-sm">{formatINR(calculation.totalPayment)}</span>
                     </div>
                   </div>
                 </div>

@@ -12,9 +12,10 @@ import {
   X,
 } from 'lucide-react';
 import { Transaction, CreditCard } from '../types';
-import { formatINR, formatDateLabel, getCurrentMonthKey } from '../utils/dateUtils';
+import { formatINR, formatDateLabel, formatMonthYear, getCurrentMonthKey } from '../utils/dateUtils';
 import { getCategoryMeta, getThemedCategoryColor } from '../utils/categories';
 import { CategoryIcon } from './CategoryIcon';
+import { ScreenToolbar } from './ScreenHeaders';
 
 interface Props {
   creditCards: CreditCard[];
@@ -250,31 +251,30 @@ export const CreditCardsView: React.FC<Props> = ({
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* 1. Header Overview Bar */}
-      <div className="flex items-center justify-between px-1">
-        <div className="flex items-center space-x-2">
-          <div>
-            <h2 className="text-sm font-bold text-slate-900 dark:text-[var(--brufin-on-dark)] tracking-tight">Credit Cards</h2>
-            <p className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
-              Total Spend: <strong className="text-slate-800 dark:text-[var(--brufin-accent-ink)]">{formatINR(totalSpentAcrossAll)}</strong> ({selectedMonth === 'All' ? 'All Time' : selectedMonth})
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center space-x-2">
-          {cardStats.length > 0 && (
-            <span className="text-xs text-slate-400 dark:text-[var(--brufin-muted-on-dark)] font-mono">
-              {safeIndex + 1} / {cardStats.length}
-            </span>
-          )}
+      <ScreenToolbar
+        icon={CardIcon}
+        title="Credit Cards"
+        subtitle={
+          <>
+            Total Spend:{' '}
+            <strong className="font-bold text-slate-800 dark:text-[var(--brufin-on-dark)]">
+              {formatINR(totalSpentAcrossAll)}
+            </strong>{' '}
+            ({selectedMonth === 'All' ? 'All Time' : formatMonthYear(selectedMonth)})
+          </>
+        }
+        meta={cardStats.length > 0 ? `${safeIndex + 1} / ${cardStats.length}` : undefined}
+        action={
           <button
+            type="button"
             onClick={handleOpenAdd}
-            className="px-3 py-1.5 rounded-xl bg-[var(--brufin-accent-bg)] hover:bg-[var(--brufin-accent-bg-hover)] text-white text-xs font-bold shadow-sm flex items-center gap-1 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--brufin-accent-bg)] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-[var(--brufin-accent-bg-hover)] cursor-pointer"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="h-3.5 w-3.5 shrink-0" />
             <span>Add credit card</span>
           </button>
-        </div>
-      </div>
+        }
+      />
 
       {/* 2. Empty State if no cards exist */}
       {cardStats.length === 0 ? (
@@ -458,36 +458,36 @@ export const CreditCardsView: React.FC<Props> = ({
           </div>
 
           {activeCard.expenses.length === 0 ? (
-            <div className="text-center py-8 rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
-              No transactions recorded for this card in {selectedMonth === 'All' ? 'the log' : selectedMonth}.
+            <div className="border-t border-[var(--brufin-line)] py-8 text-center text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
+              No transactions recorded for this card in {selectedMonth === 'All' ? 'the log' : formatMonthYear(selectedMonth)}.
             </div>
           ) : (
-            <div className="rounded-2xl bg-slate-50 dark:bg-[var(--brufin-surface-alt)] border border-[var(--brufin-line)] dark:border-[var(--brufin-line)] divide-y divide-slate-200/80 dark:divide-[var(--brufin-line)] overflow-hidden">
+            <div className="divide-y divide-[var(--brufin-line)] border-t border-[var(--brufin-line)]">
               {activeCard.expenses.map((t) => {
                 const meta = getCategoryMeta(t.category);
                 return (
                   <div
                     key={t.id}
                     onClick={() => onEditTransaction(t)}
-                    className="p-3 flex items-center justify-between hover:bg-slate-100 dark:hover:bg-[var(--brufin-hover-dark)]/40 cursor-pointer transition-colors"
+                    className="flex cursor-pointer items-start justify-between gap-3 py-3 transition-colors hover:bg-slate-50 dark:hover:bg-[var(--brufin-hover-dark)]/30 sm:items-center"
                   >
-                    <div className="flex items-center space-x-3 truncate">
+                    <div className="flex min-w-0 flex-1 items-start gap-3">
                       <div
                         className="category-chip w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
                         style={{ '--cat-color': getThemedCategoryColor(meta.name, meta.color) } as React.CSSProperties}
                       >
                         <CategoryIcon name={meta.icon} className="w-4 h-4" />
                       </div>
-                      <div className="truncate">
-                        <p className="text-xs font-bold text-slate-800 dark:text-[var(--brufin-on-dark)] truncate">
+                      <div className="min-w-0 flex-1">
+                        <p className="line-clamp-2 break-words text-xs font-bold leading-snug text-slate-800 dark:text-[var(--brufin-on-dark)]">
                           {t.description || t.category}
                         </p>
-                        <p className="text-xs text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
+                        <p className="mt-0.5 break-words text-xs leading-snug text-slate-500 dark:text-[var(--brufin-muted-on-dark)]">
                           {formatDateLabel(t.date)} {t.remarks && `• ${t.remarks}`}
                         </p>
                       </div>
                     </div>
-                    <span className="text-xs font-black text-rose-600 dark:text-rose-400 shrink-0">
+                    <span className="shrink-0 whitespace-nowrap text-xs font-black text-rose-600 dark:text-rose-400">
                       -{formatINR(t.amount)}
                     </span>
                   </div>
