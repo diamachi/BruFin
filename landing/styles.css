@@ -758,7 +758,9 @@ p {
 .phone-frame img {
   border-radius: 17px;
   width: 100%;
-  max-height: 360px;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  display: block;
   object-fit: cover;
   object-position: top center;
 }
